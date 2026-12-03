@@ -1863,11 +1863,9 @@ function setupDashboardActions(){
 async function recordPageView(route){
   if(route===lbLastTrackedRoute) return;
   lbLastTrackedRoute=route;
-  const {data,error}=await lbSupabase.auth.getUser();
-  if(error) console.error('LawBull visit tracking could not read session:',error.message);
   const {error:insertError}=await lbSupabase.from('page_views').insert({
     route:('/'+route).slice(0,200),
-    user_id:data?.user?.id||null
+    user_id:lbAuthSession?.user?.id||null
   });
   if(insertError) console.error('LawBull visit tracking failed:',insertError.message);
 }
