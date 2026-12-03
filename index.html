@@ -568,6 +568,7 @@ body{color:#2a1f55;background:radial-gradient(900px 500px at 92% -8%,#ffd6ea 0%,
   <div class="fbottom"><span>© 2019–2026 LawBull Financials — Prototype. Not a law firm; an intermediary connecting users with independent professionals and AI-assisted tools.</span><span>Legal · Finance · Compliance</span></div>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
 <script>
 const SEG = {
   drafting:{tab:'#2979ff',title:"Legal Document Drafting",tag:"Drafting",
@@ -1606,6 +1607,271 @@ window.mockTool = function(inputId, outId, verb){
   out.textContent = val ? `${verb} ${val} — demo only, no live data.` : `Enter a value above to try this demo.`;
 };
 
+const LB_SUPABASE_URL = 'https://tsyqqzakgpnpjjtaeajq.supabase.co';
+const LB_SUPABASE_KEY = 'sb_publishable_4Ah7E-vJCgjqK5Te2GAouw_8IlthCVB';
+const lbSupabase = window.supabase.createClient(LB_SUPABASE_URL, LB_SUPABASE_KEY);
+let lbAuthSession = null;
+let lbLastTrackedRoute = '';
+
+function setupAuthNav(){
+  const row = document.querySelector('.nav-row');
+  if(!row || document.getElementById('lb-auth-link')) return;
+  const link = document.createElement('a');
+  link.id = 'lb-auth-link';
+  link.className = 'book';
+  link.href = '#/login';
+  link.textContent = 'Sign in';
+  row.appendChild(link);
+}
+
+function updateAuthNav(session){
+  lbAuthSession = session;
+  const link = document.getElementById('lb-auth-link');
+  if(!link) return;
+  link.href = session ? '#/dashboard' : '#/login';
+  link.textContent = session ? 'Dashboard' : 'Sign in';
+}
+
+async function initializeAuth(){
+  const {data,error} = await lbSupabase.auth.getSession();
+  if(error) throw error;
+  updateAuthNav(data.session);
+  lbSupabase.auth.onAuthStateChange((event,session)=>{
+    updateAuthNav(session);
+    if(event==='SIGNED_IN' && location.hash!=='#/dashboard') location.hash='#/dashboard';
+    if(event==='SIGNED_OUT' && location.hash==='#/dashboard') location.hash='#/login';
+  });
+}
+
+function loginPage(){
+  return `<section><div class="sec-head"><h1>Sign in to LawBull.</h1><p>Customers can create an account. Verified LawBull staff use their invited email.</p></div>
+    <div style="max-width:740px;background:var(--ink2);border:1px solid var(--line-dark);padding:24px;border-radius:4px">
+      <h2 style="font-size:22px;color:var(--hd);margin-bottom:14px">Welcome back</h2>
+      <form class="form" id="lb-login-form" data-auth>
+        <input required type="email" id="lb-login-email" autocomplete="username" placeholder="Email address">
+        <input required type="password" id="lb-login-password" autocomplete="current-password" placeholder="Password">
+        <button class="btn-primary" type="submit">Sign in</button>
+        <button class="btn-ghost" type="button" id="lb-reset-password">Send password reset link</button>
+        <div class="confirm" id="lb-login-message" role="status" style="display:block"></div>
+      </form>
+      <hr style="border:0;border-top:1px solid var(--line-dark);margin:24px 0">
+      <h2 style="font-size:22px;color:var(--hd);margin-bottom:8px">New customer?</h2>
+      <p style="font-size:13px">Create an account to see service progress and records linked to your email.</p>
+      <form class="form" id="lb-signup-form" data-auth>
+        <input required type="email" id="lb-signup-email" autocomplete="email" placeholder="Email address">
+        <input required type="password" id="lb-signup-password" autocomplete="new-password" minlength="12" placeholder="Create a password (12+ characters)">
+        <button class="btn-primary" type="submit">Create customer account</button>
+        <div class="confirm" id="lb-signup-message" role="status" style="display:block"></div>
+      </form>
+      <p class="hint" style="margin-top:20px">Email verification is required. LawBull staff access is restricted to approved staff accounts; customers cannot grant themselves staff access.</p>
+    </div></section>`;
+}
+
+function dashboardPage(){
+  return `<section><div class="sec-head"><h1>Your LawBull dashboard.</h1><p>Private account, enquiry and service records.</p></div>
+    <div id="lb-dashboard-status" role="status">Loading your secure dashboard…</div>
+    <div id="lb-dashboard-content"></div></section>`;
+}
+
+function setAuthMessage(id,message,isError){
+  const el=document.getElementById(id);
+  if(!el) return;
+  el.textContent=message;
+  el.style.color=isError?'#ff8aaa':'var(--brasslight)';
+  el.style.display='block';
+}
+
+function setupAuthForms(){
+  const login=document.getElementById('lb-login-form');
+  if(login) login.addEventListener('submit',async event=>{
+    event.preventDefault();
+    const email=document.getElementById('lb-login-email').value.trim().toLowerCase();
+    const password=document.getElementById('lb-login-password').value;
+    const {error}=await lbSupabase.auth.signInWithPassword({email,password});
+    if(error){setAuthMessage('lb-login-message',error.message,true);return;}
+    location.hash='#/dashboard';
+  });
+  const signup=document.getElementById('lb-signup-form');
+  if(signup) signup.addEventListener('submit',async event=>{
+    event.preventDefault();
+    const email=document.getElementById('lb-signup-email').value.trim().toLowerCase();
+    const password=document.getElementById('lb-signup-password').value;
+    const {error}=await lbSupabase.auth.signUp({
+      email,password,
+      options:{emailRedirectTo:window.location.origin+window.location.pathname}
+    });
+    if(error){setAuthMessage('lb-signup-message',error.message,true);return;}
+    signup.reset();
+    setAuthMessage('lb-signup-message','Account created. Check your email to verify it, then sign in.',false);
+  });
+  const reset=document.getElementById('lb-reset-password');
+  if(reset) reset.addEventListener('click',async()=>{
+    const email=document.getElementById('lb-login-email').value.trim().toLowerCase();
+    if(!email){setAuthMessage('lb-login-message','Enter your email address first.',true);return;}
+    const {error}=await lbSupabase.auth.resetPasswordForEmail(email,{
+      redirectTo:window.location.origin+window.location.pathname
+    });
+    setAuthMessage('lb-login-message',error?error.message:'If the account exists, a password reset email has been sent.',!!error);
+  });
+}
+
+function addEnquiryConsent(form){
+  if(form.querySelector('[data-privacy-consent]')) return;
+  const button=form.querySelector('button[type="submit"]');
+  if(!button) return;
+  const label=document.createElement('label');
+  label.style.cssText='grid-column:1/-1;font-size:12px;line-height:1.5;color:var(--ink-soft);display:flex;gap:8px;align-items:flex-start';
+  label.innerHTML='<input type="checkbox" required data-privacy-consent style="margin-top:3px"> I agree to LawBull storing these details to respond to my request.';
+  form.insertBefore(label,button);
+}
+
+function setupEnquiryForms(){
+  document.querySelectorAll('#app form.form:not(#ckform):not([data-auth])').forEach(form=>{
+    addEnquiryConsent(form);
+    form.addEventListener('submit',async event=>{
+      event.preventDefault();
+      const confirm=form.querySelector('.confirm');
+      if(confirm){confirm.textContent='Sending securely…';confirm.style.display='block';}
+      const payload={};
+      form.querySelectorAll('input,select,textarea').forEach((field,index)=>{
+        if(field.hasAttribute('data-privacy-consent') || ['checkbox','radio','submit','button'].includes(field.type)) return;
+        const key=field.getAttribute('aria-label')||field.placeholder||`field_${index+1}`;
+        const value=field.tagName==='SELECT'?(field.selectedOptions[0]?.textContent||''):field.value;
+        if(String(value).trim()) payload[key]=String(value).trim().slice(0,2000);
+      });
+      if(JSON.stringify(payload).length>12000){
+        if(confirm){confirm.textContent='This request is too large. Shorten the details and try again.';confirm.style.color='#ff8aaa';}
+        return;
+      }
+      const {data:userData,error:userError}=await lbSupabase.auth.getUser();
+      if(userError){console.error('Could not read LawBull auth session:',userError.message);}
+      const route=location.hash.replace(/^#\/?/,'').split('/')[0]||'home';
+      const {error}=await lbSupabase.from('enquiries').insert({
+        user_id:userData?.user?.id||null,
+        form_type:form.id||route,
+        payload
+      });
+      if(error){
+        console.error('LawBull enquiry submission failed:',error.message);
+        if(confirm){confirm.textContent='We could not save your request. Please try again shortly.';confirm.style.color='#ff8aaa';}
+        return;
+      }
+      form.reset();
+      if(confirm){confirm.textContent='Your request was sent securely. The LawBull team will follow up.';confirm.style.color='var(--brasslight)';}
+    });
+  });
+}
+
+function formatDate(value){
+  return value?new Date(value).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):'—';
+}
+
+function caseStatusLabel(status){
+  return ({received:'Received',in_progress:'In progress',waiting_on_client:'Waiting on you',completed:'Completed'})[status]||status;
+}
+
+function caseRows(cases,isStaff){
+  if(!cases.length) return `<tr><td colspan="${isStaff?4:5}">No service records yet.</td></tr>`;
+  return cases.map(item=>{
+    if(!isStaff) return `<tr><td>${esc(item.title)}</td><td>${esc(item.service||'')}</td><td>${esc(caseStatusLabel(item.status))}</td><td>${esc(item.next_step||'')}</td><td>${esc(formatDate(item.updated_at))}</td></tr>`;
+    const statuses=['received','in_progress','waiting_on_client','completed'].map(status=>`<option value="${status}" ${item.status===status?'selected':''}>${caseStatusLabel(status)}</option>`).join('');
+    return `<tr><td>${esc(item.title)}<br><small>${esc(item.customer_email||'')}</small></td><td>${esc(item.service||'')}</td><td><form data-case-update="${esc(item.id)}" style="display:grid;gap:6px"><select name="status">${statuses}</select><input name="next_step" value="${esc(item.next_step||'')}" placeholder="Next step"><button class="btn-ghost btn-sm" type="submit">Save progress</button><span class="confirm" style="display:block"></span></form></td><td>${esc(formatDate(item.updated_at))}</td></tr>`;
+  }).join('');
+}
+
+async function loadDashboard(){
+  const status=document.getElementById('lb-dashboard-status');
+  const content=document.getElementById('lb-dashboard-content');
+  if(!status||!content) return;
+  const {data:sessionData,error:sessionError}=await lbSupabase.auth.getSession();
+  if(sessionError){status.textContent='Sign-in status could not be checked. Please reload and try again.';return;}
+  if(!sessionData.session){location.hash='#/login';return;}
+  const user=sessionData.session.user;
+  const {data:profile,error:profileError}=await lbSupabase.from('profiles').select('id,email,role').eq('id',user.id).maybeSingle();
+  if(profileError){status.textContent='Could not load your account permissions. Please contact LawBull support.';console.error('LawBull profile lookup failed:',profileError.message);return;}
+  if(!profile){status.textContent='Your account is not ready yet. Verify your email, then sign in again.';return;}
+  const isStaff=['owner','staff'].includes(profile.role);
+  const caseQuery=lbSupabase.from('service_cases').select('id,customer_id,customer_email,title,service,status,next_step,updated_at').order('updated_at',{ascending:false}).limit(100);
+  const enquiryQuery=lbSupabase.from('enquiries').select('id,user_id,form_type,payload,status,created_at').order('created_at',{ascending:false}).limit(50);
+  const orderQuery=lbSupabase.from('orders').select('id,customer_id,service,amount,payment_status,created_at').order('created_at',{ascending:false}).limit(50);
+  const tasks=[caseQuery,enquiryQuery,orderQuery];
+  if(isStaff) tasks.push(lbSupabase.from('page_views').select('route,viewed_at').gte('viewed_at',new Date(Date.now()-30*86400000).toISOString()).limit(5000));
+  const results=await Promise.all(tasks);
+  const [caseResult,enquiryResult,orderResult,viewResult]=results;
+  const failed=results.find(result=>result.error);
+  if(failed){status.textContent='Dashboard data could not be loaded. Please try again later.';console.error('LawBull dashboard query failed:',failed.error.message);return;}
+  const views=viewResult?.data||[];
+  const counts={};
+  views.forEach(view=>counts[view.route]=(counts[view.route]||0)+1);
+  const topRoutes=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  const viewTable=topRoutes.length?`<div style="overflow:auto"><table style="width:100%;text-align:left;border-collapse:collapse"><thead><tr><th>Page</th><th>Views (30 days)</th></tr></thead><tbody>${topRoutes.map(([route,count])=>`<tr><td>${esc(route)}</td><td>${count}</td></tr>`).join('')}</tbody></table></div>`:'<p>No page views recorded yet.</p>';
+  const enquiries=enquiryResult.data||[];
+  const enquiryTable=enquiries.length?`<div style="overflow:auto"><table style="width:100%;text-align:left;border-collapse:collapse"><thead><tr><th>Received</th><th>Type</th><th>Details</th><th>Status</th></tr></thead><tbody>${enquiries.map(item=>`<tr><td>${esc(formatDate(item.created_at))}</td><td>${esc(item.form_type)}</td><td>${esc(Object.entries(item.payload||{}).map(([key,value])=>`${key}: ${value}`).join(' · '))}</td><td>${esc(item.status)}</td></tr>`).join('')}</tbody></table></div>`:'<p>No enquiries yet.</p>';
+  const orders=orderResult.data||[];
+  const orderTable=orders.length?`<div style="overflow:auto"><table style="width:100%;text-align:left;border-collapse:collapse"><thead><tr><th>Created</th><th>Service</th><th>Amount</th><th>Payment</th></tr></thead><tbody>${orders.map(item=>`<tr><td>${esc(formatDate(item.created_at))}</td><td>${esc(item.service)}</td><td>${esc(item.amount==null?'—':'₹'+item.amount)}</td><td>${esc(item.payment_status)}</td></tr>`).join('')}</tbody></table></div>`:'<p>No live orders. Checkout is still a demo and does not accept or record payments.</p>';
+  const cases=caseResult.data||[];
+  const createCase=isStaff?`<h3 style="margin:22px 0 12px;color:var(--hd)">Add a client service record</h3><form class="form" id="lb-case-create" data-auth><input required type="email" name="customer_email" placeholder="Customer account email"><input required name="title" placeholder="Case or service title"><input name="service" placeholder="Service"><select name="status"><option value="received">Received</option><option value="in_progress">In progress</option><option value="waiting_on_client">Waiting on client</option><option value="completed">Completed</option></select><textarea name="next_step" placeholder="Next step visible to the customer"></textarea><button class="btn-primary" type="submit">Create service record</button><div class="confirm" id="lb-case-create-message" role="status"></div></form>`:'';
+  const metrics=isStaff?`<div class="lightcards" style="margin-bottom:24px"><div class="lcard"><h4>Page views</h4><div class="sub">Last 30 days · not unique visitors</div><b>${views.length}</b></div><div class="lcard"><h4>Enquiries</h4><div class="sub">Stored submissions</div><b>${enquiries.length}</b></div><div class="lcard"><h4>Service records</h4><div class="sub">Client progress</div><b>${cases.length}</b></div><div class="lcard"><h4>Orders</h4><div class="sub">Payments not enabled</div><b>${orders.length}</b></div></div>`:'';
+  status.textContent=`Signed in as ${profile.email} (${profile.role}).`;
+  content.innerHTML=`${metrics}${isStaff?`<section style="padding:18px 0"><h2 style="margin-bottom:12px">Website visits</h2>${viewTable}</section><section style="padding:18px 0"><h2 style="margin-bottom:12px">Enquiries</h2>${enquiryTable}</section>`:''}
+    <section style="padding:18px 0"><h2 style="margin-bottom:12px">Service progress</h2><div style="overflow:auto"><table style="width:100%;text-align:left;border-collapse:collapse"><thead><tr><th>Service</th><th>Type</th><th>${isStaff?'Progress':'Status'}</th>${isStaff?'':'<th>Next step</th>'}<th>Updated</th></tr></thead><tbody>${caseRows(cases,isStaff)}</tbody></table></div>${createCase}</section>
+    <section style="padding:18px 0"><h2 style="margin-bottom:12px">Orders and payments</h2>${orderTable}</section>
+    <button class="btn-ghost" id="lb-signout" type="button">Sign out</button>`;
+  setupDashboardActions();
+}
+
+function setupDashboardActions(){
+  const signout=document.getElementById('lb-signout');
+  if(signout) signout.addEventListener('click',async()=>{
+    const {error}=await lbSupabase.auth.signOut();
+    if(error){console.error('LawBull sign out failed:',error.message);return;}
+    location.hash='#/login';
+  });
+  const create=document.getElementById('lb-case-create');
+  if(create) create.addEventListener('submit',async event=>{
+    event.preventDefault();
+    const data=new FormData(create);
+    const email=String(data.get('customer_email')||'').trim().toLowerCase();
+    const {data:customer,error:customerError}=await lbSupabase.from('profiles').select('id').eq('email',email).maybeSingle();
+    if(customerError||!customer){setAuthMessage('lb-case-create-message',customerError?.message||'No account found for that email.',true);return;}
+    const {error}=await lbSupabase.from('service_cases').insert({
+      customer_id:customer.id,
+      customer_email:email,
+      title:String(data.get('title')||'').trim(),
+      service:String(data.get('service')||'').trim(),
+      status:String(data.get('status')||'received'),
+      next_step:String(data.get('next_step')||'').trim()
+    });
+    if(error){setAuthMessage('lb-case-create-message','Could not create the service record. Please try again.',true);console.error('LawBull case creation failed:',error.message);return;}
+    create.reset();
+    await loadDashboard();
+  });
+  document.querySelectorAll('[data-case-update]').forEach(form=>form.addEventListener('submit',async event=>{
+    event.preventDefault();
+    const data=new FormData(form);
+    const {error}=await lbSupabase.from('service_cases').update({
+      status:String(data.get('status')),
+      next_step:String(data.get('next_step')||'').trim(),
+      updated_at:new Date().toISOString()
+    }).eq('id',form.dataset.caseUpdate);
+    const message=form.querySelector('.confirm');
+    if(error){if(message){message.textContent='Could not save this update.';message.style.color='#ff8aaa';}console.error('LawBull case update failed:',error.message);return;}
+    await loadDashboard();
+  }));
+}
+
+async function recordPageView(route){
+  if(route===lbLastTrackedRoute) return;
+  lbLastTrackedRoute=route;
+  const {data,error}=await lbSupabase.auth.getUser();
+  if(error) console.error('LawBull visit tracking could not read session:',error.message);
+  const {error:insertError}=await lbSupabase.from('page_views').insert({
+    route:('/'+route).slice(0,200),
+    user_id:data?.user?.id||null
+  });
+  if(insertError) console.error('LawBull visit tracking failed:',insertError.message);
+}
+
 function render(){
   const hash = location.hash.replace(/^#\/?/,'');
   const parts = hash.split('/').filter(Boolean);
@@ -1615,6 +1881,8 @@ function render(){
   else if(parts[0]==='blog' && parts[1]) html = blogPost(parts[1]);
   else if(parts[0]==='blog') html = blogList();
   else if(parts[0]==='consult') html = consult();
+  else if(parts[0]==='login') html = loginPage();
+  else if(parts[0]==='dashboard') html = dashboardPage();
   else if(parts[0]==='advisory') html = advisoryPage();
   else if(parts[0]==='checkout') html = checkoutPage(parts[1]);
   else if(parts[0]==='vehicle') html = vehiclePage(parts[1]);
@@ -1630,7 +1898,10 @@ function render(){
   app.innerHTML = html;
   document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on', a.getAttribute('href')==='#/'+parts[0]));
   window.scrollTo(0,0);
-  document.querySelectorAll('#app form').forEach(f=>f.addEventListener('submit', e=>{e.preventDefault();const c=f.querySelector('.confirm');if(c)c.style.display='block';}));
+  setupEnquiryForms();
+  if(parts[0]==='login') setupAuthForms();
+  if(parts[0]==='dashboard') void loadDashboard();
+  void recordPageView(parts.join('/')||'home');
   if(parts[0]==='software' && parts[1]==='request'){const r=document.getElementById('req'); if(r) r.scrollIntoView({behavior:'smooth'});}
   if(parts[0]==='join' && parts[1]){const a=document.getElementById('apply'); if(a) setTimeout(()=>a.scrollIntoView({behavior:'smooth'}),50);}
   if(parts[0]) wzInit(parts[0]);
@@ -2220,8 +2491,10 @@ PAGES.push('/global');
   }catch(e){}
 })();
 
+setupAuthNav();
 window.addEventListener('hashchange', render);
 render();
+initializeAuth().catch(error=>console.error('LawBull authentication initialization failed:',error.message));
 </script>
 </body></html>
 
