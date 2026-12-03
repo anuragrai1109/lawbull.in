@@ -1743,11 +1743,9 @@ function setupEnquiryForms(){
         if(confirm){confirm.textContent='This request is too large. Shorten the details and try again.';confirm.style.color='#ff8aaa';}
         return;
       }
-      const {data:userData,error:userError}=await lbSupabase.auth.getUser();
-      if(userError){console.error('Could not read LawBull auth session:',userError.message);}
       const route=location.hash.replace(/^#\/?/,'').split('/')[0]||'home';
       const {error}=await lbSupabase.from('enquiries').insert({
-        user_id:userData?.user?.id||null,
+        user_id:lbAuthSession?.user?.id||null,
         form_type:form.id||route,
         payload
       });
