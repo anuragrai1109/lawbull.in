@@ -1908,7 +1908,45 @@ async function recordPageView(route){
     user_id:lbAuthSession?.user?.id||null
   });
   if(insertError) console.error('LawBull visit tracking failed:',insertError.message);
+  // First-party, privacy-minimised landing analytics. No IP address, full phone number or form contents are collected.
+  try {
+    const key='lawbull_bi_session';
+    let sessionId=sessionStorage.getItem(key);
+    if(!sessionId){sessionId=crypto.randomUUID();sessionStorage.setItem(key,sessionId);}
+    const url=new URL(location.href);
+    lbSupabase.from('website_events').insert({
+      session_id:sessionId,event_name:'page_view',
+      page_path:(location.pathname+location.hash).slice(0,200),
+      page_title:document.title.slice(0,200),
+      referrer_host:(document.referrer?new URL(document.referrer).hostname:'').slice(0,200),
+      utm_source:(url.searchParams.get('utm_source')||'').slice(0,200),
+      utm_medium:(url.searchParams.get('utm_medium')||'').slice(0,200),
+      utm_campaign:(url.searchParams.get('utm_campaign')||'').slice(0,200)
+    }).then(({error})=>{if(error&&!/website_events/i.test(error.message))console.warn('LawBull BI event:',error.message);});
+  } catch(e) { console.warn('LawBull BI page event skipped:',e.message); }
 }
+
+document.addEventListener('click',event=>{
+  const el=event.target.closest('a,button');
+  if(!el)return;
+  const href=el.getAttribute('href')||'';
+  const name=href.startsWith('tel:')?'phone_click':(/wa\.me|whatsapp/i.test(href)?'whatsapp_click':'cta_click');
+  if(name==='cta_click'&&!/contact|book|start|submit|enquir|quote|consult|service|talk|apply|register|pricing/i.test((el.innerText||el.getAttribute('aria-label')||'').slice(0,160)))return;
+  try{
+    let sessionId=sessionStorage.getItem('lawbull_bi_session');
+    if(!sessionId){sessionId=crypto.randomUUID();sessionStorage.setItem('lawbull_bi_session',sessionId);}
+    lbSupabase.from('website_events').insert({session_id:sessionId,event_name:name,page_path:(location.pathname+location.hash).slice(0,200),page_title:document.title.slice(0,200)}).then(()=>{});
+  }catch(e){}
+});
+
+document.addEventListener('submit',event=>{
+  if(!event.target.matches('form'))return;
+  try{
+    let sessionId=sessionStorage.getItem('lawbull_bi_session');
+    if(!sessionId){sessionId=crypto.randomUUID();sessionStorage.setItem('lawbull_bi_session',sessionId);}
+    lbSupabase.from('website_events').insert({session_id:sessionId,event_name:'form_submit',page_path:(location.pathname+location.hash).slice(0,200),page_title:document.title.slice(0,200)}).then(()=>{});
+  }catch(e){}
+},true);
 
 function render(){
   const hash = location.hash.replace(/^#\/?/,'');
