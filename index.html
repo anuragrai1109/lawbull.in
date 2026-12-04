@@ -1679,8 +1679,9 @@ async function initializeAuth(){
   updateAuthNav(data.session);
   lbSupabase.auth.onAuthStateChange((event,session)=>{
     updateAuthNav(session);
-    if(event==='SIGNED_IN' && location.hash!=='#/dashboard') location.hash='#/dashboard';
-    if(event==='SIGNED_OUT' && location.hash==='#/dashboard') location.hash='#/login';
+    if(event==='PASSWORD_RECOVERY') location.hash='#/reset-password';
+    if(event==='SIGNED_IN' && location.hash!=='#/dashboard' && location.hash!=='#/reset-password') location.hash='#/dashboard';
+    if(event==='SIGNED_OUT' && (location.hash==='#/dashboard' || location.hash==='#/reset-password')) location.hash='#/login';
   });
 }
 
@@ -1710,8 +1711,42 @@ function loginPage(){
 
 function dashboardPage(){
   return `<section><div class="sec-head"><h1>Your LawBull dashboard.</h1><p>Private account, enquiry and service records.</p></div>
+    <div style="margin:0 0 18px"><a class="btn-ghost" href="#/reset-password">Change password</a></div>
     <div id="lb-dashboard-status" role="status">Loading your secure dashboard…</div>
     <div id="lb-dashboard-content"></div></section>`;
+}
+
+function resetPasswordPage(){
+  return `<section><div class="sec-head"><h1>Set a new password.</h1><p>Choose a new password for your LawBull account.</p></div>
+    <div style="max-width:560px;background:var(--ink2);border:1px solid var(--line-dark);padding:24px;border-radius:4px">
+      <form class="form" id="lb-update-password-form" data-auth>
+        <label for="lb-new-password">New password</label>
+        <input required type="password" id="lb-new-password" autocomplete="new-password" minlength="12" placeholder="At least 12 characters">
+        <label for="lb-confirm-password">Confirm new password</label>
+        <input required type="password" id="lb-confirm-password" autocomplete="new-password" minlength="12" placeholder="Re-enter your new password">
+        <button class="btn-primary" type="submit">Update password</button>
+        <div class="confirm" id="lb-update-password-message" role="status" style="display:block"></div>
+      </form>
+      <p class="hint" style="margin-top:16px">Use at least 12 characters. After updating, you can sign in with your new password.</p>
+    </div></section>`;
+}
+
+function setupPasswordUpdate(){
+  const form=document.getElementById('lb-update-password-form');
+  if(!form) return;
+  form.addEventListener('submit',async event=>{
+    event.preventDefault();
+    const password=document.getElementById('lb-new-password').value;
+    const confirmation=document.getElementById('lb-confirm-password').value;
+    if(password.length<12){setAuthMessage('lb-update-password-message','Use at least 12 characters.',true);return;}
+    if(password!==confirmation){setAuthMessage('lb-update-password-message','The passwords do not match.',true);return;}
+    const {data:{session},error:sessionError}=await lbSupabase.auth.getSession();
+    if(sessionError||!session){setAuthMessage('lb-update-password-message','Your reset link may have expired. Request a fresh password reset email and open the newest link.',true);return;}
+    const {error}=await lbSupabase.auth.updateUser({password});
+    if(error){setAuthMessage('lb-update-password-message',error.message,true);return;}
+    form.reset();
+    setAuthMessage('lb-update-password-message','Password updated successfully. You can now use your new password to sign in.',false);
+  });
 }
 
 function setAuthMessage(id,message,isError){
@@ -1961,6 +1996,7 @@ function render(){
   else if(parts[0]==='consult') html = consult();
   else if(parts[0]==='login') html = loginPage();
   else if(parts[0]==='dashboard') html = dashboardPage();
+  else if(parts[0]==='reset-password') html = resetPasswordPage();
   else if(parts[0]==='advisory') html = advisoryPage();
   else if(parts[0]==='checkout') html = checkoutPage(parts[1]);
   else if(parts[0]==='vehicle') html = vehiclePage(parts[1]);
@@ -1978,6 +2014,7 @@ function render(){
   window.scrollTo(0,0);
   setupEnquiryForms();
   if(parts[0]==='login') setupAuthForms();
+  if(parts[0]==='reset-password') setupPasswordUpdate();
   if(parts[0]==='dashboard') void loadDashboard();
   void recordPageView(parts.join('/')||'home');
   if(parts[0]==='software' && parts[1]==='request'){const r=document.getElementById('req'); if(r) r.scrollIntoView({behavior:'smooth'});}
