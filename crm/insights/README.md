@@ -81,3 +81,10 @@ Sign the exact raw request body with HMAC-SHA256 using `CALL_WEBHOOK_SECRET` and
 3. Connect Google Search Console and GA4 in the OpenSEO project, then verify the correct properties.
 4. Test event ingestion and RLS with owner, staff and sales accounts.
 5. Once Odoo is ready, map its external record IDs and reconcile duplicates before enabling its sync.
+
+
+## Deployment and verification status (2026-12-04)
+- The current production aliases `lawbull.in` and `www.lawbull.in` still point to Vercel deployment `dpl_CMFJg7VxpH2c2FKY9Z4nJAXDMKmc`, built from an older `main` commit. The new dashboard branch is not production.
+- A new Vercel deployment request was rejected by the account's daily deployment limit (HTTP 402; retry after 24 hours). Do not treat the branch preview from the first commit as the latest branch state.
+- OpenSEO's first crawl completed but fetched only one page. Its homepage findings conflict with the current GitHub source metadata/markup, so verify the actual deployed HTML after the next successful deployment before changing SEO markup.
+- The BI SQL migration has not been executed against Supabase from this workspace. Until it is applied, the new dashboard tables and website-event insert endpoint will not populate successfully.
