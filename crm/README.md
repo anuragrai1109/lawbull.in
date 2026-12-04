@@ -1,11 +1,11 @@
 # LawBull CRM
 
-Staff-only CRM for LawBull, served at **lawbull.in/crm/**. Everything for it lives in this folder.
+Team CRM for LawBull, served at **lawbull.in/crm/**. Everything for it lives in this folder.
 
 | File | What it is |
 |---|---|
 | `index.html` | The CRM: Overview, Pipeline, Quotations, Invoicing, Campaigns, Team. India / Global switch. |
-| `crm.sql` | Supabase tables, staff-only access rules, and the trigger that turns website enquiries into leads. |
+| `crm.sql` | Supabase tables, role-based access rules, and the trigger that turns website enquiries into leads. |
 
 It uses the same Supabase project and sign-in as the main site (`../index.html`).
 
