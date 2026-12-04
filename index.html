@@ -2492,6 +2492,10 @@ window.addEventListener('hashchange', render);
 render();
 initializeAuth().catch(error=>console.error('LawBull authentication initialization failed:',error.message));
 </script>
+<script type="module">
+import { inject } from 'https://cdn.jsdelivr.net/npm/@vercel/analytics@1/dist/index.js';
+inject();
+</script>
 </body></html>
 
 
