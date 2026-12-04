@@ -169,6 +169,9 @@ returns boolean language sql stable security definer set search_path = '' as $$
   select exists (select 1 from public.profiles p where p.id = (select auth.uid()) and p.role = 'sales');
 $$;
 
+revoke execute on function public.crm_lead_from_enquiry() from public, anon, authenticated;
+revoke execute on function public.is_lawbull_owner() from public, anon;
+revoke execute on function public.is_lawbull_sales() from public, anon;
 grant execute on function public.is_lawbull_owner() to authenticated;
 grant execute on function public.is_lawbull_sales() to authenticated;
 
