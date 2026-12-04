@@ -31,3 +31,53 @@ Management dashboard route: `/crm/insights/` (after deployment).
 - Pipeline value is unweighted value of non-Won/non-Lost leads.
 - Organic leads are currently approximated only from source labels matching website/organic/google; connect attribution before treating as a marketing KPI.
 - First-party page views are shown separately from GA4. Missing integrations display as not connected.
+
+
+## Website analytics
+- The root application records route visits in the legacy `page_views` table.
+- The service landing pages load `/assets/js/lawbull-bi.js`, which records page views, CTA clicks, form submissions, phone/WhatsApp clicks and UTM source/medium/campaign.
+- The tracker stores a random session UUID, path/title, referrer hostname and UTM values only. It does not collect form contents, full phone numbers, IP addresses or recordings.
+- Dashboard page-view KPIs use the new `website_events` table; legacy `page_views` are shown separately to avoid double counting.
+
+## Google analytics and SEO connections
+An OpenSEO project has been created for LawBull:
+- Project: https://app.openseo.so/p/3fa667e2-f9ce-4c7f-aa8f-e5845ad3ba5b
+- Search Console connection page: https://app.openseo.so/p/3fa667e2-f9ce-4c7f-aa8f-e5845ad3ba5b/search-performance
+- Connect the Google account that owns the LawBull Search Console property and GA4 property in the project's Integrations area. Then select the verified `lawbull.in` property for Search Console and the matching GA4 web property.
+- As of this implementation, no Google accounts are connected to the OpenSEO project. The project is ready, but measured Google clicks, impressions, CTR, positions, sessions and organic conversions are not yet available.
+- OpenSEO's own data/reporting remains linked from the LawBull dashboard. It is not silently copied into Supabase.
+
+## Calling provider-neutral webhook
+The Edge Function `supabase/functions/call-events/index.ts` accepts a canonical, HMAC-signed call event. No calling vendor is selected yet.
+
+Deploy after the BI SQL migration:
+```sh
+supabase functions deploy call-events --no-verify-jwt
+supabase secrets set CALL_WEBHOOK_SECRET='use-a-long-random-secret'
+```
+Supabase supplies `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` to deployed Edge Functions. Keep the webhook secret and service-role key server-side only. Do not commit them or paste them into ChatGPT.
+
+Canonical JSON body:
+```json
+{
+  "provider": "vendor-name",
+  "external_call_id": "unique-vendor-call-id",
+  "employee_id": "existing-lawbull-profile-uuid",
+  "lead_id": "optional-crm-lead-uuid",
+  "direction": "outbound",
+  "call_status": "completed",
+  "disposition": "Interested",
+  "phone_last4": "1234",
+  "duration_seconds": 95,
+  "started_at": "2026-12-04T09:30:00Z",
+  "notes": "Optional short operational note"
+}
+```
+Sign the exact raw request body with HMAC-SHA256 using `CALL_WEBHOOK_SECRET` and send the lowercase hex digest in `X-LawBull-Signature: sha256=<hex>`. Upserts on provider + external call ID make retries idempotent. Each provider will need a small adapter to map its webhook payload to this contract; do not configure a provider until selected.
+
+## Remaining activation steps
+1. Apply `supabase/bi-dashboard.sql` in the LawBull Supabase SQL Editor after the existing site and CRM migrations. This has not been executed from this workspace.
+2. Deploy the Edge Function and set its secret using the Supabase CLI.
+3. Connect Google Search Console and GA4 in the OpenSEO project, then verify the correct properties.
+4. Test event ingestion and RLS with owner, staff and sales accounts.
+5. Once Odoo is ready, map its external record IDs and reconcile duplicates before enabling its sync.
