@@ -1,6 +1,6 @@
 # LawBull CRM
 
-Team CRM for LawBull, served at **lawbull.in/crm/**. Everything for it lives in this folder.
+Team CRM for LawBull (black-and-gold LawBull branding; logo files in `brand/`), served at **lawbull.in/crm/**. Everything for it lives in this folder.
 
 | File | What it is |
 |---|---|

@@ -1,31 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LawBull CRM</title>
+<link rel="icon" type="image/png" href="brand/favicon.png">
+<meta name="theme-color" content="#0e0e10">
 <meta name="robots" content="noindex,nofollow">
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE work: a back-office console for a legal + finance team
    IDEA an Odoo-style suite: one top app bar, modules as tabs, each module opens mid-use
    PICTURE the pipeline: stage masses with value, and a monthly revenue chart
-   COLOUR white ground, ink #14110f, ultramarine #1d2bd8 leading, green paid, red overdue
+   COLOUR LawBull brand: black header bar with the gold-horn wordmark, white ground, gold leading, green paid, red overdue
    TYPE Spectral 500 titles + Inter text
    LAYOUT laptop: title+filters row, KPI strip, pipeline left / revenue right; phone: stacked, tabs scroll */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);--mute:light-dark(#5d6070,#9a9cb0);--line:light-dark(#e3e4ea,#262838);--panel:light-dark(#f6f7fa,#151726);--acc:light-dark(#1d2bd8,#7c86ff);--accs:light-dark(#e8eafc,#1d2150);--ok:light-dark(#0f7b4b,#4fd18f);--oks:light-dark(#e4f4ec,#12301f);--bad:light-dark(#c2261d,#ff7a70);--bads:light-dark(#fbe7e5,#3a1716);--warn:light-dark(#9a6200,#f2b84b);--warns:light-dark(#fbf0dc,#33270e)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e10);--ink:light-dark(#111114,#efece4);--mute:light-dark(#5f5d58,#a29f97);--line:light-dark(#e6e3dc,#2a2a2e);--panel:light-dark(#f8f6f1,#17171a);--acc:light-dark(#86621a,#e2c070);--accs:light-dark(#f5edda,#2a2416);--fillc:light-dark(#b8903c,#c9a24a);--gold:#c9a24a;--bar:#0e0e10;--ok:light-dark(#0f7b4b,#4fd18f);--oks:light-dark(#e4f4ec,#12301f);--bad:light-dark(#c2261d,#ff7a70);--bads:light-dark(#fbe7e5,#3a1716);--warn:light-dark(#9a6200,#f2b84b);--warns:light-dark(#fbf0dc,#33270e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+a{color:var(--acc)}
 body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
 .wrap{max-width:1280px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
-header{border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+header{border-bottom:1px solid #2a2a2e;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bar);z-index:5}
 .bar{display:flex;align-items:center;gap:18px;padding-block:10px;flex-wrap:wrap}
-.brand{font:600 20px Spectral,Georgia,serif;letter-spacing:-.01em;white-space:nowrap}
-.brand b{color:var(--acc);font-weight:600}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;white-space:nowrap}
+.brand img{height:34px;width:auto;display:block}
+.brand span{font:600 12px Inter,sans-serif;letter-spacing:.08em;color:var(--gold);border:1px solid #4a3f24;border-radius:4px;padding:2px 6px}
 nav{display:flex;gap:2px;overflow-x:auto;flex:1;scrollbar-width:none}
-nav a{padding:8px 12px;border-radius:6px;color:var(--mute);text-decoration:none;font-weight:500;white-space:nowrap}
-nav a:hover{background:var(--panel);color:var(--ink)}
-nav a.on{background:var(--accs);color:var(--acc)}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
-.seg button{border:0;background:none;padding:7px 12px;font:500 13px Inter;color:var(--mute);cursor:pointer}
-.seg button.on{background:var(--ink);color:var(--bg)}
+nav a{padding:8px 12px;border-radius:6px;color:#b9b6ad;text-decoration:none;font-weight:500;white-space:nowrap}
+nav a:hover{background:#1c1c20;color:#fff}
+nav a.on{background:#2a2416;color:#e2c070}
+.seg{display:inline-flex;border:1px solid #3a3a3f;border-radius:7px;overflow:hidden}
+.seg button{border:0;background:none;padding:7px 12px;font:500 13px Inter;color:#b9b6ad;cursor:pointer}
+.seg button.on{background:var(--gold);color:#111}
 h1{font:500 clamp(28px,3.4vw,40px)/1.08 Spectral,Georgia,serif;letter-spacing:-.02em;margin:26px 0 6px;max-width:30ch}
 .sub{color:var(--mute);margin:0 0 22px}
 h2{font:600 16px Inter;margin:0 0 12px}
@@ -39,7 +48,7 @@ h2{font:600 16px Inter;margin:0 0 12px}
 .panel{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--bg)}
 .funnel .row{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:10px;align-items:center;margin:7px 0}
 .track{height:26px;background:var(--panel);border-radius:4px;overflow:hidden}
-.fill{height:100%;background:var(--acc);border-radius:4px;opacity:.9}
+.fill{height:100%;background:var(--fillc);border-radius:4px;opacity:.9}
 .fill.won{background:var(--ok)}.fill.lost{background:var(--mute);opacity:.4}
 .num{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
 .fig{position:relative;min-height:260px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
@@ -53,8 +62,10 @@ tr:hover td{background:var(--panel)}
 .t-ok{background:var(--oks);color:var(--ok)}.t-bad{background:var(--bads);color:var(--bad)}.t-warn{background:var(--warns);color:var(--warn)}.t-acc{background:var(--accs);color:var(--acc)}
 button.b{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:7px;padding:7px 12px;font:500 13px Inter;cursor:pointer;min-height:34px;white-space:nowrap}
 button.b:hover{border-color:var(--acc);color:var(--acc)}
-button.p{background:var(--acc);border-color:var(--acc);color:#fff}
-button.p:hover{color:#fff;filter:brightness(1.1)}
+button.p,a.b.p{background:var(--gold);border-color:var(--gold);color:#111}
+button.p:hover,a.b.p:hover{color:#111;filter:brightness(1.08)}
+.plate{display:inline-block;background:#fff;border-radius:14px;padding:14px 18px;margin:28px 0 4px;box-shadow:0 0 0 1px var(--line)}
+.plate img{display:block;height:150px;width:auto}
 .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
 .tools .sp{flex:1}
 input,select,textarea{font:16px Inter;border:1px solid var(--line);border-radius:7px;padding:8px 10px;background:var(--bg);color:var(--ink);width:100%}
@@ -85,16 +96,19 @@ form.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:
 .rolef{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-top:12px}.rolef input{max-width:260px}.rolef select{max-width:140px}
 .av{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accs);color:var(--acc);font-size:12px;font-weight:600;margin-right:8px;vertical-align:middle}
 @media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.bar{gap:10px}nav{order:3;flex-basis:100%;margin-inline:-6px}nav a{flex:none;padding:8px 10px}.brand{flex:1}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:7px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 4px}.stack td::before{content:attr(data-l);color:var(--mute)}.funnel .row{grid-template-columns:6em minmax(0,1fr) auto}}
 @media(prefers-reduced-motion:no-preference){.fill{transition:width .4s}}
 </style>
+</head>
+<body>
 
 <header><div class="wrap bar">
-  <div class="brand">Law<b>Bull</b> CRM</div>
+  <a class="brand" href="#overview"><img src="brand/wordmark-light.png" alt="LawBull" width="128" height="34"><span>CRM</span></a>
   <nav id="nav"></nav>
   <div class="seg" id="mkt"><button data-m="all" class="on">All</button><button data-m="India">India</button><button data-m="Global">Global</button></div>
 </div></header>
-<main class="wrap" id="app"><h1>Loading…</h1><p class="sub">Checking your sign-in.</p></main>
+<main class="wrap" id="app"><div class="plate"><img src="brand/logo.png" alt="LawBull"></div><h1>Loading…</h1><p class="sub">Checking your sign-in.</p></main>
 <div class="toast" id="toast" hidden></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
@@ -201,8 +215,8 @@ function drawRev(){
  const d=M.map(o=>{const I=st.invoices.filter(i=>String(i.issued).slice(0,7)===o.key);const sm=k=>I.filter(i=>i.mkt===k&&(mkt==='all'||mkt===k)).reduce((a,i)=>a+toINR(i.amt,i.cur),0)/1e5;return{m:o.m,i:sm('India'),g:sm('Global')}});
  const draw=()=>{if(!s.isConnected||s.clientWidth<80||s.clientHeight<80)return;const W=s.clientWidth,H=s.clientHeight,l=34,r=10,t=24,b=26;const mx=Math.max(2,Math.ceil(Math.max(...d.map(x=>x.i+x.g))/2)*2);const stp=mx>10?Math.ceil(mx/8):mx>4?2:1;const bw=(W-l-r)/d.length;const y=v=>t+(H-t-b)*(1-v/mx);
   let o=`<svg viewBox="0 0 ${W} ${H}">`;for(let v=0;v<=mx;v+=stp)o+=`<line x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${l-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
-  d.forEach((x,k)=>{const cx=l+bw*k+bw*.18,w=bw*.64;o+=`<rect x="${cx}" y="${y(x.i)}" width="${w}" height="${y(0)-y(x.i)}" fill="var(--acc)" opacity=".85"/><rect x="${cx}" y="${y(x.i+x.g)}" width="${w}" height="${y(x.i)-y(x.i+x.g)}" fill="var(--acc)" opacity=".35"/><text x="${cx+w/2}" y="${H-6}" text-anchor="middle">${x.m}</text>`;if(k===d.length-1)o+=`<text x="${cx+w/2}" y="${y(x.i+x.g)-7}" text-anchor="middle" style="fill:var(--ink);font-weight:600">${(x.i+x.g).toFixed(1)}</text>`});
-  if(mkt==='all')o+=`<rect x="${l+6}" y="4" width="10" height="10" fill="var(--acc)" opacity=".85"/><text x="${l+20}" y="13">India</text><rect x="${l+70}" y="4" width="10" height="10" fill="var(--acc)" opacity=".35"/><text x="${l+84}" y="13">Global</text>`;
+  d.forEach((x,k)=>{const cx=l+bw*k+bw*.18,w=bw*.64;o+=`<rect x="${cx}" y="${y(x.i)}" width="${w}" height="${y(0)-y(x.i)}" fill="var(--fillc)" opacity=".85"/><rect x="${cx}" y="${y(x.i+x.g)}" width="${w}" height="${y(x.i)-y(x.i+x.g)}" fill="var(--fillc)" opacity=".35"/><text x="${cx+w/2}" y="${H-6}" text-anchor="middle">${x.m}</text>`;if(k===d.length-1)o+=`<text x="${cx+w/2}" y="${y(x.i+x.g)-7}" text-anchor="middle" style="fill:var(--ink);font-weight:600">${(x.i+x.g).toFixed(1)}</text>`});
+  if(mkt==='all')o+=`<rect x="${l+6}" y="4" width="10" height="10" fill="var(--fillc)" opacity=".85"/><text x="${l+20}" y="13">India</text><rect x="${l+70}" y="4" width="10" height="10" fill="var(--fillc)" opacity=".35"/><text x="${l+84}" y="13">Global</text>`;
   s.innerHTML=o+'</svg>'};
  drawRev.ro?.disconnect();drawRev.ro=new ResizeObserver(draw);drawRev.ro.observe(s);
 }
@@ -277,8 +291,8 @@ function team(){
 }
 const VIEWS={overview,pipeline,quotations,invoicing,campaigns,team};
 function feedLi(f){return `<li><time>${esc(f.t)}</time><b>${esc(f.name)}</b> ${esc(f.what)}</li>`}
-function emptyState(){return `<h1>Your CRM is ready for its first deal</h1><p class="sub">New enquiries from lawbull.in will appear in the pipeline automatically. You can also add a lead by hand, or load demo data to see every module working and clear it before going live.${isSales?' Ask your Admin to load demo data.':''}</p><div class="tools"><a class="b p" href="#pipeline" style="text-decoration:none;display:inline-flex;align-items:center">+ Add first lead</a><button class="b mgr" data-a="loadDemo">Load demo data</button></div>`}
-function gate(msg,link){$('#nav').innerHTML='';$('#mkt').hidden=true;$('#app').innerHTML=`<h1>${esc(msg)}</h1>${link?`<p class="sub"><a href="../#/login">Sign in on lawbull.in</a> with your staff account, then come back to this page.</p>`:''}`}
+function emptyState(){return `<div class="plate"><img src="brand/logo.png" alt="LawBull"></div><h1>Your CRM is ready for its first deal</h1><p class="sub">New enquiries from lawbull.in will appear in the pipeline automatically. You can also add a lead by hand, or load demo data to see every module working and clear it before going live.${isSales?' Ask your Admin to load demo data.':''}</p><div class="tools"><a class="b p" href="#pipeline" style="text-decoration:none;display:inline-flex;align-items:center">+ Add first lead</a><button class="b mgr" data-a="loadDemo">Load demo data</button></div>`}
+function gate(msg,link){$('#nav').innerHTML='';$('#mkt').hidden=true;$('#app').innerHTML=`<div class="plate"><img src="brand/logo.png" alt="LawBull"></div><h1>${esc(msg)}</h1>${link?`<p class="sub"><a href="../#/login">Sign in on lawbull.in</a> with your staff account, then come back to this page.</p>`:''}`}
 function render(){
  if(!ready)return;
  let v=location.hash.slice(1);if(!VIEWS[v])v='overview';
@@ -369,3 +383,5 @@ addEventListener('hashchange',render);
 })();
 }
 </script>
+</body>
+</html>
