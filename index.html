@@ -1762,7 +1762,7 @@ function addEnquiryConsent(form){
   if(!button) return;
   const label=document.createElement('label');
   label.style.cssText='grid-column:1/-1;font-size:12px;line-height:1.5;color:var(--ink-soft);display:flex;gap:8px;align-items:flex-start';
-  label.innerHTML='<input type="checkbox" required data-privacy-consent style="margin-top:3px"> I agree to LawBull storing these details to respond to my request.';
+  label.innerHTML='<input type="checkbox" required data-privacy-consent style="margin-top:3px"> I agree to LawBull storing these details, and the pages I viewed on this visit, to respond to my request.';
   form.insertBefore(label,button);
 }
 
@@ -1785,10 +1785,14 @@ function setupEnquiryForms(){
         return;
       }
       const route=location.hash.replace(/^#\/?/,'').split('/')[0]||'home';
+      // Link the enquiry to this visit's anonymous session id, so the team sees which pages led to it.
+      let sessionId=null;
+      try{sessionId=sessionStorage.getItem('lawbull_bi_session');if(!sessionId){sessionId=crypto.randomUUID();sessionStorage.setItem('lawbull_bi_session',sessionId);}}catch(e){}
       const {error}=await lbSupabase.from('enquiries').insert({
         user_id:lbAuthSession?.user?.id||null,
         form_type:form.id||route,
-        payload
+        payload,
+        session_id:sessionId
       });
       if(error){
         console.error('LawBull enquiry submission failed:',error.message);
