@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LawBull Business Insights</title><meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#171923;--muted:#687083;--line:#e5e7ef;--panel:#f6f7fb;--blue:#293bd5;--pale:#eef0ff;--green:#087b50;--amber:#966000;--red:#b83232}*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:14px/1.5 Inter,system-ui}.wrap{max-width:1440px;margin:auto;padding:0 24px}header{border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:5}.bar{height:66px;display:flex;align-items:center;gap:22px}.brand{font:600 22px Spectral,Georgia}.brand b{color:var(--blue)}nav{display:flex;gap:4px;overflow:auto;flex:1}nav a{color:var(--muted);text-decoration:none;padding:9px 11px;border-radius:7px;white-space:nowrap}nav a.active,nav a:hover{background:var(--pale);color:var(--blue)}button{border:1px solid var(--line);border-radius:7px;background:#fff;padding:8px 12px;cursor:pointer;font:500 13px Inter;color:var(--ink)}button.primary{background:var(--blue);color:white;border-color:var(--blue)}h1{font:500 clamp(28px,3vw,38px)/1.1 Spectral;margin:28px 0 4px}.sub{color:var(--muted);margin:0 0 22px}.status{font-size:12px;padding:4px 8px;border-radius:30px;background:var(--panel);color:var(--muted)}.status.ok{background:#e7f5ee;color:var(--green)}.status.warn{background:#fff4df;color:var(--amber)}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.metric,.panel{border:1px solid var(--line);border-radius:11px;padding:16px;background:#fff}.metric span{display:block;color:var(--muted);font-size:13px}.metric strong{display:block;font:500 29px Spectral;margin-top:3px}.metric small{color:var(--muted)}.section{display:flex;justify-content:space-between;align-items:center;margin:24px 0 12px}.section h2{font:600 16px Inter;margin:0}.two{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}.panel h3{margin:0 0 12px;font-size:14px}.rows{display:grid;gap:10px}.item{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.muted{color:var(--muted)}.bartrack{height:8px;background:var(--panel);border-radius:9px;overflow:hidden;min-width:90px}.barfill{height:100%;background:var(--blue)}.integrations{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.integration{border:1px solid var(--line);border-radius:9px;padding:13px}.integration b{display:block;margin-bottom:6px}.integration p{margin:0 0 9px;color:var(--muted);font-size:12px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:500}.notice{border:1px solid #f0dfb8;background:#fff9eb;color:#76500b;padding:12px 14px;border-radius:9px;margin:16px 0}.error{border:1px solid #f2c7c7;background:#fff5f5;color:#9b2525;padding:12px;border-radius:8px}.hidden{display:none}footer{padding:28px 0;color:var(--muted);font-size:12px}.login{max-width:460px;margin:55px auto}.login input{width:100%;padding:11px;border:1px solid var(--line);border-radius:7px;margin:8px 0 12px;font:14px Inter}.login button{width:100%}@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.integrations{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.wrap{padding:0 14px}.bar{height:auto;min-height:60px;flex-wrap:wrap;padding:10px 0}.grid{grid-template-columns:repeat(2,1fr);gap:8px}.metric{padding:12px}.metric strong{font-size:24px}.integrations{grid-template-columns:1fr}nav{order:3;flex-basis:100%}}
+</style></head><body>
+<header><div class="wrap bar"><div class="brand">Law<b>Bull</b> Insights</div><nav><a class="active" href="#overview">Overview</a><a href="#sales">Sales & CRM</a><a href="#people">Team</a><a href="#website">Website</a><a href="#seo">SEO</a><a href="#calling">Calling</a><a href="#connections">Connections</a></nav><button id="signout">Sign out</button></div></header>
+<main class="wrap" id="root"><section class="login"><h1>Business control centre</h1><p class="sub">Sign in with your LawBull CRM account to view authorised business data.</p><div id="auth"></div></section></main>
+<footer class="wrap">LawBull internal reporting · India Standard Time · Access governed by Supabase row-level security. No call recordings or raw phone numbers are stored in this dashboard.</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
+<script>
+(()=> {
+const sb=window.supabase.createClient('https://tsyqqzakgpnpjjtaeajq.supabase.co','sb_publishable_4Ah7E-vJCgjqK5Te2GAouw_8IlthCVB');
+const $=s=>document.querySelector(s), fmt=n=>Number(n||0).toLocaleString('en-IN'), money=n=>'₹'+fmt(Math.round(Number(n||0))), date=d=>new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+let user=null, role=''; const auth=$('#auth');
+function loginForm(){auth.innerHTML='<form id="login"><label>Email address<input id="email" type="email" required autocomplete="username"></label><label>Password<input id="password" type="password" required autocomplete="current-password"></label><button class="primary">Sign in</button><p class="muted" id="authmsg"></p><p><a href="/crm/">Open the main CRM</a></p></form>';$('#login').onsubmit=async e=>{e.preventDefault();$('#authmsg').textContent='Signing in…';const {error}=await sb.auth.signInWithPassword({email:$('#email').value,password:$('#password').value});$('#authmsg').textContent=error?.message||'Signed in';if(!error)await boot()}}
+function metric(label,value,sub='') {return '<div class="metric"><span>'+label+'</span><strong>'+value+'</strong><small>'+sub+'</small></div>'}
+function section(id,title,content){return '<section id="'+id+'"><div class="section"><h2>'+title+'</h2></div>'+content+'</section>'}
+function panel(title,body){return '<div class="panel"><h3>'+title+'</h3>'+body+'</div>'}
+function item(a,b){return '<div class="item"><span>'+a+'</span><b>'+b+'</b></div>'}
+async function rows(table,select='*',limit=2000){const r=await sb.from(table).select(select).order('created_at',{ascending:false}).limit(limit);return r}
+async function boot(){
+ const {data:{session}}=await sb.auth.getSession();if(!session){loginForm();return}
+ user=session.user;
+ const p=await sb.from('profiles').select('role,email').eq('id',user.id).single();
+ if(p.error||!p.data||!['owner','staff','sales'].includes(p.data.role)){auth.innerHTML='<div class="error">This account does not have dashboard access. Ask the LawBull administrator to assign the appropriate CRM role.</div>';return}
+ role=p.data.role;
+ const [leads,inv,calls,touches,web,views,integrations,targets,quotes]=await Promise.all([
+  rows('crm_leads','id,company,stage,value,currency,owner_id,source,service,created_at',2500),
+  rows('crm_invoices','id,amount,status,issued_on,created_at',2000),
+  rows('crm_call_events','id,employee_id,lead_id,direction,call_status,duration_seconds,started_at,provider',2500),
+  rows('crm_lead_touches','id,employee_id,lead_id,channel,outcome,created_at,next_follow_up_at',2500),
+  rows('website_events','id,event_name,page_path,utm_source,utm_medium,utm_campaign,created_at',2500),
+  rows('page_views','id,route,viewed_at',2500),
+  sb.from('bi_integrations').select('*').order('category'),
+  rows('crm_sales_targets','id,employee_id,revenue_target,leads_target,calls_target,period_start,period_end',500),
+  rows('crm_quotes','id,status,created_at',1000)
+ ]);
+ const errors=[leads,inv,calls,touches,web,views,integrations,targets,quotes].filter(x=>x.error);
+ const missing=errors.map(x=>x.error?.message||'Unknown').join(' · ');
+ const L=leads.data||[], I=inv.data||[], C=calls.data||[], T=touches.data||[], W=web.data||[], V=views.data||[], G=integrations.data||[], Q=quotes.data||[], TG=targets.data||[];
+ const won=L.filter(x=>x.stage==='Won'), open=L.filter(x=>!['Won','Lost'].includes(x.stage)), paid=I.filter(x=>x.status==='Paid').reduce((a,x)=>a+Number(x.amount||0),0);
+ const today=new Date();today.setHours(0,0,0,0);const isToday=d=>new Date(d)>=today;
+ const callsToday=C.filter(x=>isToday(x.started_at)), viewsToday=V.filter(x=>isToday(x.viewed_at)), enquiriesToday=L.filter(x=>isToday(x.created_at));
+ const secTotal=C.reduce((a,x)=>a+Number(x.duration_seconds||0),0);
+ const connected=G.filter(x=>x.connection_status==='connected').length;
+ const pipeline=L.filter(x=>!['Won','Lost'].includes(x.stage)).reduce((a,x)=>a+Number(x.value||0),0);
+ const stageNames=['New','Qualified','Proposal','Negotiation','Won','Lost'];
+ const stageHtml=stageNames.map(s=>{const n=L.filter(x=>x.stage===s).length,p=L.length?n/L.length*100:0;return '<div class="item"><span>'+s+' · '+n+'</span><div class="bartrack"><div class="barfill" style="width:'+p+'%"></div></div></div>'}).join('');
+ const src={};L.forEach(x=>src[x.source||'Unknown']=(src[x.source||'Unknown']||0)+1);
+ const sourceHtml=Object.entries(src).sort((a,b)=>b[1]-a[1]).slice(0,7).map(([s,n])=>item(s,n)).join('')||'<p class="muted">No lead source records yet.</p>';
+ const pathCounts={};[...V.map(x=>x.route),...W.map(x=>x.page_path)].forEach(p=>pathCounts[p||'/']=(pathCounts[p||'/']||0)+1);
+ const pathHtml=Object.entries(pathCounts).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([p,n])=>item(p,n)).join('')||'<p class="muted">No page-view events recorded yet.</p>';
+ const integHtml=G.map(x=>'<div class="integration"><b>'+x.display_name+'</b><span class="status '+(x.connection_status==='connected'?'ok':x.connection_status==='error'?'warn':'')+'">'+x.connection_status.replace('_',' ')+'</span><p>'+(x.last_synced_at?'Last sync: '+date(x.last_synced_at):'No sync recorded')+'</p>'+(x.last_error?'<small>'+x.last_error+'</small>':'')+'</div>').join('');
+ const callsHtml=C.length?item('Calls logged',C.length)+item('Call duration',Math.round(secTotal/60)+' minutes')+item('Calls today',callsToday.length)+item('Missed / unanswered',C.filter(x=>['missed','no_answer','busy'].includes(x.call_status)).length):'<p class="muted">No call provider selected or call events imported. Choose a provider and connect its API/webhook before these metrics become live.</p>';
+ const salesHtml=item('Leads in CRM',L.length)+item('Open pipeline',money(pipeline))+item('Won deals',won.length)+item('Paid invoices',money(paid))+item('Quotations',Q.length)+item('Lead follow-up activities',T.length);
+ const teamRows=role==='sales'?TG.filter(x=>x.employee_id===user.id):TG;
+ const targetHtml=teamRows.length?teamRows.map(x=>item('Target · '+date(x.period_start)+' – '+date(x.period_end),money(x.revenue_target)+' / '+fmt(x.leads_target)+' leads / '+fmt(x.calls_target)+' calls')).join(''):'<p class="muted">No sales targets have been entered yet.</p>';
+ $('#root').innerHTML='<h1>Business control centre</h1><p class="sub">Operational snapshot · '+date(new Date())+' · signed in as '+(p.data.email||user.email)+' · '+role+'</p>'+(errors.length?'<div class="notice">Some reporting tables are not installed or not accessible yet. Run <code>supabase/bi-dashboard.sql</code> after the existing CRM migration. Details: '+missing+'</div>':'')+
+ '<div class="grid">'+metric('CRM leads',fmt(L.length),fmt(enquiriesToday.length)+' created today')+metric('Open pipeline',money(pipeline),'Unweighted CRM value')+metric('Won deals',fmt(won.length),'CRM stage = Won')+metric('Paid invoice total',money(paid),'Only invoices marked Paid')+metric('Website page views',fmt(V.length+W.filter(x=>x.event_name==='page_view').length),fmt(viewsToday.length)+' page views today')+metric('Calls logged',fmt(C.length),fmt(callsToday.length)+' today')+metric('Organic/website enquiries',fmt(L.filter(x=>/website|organic|google/i.test(x.source||'')).length),'Based on CRM lead source labels')+metric('Connected integrations',connected+'/'+G.length,'Connections with recorded status')+'</div>'+
+ '<div class="two">'+panel('CRM pipeline',stageHtml)+panel('Lead source mix',sourceHtml)+'</div>'+
+ section('sales','Sales & CRM','<div class="two">'+panel('Sales summary',salesHtml)+panel('Targets',targetHtml)+'</div>')+
+ section('people','Employee activity','<div class="two">'+panel('Follow-up activity',item('Recorded touches',T.length)+item('Calls logged',C.length)+item('Quotations created',Q.length))+panel('Access model','<p class="muted">Owner/back-office access is governed by database policies. Sales accounts should see only their own calls, activities, targets and assigned CRM records. Team-wide employee comparisons are available to authorised staff roles only.</p>')+'</div>')+
+ section('website','Website & landing pages','<div class="two">'+panel('Top tracked landing paths',pathHtml)+panel('Website event coverage',item('Page-view records',V.length)+item('Tracked web events',W.length)+item('Today page views',viewsToday.length)+item('Today web enquiries',enquiriesToday.length)+'<p class="muted">GA4 integration is separate; these counts are only from events actually stored in LawBull Supabase.</p>')+'</div>')+
+ section('seo','SEO performance','<div class="notice">Google Search Console, Bing Webmaster and GA4 are not yet confirmed connected. Search impressions, clicks, rankings, CTR and organic sessions are intentionally not estimated here.</div><div class="two">'+panel('SEO data sources',integHtml)+panel('Current SEO workflow','<p>Track technical/content tasks and pull requests in <a href="https://github.com/anuragrai1109/lawbull.in">the LawBull GitHub repository</a>. The daily SEO task remains a separate scheduled workflow.</p><p><a href="https://github.com/anuragrai1109/lawbull.in/pulls">View SEO pull requests</a></p>')+'</div>')+
+ section('calling','Calling analytics',panel('Call activity',callsHtml))+
+ section('connections','System connections','<div class="notice">Calling platform remains unselected. CRM consolidation is planned across LawBull Supabase and Odoo. This dashboard does not assume that an Odoo database or telephony API is connected.</div><div class="integrations">'+integHtml+'</div><p class="muted">Connection status is a configuration record, not proof of a working sync. Provider credentials must be stored server-side (for example, Vercel environment variables or Supabase secrets), never in this page or GitHub.</p><p><a href="/crm/">Open LawBull CRM</a> · <a href="https://github.com/anuragrai1109/lawbull.in">Repository</a></p>');
+ $('#signout').onclick=async()=>{await sb.auth.signOut();location.reload()};
+}
+$('#signout').onclick=async()=>{await sb.auth.signOut();location.reload()};
+sb.auth.onAuthStateChange((_event,session)=>{if(session)boot()});
+boot();
+})();
+</script></body></html>
