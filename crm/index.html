@@ -81,6 +81,8 @@ form.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:
 .note{font-size:13px;color:var(--mute);margin:18px 0 30px}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:14px;z-index:9}
 .ro [data-a]:not([data-a=quoteFrom]),.ro form.f{display:none!important}.ro [data-a=quoteFrom]{display:none!important}
+.sales .mgr{display:none!important}
+.rolef{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-top:12px}.rolef input{max-width:260px}.rolef select{max-width:140px}
 .av{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accs);color:var(--acc);font-size:12px;font-weight:600;margin-right:8px;vertical-align:middle}
 @media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:7px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 4px}.stack td::before{content:attr(data-l);color:var(--mute)}.funnel .row{grid-template-columns:6em minmax(0,1fr) auto}}
@@ -214,7 +216,7 @@ function pipeline(){
   <label>Market<select id="lmk"><option>India</option><option>Global</option></select></label>
   <label>Service<select id="lsv">${svcOpts}</select></label>
   <label>Value<input id="lvl" type="number" min="0" required></label>
-  <label>Owner<select id="low"><option value="">Unassigned</option>${TEAM.map(t=>`<option value="${esc(t.id)}" ${t.id===me?'selected':''}>${esc(t.n)}</option>`).join('')}</select></label>
+  <label>Owner<select id="low" ${isSales?'disabled':''}>${isSales?'':'<option value="">Unassigned</option>'}${TEAM.map(t=>`<option value="${esc(t.id)}" ${t.id===me?'selected':''}>${esc(t.n)}</option>`).join('')}</select></label>
   <label>Source<select id="lsr"><option>Website</option><option>Referral</option><option>LinkedIn</option><option>Google Ads</option><option>WhatsApp</option><option>Email campaign</option><option>SMS campaign</option></select></label>
   <button class="b p">Add lead</button>
  </form>
@@ -241,13 +243,13 @@ function invoicing(){
  return `<h1>Invoicing</h1><p class="sub">Collected ${lakh(sum(i=>i.status==='Paid'))}, outstanding ${lakh(sum(i=>i.status!=='Paid'))}, of which ${lakh(sum(overdue))} is overdue.</p>
  <div class="kpis"><div class="kpi"><span>Paid</span><b class="up">${lakh(sum(i=>i.status==='Paid'))}</b></div><div class="kpi"><span>Due</span><b>${lakh(sum(i=>i.status!=='Paid'&&!overdue(i)))}</b></div><div class="kpi"><span>Overdue</span><b class="dn">${lakh(sum(overdue))}</b></div></div>
  <div class="scroll"><table class="stack"><thead><tr><th>Invoice</th><th>Client</th><th>Market</th><th>Issued</th><th>Due</th><th>Amount</th><th>Status</th><th></th></tr></thead><tbody>
- ${I.map(i=>{const s=i.status==='Paid'?'Paid':overdue(i)?'Overdue':'Due';return `<tr><td data-l="Invoice">${i.no}</td><td data-l="Client">${esc(i.co)}</td><td data-l="Market">${esc(i.mkt)}</td><td data-l="Issued" class="num">${i.issued}</td><td data-l="Due" class="num">${i.due}</td><td data-l="Amount" class="num"><b>${fmt(i.amt,i.cur)}</b></td><td data-l="Status">${tag(s)}</td><td data-l="">${s!=='Paid'?`<button class="b" data-a="paid" data-no="${i.no}">Mark paid</button> ${s==='Overdue'?`<button class="b" data-a="remind" data-no="${i.no}">Reminder</button>`:''}`:''}</td></tr>`}).join('')}
+ ${I.map(i=>{const s=i.status==='Paid'?'Paid':overdue(i)?'Overdue':'Due';return `<tr><td data-l="Invoice">${i.no}</td><td data-l="Client">${esc(i.co)}</td><td data-l="Market">${esc(i.mkt)}</td><td data-l="Issued" class="num">${i.issued}</td><td data-l="Due" class="num">${i.due}</td><td data-l="Amount" class="num"><b>${fmt(i.amt,i.cur)}</b></td><td data-l="Status">${tag(s)}</td><td data-l="">${s!=='Paid'?`<button class="b mgr" data-a="paid" data-no="${i.no}">Mark paid</button> ${s==='Overdue'?`<button class="b" data-a="remind" data-no="${i.no}">Reminder</button>`:''}`:''}</td></tr>`}).join('')}
  </tbody></table></div>`;
 }
 function campaigns(){
  const C=st.camps.filter(inM2);
  return `<h1>Email, SMS & WhatsApp campaigns</h1><p class="sub">${C.reduce((a,c)=>a+c.leads,0)} leads from ${C.reduce((a,c)=>a+c.sent,0).toLocaleString('en-IN')} messages sent. WhatsApp converts best for Indian SMEs.</p>
- <div class="tools"><button class="b p" data-a="toggleCamp">+ New campaign</button></div>
+ <div class="tools"><button class="b p mgr" data-a="toggleCamp">+ New campaign</button></div>
  <form class="f" id="campF" ${campaigns.open?'':'hidden'}>
   <label>Campaign name<input id="cnm" required></label>
   <label>Channel<select id="cch"><option>Email</option><option>SMS</option><option>WhatsApp</option></select></label>
@@ -262,16 +264,20 @@ function campaigns(){
  <div class="mbar"><span>Leads</span><div></div><span class="num"><b>${c.leads}</b></span></div></div>`}).join('')}</div>`;
 }
 function team(){
- return `<h1>Backend team</h1><p class="sub">Who owns what, and how each person's book is doing.</p>
- <div class="scroll"><table class="stack"><thead><tr><th>Member</th><th>Role</th><th>Open deals</th><th>Pipeline</th><th>Won</th><th>Quotes out</th></tr></thead><tbody>
- ${TEAM.map(t=>{const L=st.leads.filter(l=>l.owner_id===t.id&&inM(l));const op=L.filter(l=>!['Won','Lost'].includes(l.stage));return `<tr><td data-l="Member"><span class="av">${esc(t.n[0]||'?')}</span>${esc(t.n)}</td><td data-l="Role">${esc(t.r)}</td><td data-l="Open deals" class="num">${op.length}</td><td data-l="Pipeline" class="num">${lakh(op.reduce((a,l)=>a+toINR(l.val,l.cur),0))}</td><td data-l="Won" class="num">${lakh(L.filter(l=>l.stage==='Won').reduce((a,l)=>a+toINR(l.val,l.cur),0))}</td><td data-l="Quotes out" class="num">${st.quotes.filter(q=>q.status==='Sent'&&st.leads.some(l=>l.co===q.co&&l.owner_id===t.id)).length}</td></tr>`}).join('')}
+ const rows=isSales?TEAM.filter(t=>t.id===me):TEAM;
+ const roleName={owner:'Admin',staff:'Back office',sales:'Sales'};
+ return `<h1>${isSales?'Your book':'Team'}</h1><p class="sub">${isSales?'Your open deals, wins and quotations.':'Who owns what, and how each person\'s book is doing.'}</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>Member</th><th>Role</th><th>Open deals</th><th>Pipeline</th><th>Won</th><th>Quotes out</th>${isAdmin?'<th></th>':''}</tr></thead><tbody>
+ ${rows.map(t=>{const L=st.leads.filter(l=>l.owner_id===t.id&&inM(l));const op=L.filter(l=>!['Won','Lost'].includes(l.stage));return `<tr><td data-l="Member"><span class="av">${esc(t.n[0]||'?')}</span>${esc(t.n)}<br><small style="color:var(--mute)">${esc(t.email)}</small></td><td data-l="Role">${esc(roleName[t.role]||t.role)}</td><td data-l="Open deals" class="num">${op.length}</td><td data-l="Pipeline" class="num">${lakh(op.reduce((a,l)=>a+toINR(l.val,l.cur),0))}</td><td data-l="Won" class="num">${lakh(L.filter(l=>l.stage==='Won').reduce((a,l)=>a+toINR(l.val,l.cur),0))}</td><td data-l="Quotes out" class="num">${st.quotes.filter(q=>q.status==='Sent'&&q.created_by===t.id).length}</td>${isAdmin?`<td data-l="">${t.role==='owner'?'':`<button class="b" data-a="setRole" data-id="${esc(t.id)}" data-r="customer">Remove</button>`}</td>`:''}</tr>`}).join('')}
  </tbody></table></div>
+ ${isAdmin?`<section class="panel" style="margin-top:22px"><h2>Add a team member</h2><p class="sub" style="margin:0">They first create an account on lawbull.in with their email, then you give them a role here.</p>
+ <form class="rolef" id="roleF"><label>Account email<input id="remail" type="email" required placeholder="name@lawbull.in"></label><label>Role<select id="rrole"><option value="sales">Sales</option><option value="staff">Back office</option></select></label><button class="b p">Give access</button></form></section>`:''}
  <div class="grid2" style="margin-top:22px"><section class="panel"><h2>Activity log</h2><ul class="feed">${st.feed.map(feedLi).join('')}</ul></section>
- <section class="panel"><h2>Access</h2><ul class="feed"><li><b>Owner</b>: anurag.lawbull@gmail.com, full access</li><li><b>Staff</b>: full CRM access. Set a person\'s role to <code>staff</code> in the Supabase <code>profiles</code> table.</li><li><b>Customers</b>: no CRM access; they only see their own records on the website dashboard.</li></ul></section></div>`;
+ <section class="panel"><h2>Who can do what</h2><ul class="feed"><li><b>Admin</b> (anurag.lawbull@gmail.com): everything, including adding and removing team members.</li><li><b>Sales</b>: their own leads and any unassigned enquiry (it becomes theirs once they work it), their own quotations, and invoices raised from them. Can see campaigns. Cannot mark invoices paid, run campaigns or load demo data.</li><li><b>Back office</b>: everything except team roles.</li><li><b>Customers</b>: no CRM access.</li></ul></section></div>`;
 }
 const VIEWS={overview,pipeline,quotations,invoicing,campaigns,team};
 function feedLi(f){return `<li><time>${esc(f.t)}</time><b>${esc(f.name)}</b> ${esc(f.what)}</li>`}
-function emptyState(){return `<h1>Your CRM is ready for its first deal</h1><p class="sub">New enquiries from lawbull.in will appear in the pipeline automatically. You can also add a lead by hand, or load demo data to see every module working and clear it before going live.</p><div class="tools"><a class="b p" href="#pipeline" style="text-decoration:none;display:inline-flex;align-items:center">+ Add first lead</a><button class="b" data-a="loadDemo">Load demo data</button></div>`}
+function emptyState(){return `<h1>Your CRM is ready for its first deal</h1><p class="sub">New enquiries from lawbull.in will appear in the pipeline automatically. You can also add a lead by hand, or load demo data to see every module working and clear it before going live.${isSales?' Ask your Admin to load demo data.':''}</p><div class="tools"><a class="b p" href="#pipeline" style="text-decoration:none;display:inline-flex;align-items:center">+ Add first lead</a><button class="b mgr" data-a="loadDemo">Load demo data</button></div>`}
 function gate(msg,link){$('#nav').innerHTML='';$('#mkt').hidden=true;$('#app').innerHTML=`<h1>${esc(msg)}</h1>${link?`<p class="sub"><a href="../#/login">Sign in on lawbull.in</a> with your staff account, then come back to this page.</p>`:''}`}
 function render(){
  if(!ready)return;
@@ -279,7 +285,7 @@ function render(){
  $('#nav').innerHTML=TABS.map(t=>`<a href="#${t[0]}" class="${t[0]===v?'on':''}">${t[1]}</a>`).join('');
  const empty=!st.leads.length&&!st.quotes.length&&!st.invoices.length&&!st.camps.length;
  const hasDemo=[...st.leads,...st.quotes,...st.invoices,...st.camps].some(x=>x.demo);
- $('#app').innerHTML=((empty&&v==='overview')?emptyState():VIEWS[v]())+`<p class="note">${hasDemo?`Demo rows are loaded. <button class="b" data-a="clearDemo">Clear demo data</button> `:''}Signed in as ${esc(meEmail)}. <a href="../#/dashboard">Back to dashboard</a> · <button class="b" data-a="signout">Sign out</button><br>Prices are drafts until approved. Campaigns and reminders are recorded here but not sent; that needs an email/SMS provider.</p>`;
+ $('#app').innerHTML=((empty&&v==='overview')?emptyState():VIEWS[v]())+`<p class="note">${hasDemo&&!isSales?`Demo rows are loaded. <button class="b mgr" data-a="clearDemo">Clear demo data</button> `:''}Signed in as ${esc(meEmail)}. <a href="../#/dashboard">Back to dashboard</a> · <button class="b" data-a="signout">Sign out</button><br>Prices are drafts until approved. Campaigns and reminders are recorded here but not sent; that needs an email/SMS provider.</p>`;
  if(v==='overview'&&!empty)drawRev();
 }
 let pend=false;
@@ -287,10 +293,11 @@ function softRender(){const a=document.activeElement;if(a&&(a.closest('form')||a
 document.addEventListener('focusout',()=>setTimeout(()=>{if(pend&&!(document.activeElement?.closest('form')||document.activeElement?.id==='q')){pend=false;render()}},0));
 /* ---------- Supabase data layer ---------- */
 const sb=window.supabase.createClient('https://tsyqqzakgpnpjjtaeajq.supabase.co','sb_publishable_4Ah7E-vJCgjqK5Te2GAouw_8IlthCVB');
-let ready=false,me=null,meEmail='',TEAM=[];
+let ready=false,me=null,meEmail='',TEAM=[],myRole='',isAdmin=false,isSales=false;
+async function loadTeam(){const {data}=await sb.from('profiles').select('id,email,role').in('role',['owner','staff','sales']);TEAM=(data||[]).map(p=>({id:p.id,email:p.email||'',n:(p.email||'').split('@')[0],role:p.role}));if(!TEAM.some(t=>t.id===me))TEAM.push({id:me,email:meEmail,n:meEmail.split('@')[0],role:myRole});softRender()}
 const nameOf=id=>TEAM.find(t=>t.id===id)?.n||'';
 const fromLead=r=>({id:r.id,co:r.company,contact:r.contact_name,email:r.email,phone:r.phone,mkt:r.market,svc:r.service,val:+r.value,cur:r.currency,stage:r.stage,owner_id:r.owner_id,own:nameOf(r.owner_id),src:r.source,demo:r.is_demo});
-const fromQuote=r=>({id:r.id,no:r.number,lead_id:r.lead_id,co:r.client,mkt:r.market,cur:r.currency,items:(r.items||[]).map(i=>[i.desc,+i.amount]),status:r.status,inv:r.invoice_number,date:String(r.created_at).slice(0,10),demo:r.is_demo});
+const fromQuote=r=>({id:r.id,created_by:r.created_by,no:r.number,lead_id:r.lead_id,co:r.client,mkt:r.market,cur:r.currency,items:(r.items||[]).map(i=>[i.desc,+i.amount]),status:r.status,inv:r.invoice_number,date:String(r.created_at).slice(0,10),demo:r.is_demo});
 const fromInv=r=>({id:r.id,no:r.number,co:r.client,mkt:r.market,cur:r.currency,amt:+r.amount,issued:r.issued_on,due:r.due_on,status:r.status,demo:r.is_demo});
 const fromCamp=r=>({id:r.id,name:r.name,ch:r.channel,seg:r.audience,aud:r.audience_size,sent:r.sent,open:+r.opened_pct,click:+r.clicked_pct,leads:r.leads,status:r.status,demo:r.is_demo});
 const fromAct=r=>{const d=new Date(r.created_at);const same=d.toDateString()===new Date().toDateString();return{t:same?d.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',hour12:false}):d.toLocaleDateString('en-IN',{day:'numeric',month:'short'}),name:nameOf(r.actor)||'Someone',what:r.action}};
@@ -314,11 +321,12 @@ const iso=x=>`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${Str
 document.addEventListener('click',async e=>{
  const m=e.target.closest('#mkt button');if(m){mkt=m.dataset.m;document.querySelectorAll('#mkt button').forEach(b=>b.classList.toggle('on',b===m));render();return}
  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+ if(a==='setRole'&&isAdmin){const t=TEAM.find(x=>x.id===b.dataset.id);if(!t)return;if(await run(sb.from('profiles').update({role:'customer'}).eq('id',t.id))){await loadTeam();log(`removed ${t.email} from the team`);toast('Access removed')}}
  if(a==='signout'){await sb.auth.signOut();location.href='../#/login';return}
  if(a==='toggleLead'){pipeline.open=!pipeline.open;render()}
  if(a==='toggleQuote'){quotations.open=!quotations.open;quotations.pre=null;render()}
  if(a==='toggleCamp'){campaigns.open=!campaigns.open;render()}
- if(a==='mv'){const l=st.leads.find(x=>x.id===b.dataset.id);const stage=STAGES[STAGES.indexOf(l.stage)+ +b.dataset.d];if(await run(sb.from('crm_leads').update({stage}).eq('id',l.id))){log(`moved ${l.co} to ${stage}`);toast(`${l.co} → ${stage}`)}}
+ if(a==='mv'){const l=st.leads.find(x=>x.id===b.dataset.id);const stage=STAGES[STAGES.indexOf(l.stage)+ +b.dataset.d];if(await run(sb.from('crm_leads').update(isSales?{stage,owner_id:me}:{stage}).eq('id',l.id))){log(`moved ${l.co} to ${stage}`);toast(`${l.co} → ${stage}`)}}
  if(a==='quoteFrom'){const l=st.leads.find(x=>x.id===b.dataset.id);quotations.open=true;quotations.pre=l;location.hash='quotations'}
  const q=st.quotes.find(x=>x.no===b.dataset.no);
  if(a==='qsend'&&await run(sb.from('crm_quotes').update({status:'Sent'}).eq('id',q.id))){log(`sent quotation ${q.no} to ${q.co}`);toast(`${q.no} marked as sent`)}
@@ -335,8 +343,12 @@ document.addEventListener('click',async e=>{
 });
 document.addEventListener('submit',async e=>{
  e.preventDefault();const id=e.target.id,g=s=>$(s).value.trim();pend=false;
- if(id==='leadF'){const mk=g('#lmk');const co=g('#lco');pipeline.open=false;if(await run(sb.from('crm_leads').insert({company:co,market:mk,service:g('#lsv'),value:+g('#lvl')||0,currency:mk==='Global'?'USD':'INR',stage:'New',owner_id:g('#low')||null,source:g('#lsr')}))){log(`added lead ${co}`);toast('Lead added')}}
+ if(id==='leadF'){const mk=g('#lmk');const co=g('#lco');pipeline.open=false;if(await run(sb.from('crm_leads').insert({company:co,market:mk,service:g('#lsv'),value:+g('#lvl')||0,currency:mk==='Global'?'USD':'INR',stage:'New',owner_id:isSales?me:(g('#low')||null),source:g('#lsr')}))){log(`added lead ${co}`);toast('Lead added')}}
  if(id==='quoteF'){const mk=g('#qmk');const no=nextNo(st.quotes,'Q');const co=g('#qco');quotations.open=false;const lead=quotations.pre;quotations.pre=null;if(await run(sb.from('crm_quotes').insert({number:no,lead_id:lead?.id||null,client:co,market:mk,currency:mk==='Global'?'USD':'INR',items:[{desc:g('#qit'),amount:+g('#qam')||0}],status:'Draft'}))){log(`drafted ${no} for ${co}`);toast(`${no} saved as draft`)}}
+ if(id==='roleF'&&isAdmin){const em=g('#remail').toLowerCase();const r=g('#rrole');const {data:pr,error:er}=await sb.from('profiles').select('id,role').eq('email',em).maybeSingle();
+  if(er||!pr){toast(er?'Could not look up that email':'No lawbull.in account with that email yet');return}
+  if(pr.id===me){toast('That is your own Admin account');return}
+  if(await run(sb.from('profiles').update({role:r}).eq('id',pr.id))){await loadTeam();log(`gave ${em} ${r==='sales'?'Sales':'Back office'} access`);toast('Access given')}}
  if(id==='campF'){const nm=g('#cnm');campaigns.open=false;if(await run(sb.from('crm_campaigns').insert({name:nm,channel:g('#cch'),audience:g('#csg'),audience_size:+g('#cau')||0,message:g('#cms'),status:'Draft'}))){log(`drafted ${g('#cch')} campaign "${nm}"`);toast('Campaign saved as draft')}}
  render();
 });
@@ -348,9 +360,9 @@ addEventListener('hashchange',render);
  if(error||!session){gate('Sign in to open the LawBull CRM',true);return}
  me=session.user.id;meEmail=session.user.email||'';
  const {data:prof}=await sb.from('profiles').select('role').eq('id',me).maybeSingle();
- if(!prof||!['owner','staff'].includes(prof.role)){gate('The CRM is for LawBull staff only');return}
- const {data:team}=await sb.from('profiles').select('id,email,role').in('role',['owner','staff']);
- TEAM=(team||[]).map(p=>({id:p.id,n:(p.email||'').split('@')[0],r:p.role==='owner'?'Owner':'Staff'}));
+ if(!prof||!['owner','staff','sales'].includes(prof.role)){gate('The CRM is for the LawBull team only');return}
+ myRole=prof.role;isAdmin=myRole==='owner';isSales=myRole==='sales';document.body.classList.toggle('sales',isSales);
+ await loadTeam();
  ready=true;render();await loadAll();
  sb.channel('crm').on('postgres_changes',{event:'*',schema:'public'},p=>{if(String(p.table).startsWith('crm_'))scheduleReload()}).subscribe();
  sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT')location.href='../#/login'});

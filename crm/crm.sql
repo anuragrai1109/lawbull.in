@@ -1,6 +1,6 @@
 -- LawBull CRM: leads, quotations, invoices, campaigns and activity.
 -- Run AFTER ../supabase/schema.sql (it reuses public.profiles and public.is_lawbull_staff()).
--- Safe to re-run. Only owner/staff accounts can read or write any CRM table.
+-- Safe to re-run. Roles: owner = Admin, staff = back office, sales = sales team, customer = no CRM access.
 
 create table if not exists public.crm_leads (
   id uuid primary key default gen_random_uuid(),
@@ -143,6 +143,44 @@ begin
   end loop;
 end $$;
 
+-- ---------- Roles ----------
+-- owner = Admin (anurag.lawbull@gmail.com): everything, including who is on the team.
+-- staff = back-office (legal/CA): everything in the CRM except team roles.
+-- sales = sales team: their own leads (plus unassigned ones), their own quotes and the
+--         invoices raised from them; can read campaigns and the activity log.
+-- customer = website customers: no CRM access.
+
+do $$
+declare c text;
+begin
+  select conname into c from pg_constraint
+   where conrelid = 'public.profiles'::regclass and contype = 'c' and pg_get_constraintdef(oid) ilike '%role%';
+  if c is not null then execute format('alter table public.profiles drop constraint %I', c); end if;
+end $$;
+alter table public.profiles add constraint profiles_role_check check (role in ('owner', 'staff', 'sales', 'customer'));
+
+create or replace function public.is_lawbull_owner()
+returns boolean language sql stable security definer set search_path = '' as $$
+  select exists (select 1 from public.profiles p where p.id = (select auth.uid()) and p.role = 'owner');
+$$;
+
+create or replace function public.is_lawbull_sales()
+returns boolean language sql stable security definer set search_path = '' as $$
+  select exists (select 1 from public.profiles p where p.id = (select auth.uid()) and p.role = 'sales');
+$$;
+
+grant execute on function public.is_lawbull_owner() to authenticated;
+grant execute on function public.is_lawbull_sales() to authenticated;
+
+-- Only the Admin can change someone's role (and never their own).
+drop policy if exists "profiles role set by owner" on public.profiles;
+create policy "profiles role set by owner"
+  on public.profiles for update to authenticated
+  using ((select public.is_lawbull_owner()) and id <> (select auth.uid()))
+  with check ((select public.is_lawbull_owner()) and role in ('staff', 'sales', 'customer'));
+grant update (role) on public.profiles to authenticated;
+
+-- ---------- CRM access rules ----------
 alter table public.crm_leads enable row level security;
 alter table public.crm_quotes enable row level security;
 alter table public.crm_invoices enable row level security;
@@ -150,14 +188,48 @@ alter table public.crm_campaigns enable row level security;
 alter table public.crm_activity enable row level security;
 
 do $$
-declare t text;
+declare t text; p record;
 begin
   foreach t in array array['crm_leads', 'crm_quotes', 'crm_invoices', 'crm_campaigns', 'crm_activity'] loop
-    execute format('drop policy if exists "crm staff only" on public.%I', t);
-    execute format('create policy "crm staff only" on public.%I for all to authenticated using ((select public.is_lawbull_staff())) with check ((select public.is_lawbull_staff()))', t);
+    for p in select policyname from pg_policies where schemaname = 'public' and tablename = t loop
+      execute format('drop policy %I on public.%I', p.policyname, t);
+    end loop;
+    execute format('create policy "crm back office" on public.%I for all to authenticated using ((select public.is_lawbull_staff())) with check ((select public.is_lawbull_staff()))', t);
     execute format('grant select, insert, update, delete on public.%I to authenticated', t);
   end loop;
 end $$;
+
+-- Sales: own + unassigned leads; anything they create or edit becomes theirs.
+create policy "sales read leads" on public.crm_leads for select to authenticated
+  using ((select public.is_lawbull_sales()) and (owner_id = (select auth.uid()) or owner_id is null));
+create policy "sales add leads" on public.crm_leads for insert to authenticated
+  with check ((select public.is_lawbull_sales()) and owner_id = (select auth.uid()));
+create policy "sales edit leads" on public.crm_leads for update to authenticated
+  using ((select public.is_lawbull_sales()) and (owner_id = (select auth.uid()) or owner_id is null))
+  with check ((select public.is_lawbull_sales()) and owner_id = (select auth.uid()));
+
+-- Sales: their own quotations.
+create policy "sales read quotes" on public.crm_quotes for select to authenticated
+  using ((select public.is_lawbull_sales()) and created_by = (select auth.uid()));
+create policy "sales add quotes" on public.crm_quotes for insert to authenticated
+  with check ((select public.is_lawbull_sales()) and created_by = (select auth.uid()));
+create policy "sales edit quotes" on public.crm_quotes for update to authenticated
+  using ((select public.is_lawbull_sales()) and created_by = (select auth.uid()))
+  with check ((select public.is_lawbull_sales()) and created_by = (select auth.uid()));
+
+-- Sales: see and raise invoices from their own quotes; only back office marks them paid.
+create policy "sales read invoices" on public.crm_invoices for select to authenticated
+  using ((select public.is_lawbull_sales()) and quote_id in (select id from public.crm_quotes where created_by = (select auth.uid())));
+create policy "sales raise invoices" on public.crm_invoices for insert to authenticated
+  with check ((select public.is_lawbull_sales()) and status = 'Due' and quote_id in (select id from public.crm_quotes where created_by = (select auth.uid())));
+
+-- Sales: read campaigns; read and add to the activity log as themselves.
+create policy "sales read campaigns" on public.crm_campaigns for select to authenticated
+  using ((select public.is_lawbull_sales()));
+create policy "sales read activity" on public.crm_activity for select to authenticated
+  using ((select public.is_lawbull_sales()));
+create policy "sales log activity" on public.crm_activity for insert to authenticated
+  with check ((select public.is_lawbull_sales()) and actor = (select auth.uid()));
 
 -- Live updates for everyone with the CRM open.
 do $$
