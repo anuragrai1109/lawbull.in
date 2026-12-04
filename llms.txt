@@ -1,0 +1,18 @@
+# LawBull Financials
+> LawBull is an India-focused intermediary platform for legal, finance, compliance and e-government service discovery, connecting users with independent professionals and AI-assisted tools. It is not a law firm and does not itself provide legal representation.
+
+## Website
+- https://www.lawbull.in/
+
+## Service information
+- [Legal Document Drafting Services in India](https://www.lawbull.in/services/legal-document-drafting/): Get agreements, contracts, rent documents, NDAs and business legal drafts prepared with LawBull and reviewed by independent legal professionals.
+- [Legal Notice Drafting and Reply Assistance](https://www.lawbull.in/services/legal-notice-drafting/): Organise facts and documents for legal notice drafting, notice replies and dispute-related correspondence with LawBull.
+- [Business Registration and Startup Compliance](https://www.lawbull.in/services/business-registration/): Explore company and LLP registration assistance, MSME/Udyam, GST and ongoing business compliance support through LawBull.
+- [Income Tax, GST and Tax Compliance Support](https://www.lawbull.in/services/tax-compliance/): Get organised for income tax return filing, GST registration and returns, tax notices and business tax compliance with LawBull.
+- [Business Finance and Financial Advisory](https://www.lawbull.in/services/financial-advisory/): Business finance support for budgeting, financial planning, management reporting and compliance coordination through LawBull.
+- [Traffic E-Challan Assistance](https://www.lawbull.in/services/vehicle-challan-assistance/): Understand traffic e-challan details, payment records and available resolution routes. LawBull helps organise documents and connect users with assistance.
+- [E-Stamping and Agreement Assistance](https://www.lawbull.in/services/e-stamp-agreement/): Get help preparing agreement information and understanding e-stamp and execution requirements with LawBull.
+- [Finance Software and Business Workflows](https://www.lawbull.in/services/finance-software/): Explore finance software and workflow solutions for invoicing, expenses, reporting and business records with LawBull.
+
+## Important scope note
+Service availability, professional credentials, fees, statutory requirements and timelines must be confirmed before engagement. Legal and tax outcomes depend on facts and applicable law.
