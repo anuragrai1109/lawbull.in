@@ -1901,6 +1901,8 @@ function setupDashboardActions(){
 }
 
 async function recordPageView(route){
+  // Never record sign-in / password-reset callback URLs: they carry access tokens.
+  if(/(access_token|refresh_token|type=recovery|[?&#]code=|error_description)/i.test(route)) return;
   if(route===lbLastTrackedRoute) return;
   lbLastTrackedRoute=route;
   const {error:insertError}=await lbSupabase.from('page_views').insert({
