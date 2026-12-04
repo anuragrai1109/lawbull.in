@@ -41,7 +41,8 @@ async function boot(){
  const errors=[leads,inv,calls,touches,web,views,integrations,targets,quotes].filter(x=>x.error);
  const missing=errors.map(x=>x.error?.message||'Unknown').join(' · ');
  const L=(leads.data||[]).filter(x=>!x.is_demo), I=(inv.data||[]).filter(x=>!x.is_demo), C=calls.data||[], T=touches.data||[], W=web.data||[], V=views.data||[], G=integrations.data||[], Q=(quotes.data||[]).filter(x=>!x.is_demo), TG=targets.data||[];
- const won=L.filter(x=>x.stage==='Won'), open=L.filter(x=>!['Won','Lost'].includes(x.stage));\n const paidInr=I.filter(x=>x.status==='Paid'&&x.currency==='INR').reduce((a,x)=>a+Number(x.amount||0),0), paidUsd=I.filter(x=>x.status==='Paid'&&x.currency==='USD').reduce((a,x)=>a+Number(x.amount||0),0);
+ const won=L.filter(x=>x.stage==='Won'), open=L.filter(x=>!['Won','Lost'].includes(x.stage));
+ const paidInr=I.filter(x=>x.status==='Paid'&&x.currency==='INR').reduce((a,x)=>a+Number(x.amount||0),0), paidUsd=I.filter(x=>x.status==='Paid'&&x.currency==='USD').reduce((a,x)=>a+Number(x.amount||0),0);
  const today=new Date();today.setHours(0,0,0,0);const isToday=d=>new Date(d)>=today;
  const callsToday=C.filter(x=>isToday(x.started_at)), viewsToday=V.filter(x=>isToday(x.viewed_at)), enquiriesToday=L.filter(x=>isToday(x.created_at));
  const secTotal=C.reduce((a,x)=>a+Number(x.duration_seconds||0),0);
