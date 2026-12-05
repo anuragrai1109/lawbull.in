@@ -25,14 +25,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#1f2937;--ink2:#ffffff;--ink3:#f3f2ef;--paper:#f8f8f6;--seal:#8a6a43;--sealbright:#8a6a43;
-  --brass:#8a6a43;--brasslight:#8a6a43;--line-dark:#e6e4df;--line-light:#8a6a43;
-  --ink-soft:#667085;--paper-soft:#667085;--serif:'Fraunces',Georgia,serif;--sans:'IBM Plex Sans',Arial,sans-serif;
+  --ink:#140a2e;--ink2:#1e1145;--ink3:#281759;--paper:#f4eeff;--seal:#ff2e93;--sealbright:#ff5cad;
+  --brass:#ffb800;--brasslight:#ffd23f;--line-dark:#3a2a7a;--line-light:#7c5cff;
+  --ink-soft:#b8aee0;--paper-soft:#6a5a9c;--serif:'Fraunces',Georgia,serif;--sans:'IBM Plex Sans',Arial,sans-serif;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--ink);color:#667085;font-family:var(--sans);padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--ink);color:#f1ecff;font-family:var(--sans);padding-top:env(safe-area-inset-top,0px)}
 a{text-decoration:none;color:inherit}
 h1,h2,h3,h4{font-family:var(--serif);font-weight:600;margin:0}
 p{line-height:1.7;color:var(--ink-soft)}
@@ -40,7 +40,7 @@ p{line-height:1.7;color:var(--ink-soft)}
 .file-no{font-size:12px;color:var(--brasslight);border:1px solid var(--line-dark);display:inline-block;padding:5px 11px;border-radius:2px}
 .btn-primary{background:var(--seal);color:#ffffff;padding:13px 20px;border-radius:2px;font-weight:600;font-size:13.5px;border:1px solid var(--seal);display:inline-block;cursor:pointer}
 .btn-primary:hover{background:var(--sealbright)}
-.btn-ghost{border:1px solid var(--line-light);color:#667085;padding:13px 20px;border-radius:2px;font-size:13.5px;display:inline-block}
+.btn-ghost{border:1px solid var(--line-light);color:#efe9ff;padding:13px 20px;border-radius:2px;font-size:13.5px;display:inline-block}
 .btn-ghost:hover{border-color:#fff;color:#fff}
 .btn-sm{font-size:12px;padding:9px 14px}
 
@@ -50,7 +50,7 @@ p{line-height:1.7;color:var(--ink-soft)}
 .brand img{height:34px;width:auto;display:block}
 .brand b{color:var(--brasslight)}
 .tabs{display:flex;gap:1px;flex-wrap:wrap}
-.tabs a{padding:9px 11px;font-size:12.5px;color:#667085;border-bottom:2px solid transparent;white-space:nowrap}
+.tabs a{padding:9px 11px;font-size:12.5px;color:#d4cafa;border-bottom:2px solid transparent;white-space:nowrap}
 .tabs a:hover,.tabs a.on{color:#fff;border-color:var(--brass)}
 .book{border:1px solid var(--brass);color:var(--brasslight);padding:9px 15px;border-radius:2px;font-size:12.5px;white-space:nowrap}
 .book:hover{background:var(--brass);color:var(--ink)}
@@ -113,13 +113,13 @@ section,.pg{padding:64px 0}
 .expert h4{font-size:19px;color:var(--hd);margin:6px 0}
 .expert .exp{font-size:12px;color:var(--ink-soft);margin-bottom:10px}
 .spec{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
-.spec span{border:1px solid var(--line-dark);border-radius:20px;padding:4px 9px;font-size:10.5px;color:#667085}
+.spec span{border:1px solid var(--line-dark);border-radius:20px;padding:4px 9px;font-size:10.5px;color:#d4cafa}
 @media(max-width:950px){.experts{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.experts{grid-template-columns:1fr}}
 
 /* registration list */
 .reglist{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.reglist a{background:var(--ink2);border:1px solid var(--line-dark);border-radius:3px;padding:16px 18px;font-size:14px;color:#667085;display:flex;justify-content:space-between}
+.reglist a{background:var(--ink2);border:1px solid var(--line-dark);border-radius:3px;padding:16px 18px;font-size:14px;color:#efe9ff;display:flex;justify-content:space-between}
 .reglist a:hover{border-color:var(--brass)}
 @media(max-width:800px){.reglist{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.reglist{grid-template-columns:1fr}}
@@ -150,7 +150,7 @@ section,.pg{padding:64px 0}
 .promoband{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .promo{border-radius:4px;padding:22px;color:#ffffff;position:relative;overflow:hidden}
 .promo h4{font-size:18px;margin-bottom:6px;color:#ffffff}
-.promo p{color:#667085;font-size:12.5px;margin-bottom:14px}
+.promo p{color:#f1ecff;font-size:12.5px;margin-bottom:14px}
 .promo a{font-size:12.5px;font-weight:600;border-bottom:1px solid currentColor;padding-bottom:2px}
 @media(max-width:900px){.promoband{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.promoband{grid-template-columns:1fr}}
@@ -161,7 +161,7 @@ section,.pg{padding:64px 0}
 .prod .ptag{font-size:11px;color:var(--brasslight);text-transform:uppercase;letter-spacing:.4px}
 .prod h3{font-size:22px;color:var(--hd);margin:8px 0 8px}
 .prod p{font-size:13px;margin-bottom:14px}
-.prod ul{list-style:none;margin:0 0 18px;padding:0;font-size:12.5px;color:#667085}
+.prod ul{list-style:none;margin:0 0 18px;padding:0;font-size:12.5px;color:#d4cafa}
 .prod li{padding:5px 0;border-bottom:1px dashed var(--line-dark)}
 @media(max-width:800px){.prodgrid{grid-template-columns:1fr}}
 
@@ -179,7 +179,7 @@ section,.pg{padding:64px 0}
 .article .cat{color:var(--brasslight);font-size:12px;text-transform:uppercase}
 .article h1{font-size:clamp(26px,4vw,40px);margin:14px 0 10px;color:var(--hd);line-height:1.2}
 .article .meta{font-size:12px;color:#6c7583;margin-bottom:28px}
-.article p{font-size:15px;color:#667085;margin:0 0 18px}
+.article p{font-size:15px;color:#d4cafa;margin:0 0 18px}
 .back{display:inline-block;margin-bottom:22px;font-size:13px;color:var(--brasslight)}
 
 .about-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
@@ -205,19 +205,19 @@ section,.pg{padding:64px 0}
 .slip .row span:first-child{color:var(--paper-soft)}
 .slip .head{font-family:var(--serif);font-size:17px;margin-bottom:12px;color:var(--seal)}
 .chat{background:var(--ink);border:1px solid var(--line-dark);border-radius:3px;padding:16px}
-.bubble{padding:10px 13px;border-radius:3px;background:#f1f0ec;margin:8px 0;color:#667085;font-size:12.5px;max-width:88%}
-.bubble.you{margin-left:auto;background:transparent;border:1px solid var(--line-dark);color:#667085}
+.bubble{padding:10px 13px;border-radius:3px;background:#2a1a63;margin:8px 0;color:#d4cafa;font-size:12.5px;max-width:88%}
+.bubble.you{margin-left:auto;background:transparent;border:1px solid var(--line-dark);color:#efe9ff}
 @media(max-width:850px){.seg-hero{grid-template-columns:1fr}.offer-row{grid-template-columns:1fr}}
 
 .form{display:grid;grid-template-columns:1fr 1fr;gap:13px;max-width:740px}
-.form input,.form select,.form textarea{background:var(--ink2);border:1px solid var(--line-dark);color:#667085;padding:13px;border-radius:2px;font-family:var(--sans);font-size:13px}
+.form input,.form select,.form textarea{background:var(--ink2);border:1px solid var(--line-dark);color:#f1ecff;padding:13px;border-radius:2px;font-family:var(--sans);font-size:13px}
 .form textarea{grid-column:1/-1;min-height:105px;resize:vertical}
 .form button{grid-column:1/-1;justify-self:start;cursor:pointer}
 .confirm{grid-column:1/-1;font-size:12.5px;color:var(--brasslight);display:none}
 footer{border-top:1px solid var(--line-dark);padding:40px 6% calc(32px + env(safe-area-inset-bottom,0px));max-width:1220px;margin:0 auto}
 .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:24px;margin-bottom:26px}
 .fgrid h5{color:var(--hd);font-size:13px;margin-bottom:12px;font-family:var(--sans)}
-.fgrid a{display:block;font-size:12.5px;color:#667085;padding:5px 0}
+.fgrid a{display:block;font-size:12.5px;color:#b8aee0;padding:5px 0}
 .fgrid a:hover{color:var(--brasslight)}
 .fbottom{border-top:1px solid var(--line-dark);padding-top:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:#6c7583;font-size:11.5px}
 @media(max-width:800px){.fgrid{grid-template-columns:1fr 1fr}}
@@ -225,98 +225,98 @@ footer{border-top:1px solid var(--line-dark);padding:40px 6% calc(32px + env(saf
 
 
 /* light vibrant theme layer */
-:root{--ink:#f8f8f6;--ink2:#ffffff;--ink3:#f1f0ec;--paper:#ffffff;--seal:#8a6a43;--sealbright:#8a6a43;--brass:#8a6a43;--brasslight:#8a6a43;--line-dark:#e6e4df;--line-light:#8a6a43;--ink-soft:#667085;--paper-soft:#667085;--hd:#1f2937;color-scheme:light}
-body{color:#1f2937;background:radial-gradient(900px 500px at 92% -8%,#f8f8f6 0%,transparent 60%),radial-gradient(800px 450px at -8% 14%,#f8f8f6 0%,transparent 60%),radial-gradient(800px 420px at 50% 100%,#f8f8f6 0%,transparent 60%),#f8f8f6;background-attachment:fixed}
-.nav{background:#ffffffe8;border-bottom:1px solid #e6e4df}
+:root{--ink:#fbf8ff;--ink2:#ffffff;--ink3:#f1ebff;--paper:#ffffff;--seal:#ff2e93;--sealbright:#ff5cad;--brass:#ff9f1c;--brasslight:#d6247f;--line-dark:#e3d9ff;--line-light:#7c5cff;--ink-soft:#5f5490;--paper-soft:#8a7fb8;--hd:#1d1140;color-scheme:light}
+body{color:#2a1f55;background:radial-gradient(900px 500px at 92% -8%,#ffd6ea 0%,transparent 60%),radial-gradient(800px 450px at -8% 14%,#d6e9ff 0%,transparent 60%),radial-gradient(800px 420px at 50% 100%,#fff0b8 0%,transparent 60%),#fbf8ff;background-attachment:fixed}
+.nav{background:#ffffffe8;border-bottom:1px solid #e3d9ff}
 .brand{color:var(--hd)}
-.tabs a{color:#475467}
-.tabs a:hover,.tabs a.on{color:var(--hd);border-color:#8a6a43}
-.btn-primary{background:linear-gradient(135deg,#8a6a43,#8a6a43);border:none;border-radius:10px;box-shadow:0 8px 22px #8a6a4344;color:#fff}
-.btn-primary:hover{background:linear-gradient(135deg,#8a6a43,#8a6a43);transform:translateY(-1px)}
-.btn-ghost{color:#475467;border:1.5px solid #8a6a43;background:#fff;border-radius:10px}
-.btn-ghost:hover{background:#8a6a43;color:#fff;border-color:#8a6a43}
-.book{border:1.5px solid #8a6a43;color:#8a6a43;border-radius:10px}
-.book:hover{background:#8a6a43;color:#fff}
-.nav .login{font-size:12.5px;font-weight:600;color:#8a6a43;padding:9px 6px;white-space:nowrap;text-decoration:none}
+.tabs a{color:#4a3d80}
+.tabs a:hover,.tabs a.on{color:var(--hd);border-color:#ff2e93}
+.btn-primary{background:linear-gradient(135deg,#ff2e93,#ff7a3d);border:none;border-radius:10px;box-shadow:0 8px 22px #ff2e9344;color:#fff}
+.btn-primary:hover{background:linear-gradient(135deg,#ff5cad,#ff9a5c);transform:translateY(-1px)}
+.btn-ghost{color:#5b2fd6;border:1.5px solid #7c5cff;background:#fff;border-radius:10px}
+.btn-ghost:hover{background:#7c5cff;color:#fff;border-color:#7c5cff}
+.book{border:1.5px solid #7c3aed;color:#7c3aed;border-radius:10px}
+.book:hover{background:#7c3aed;color:#fff}
+.nav .login{font-size:12.5px;font-weight:600;color:#7c3aed;padding:9px 6px;white-space:nowrap;text-decoration:none}
 .nav .login:hover{text-decoration:underline}
-.hero h1 em{background:linear-gradient(90deg,#8a6a43,#8a6a43,#8a6a43);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
-.file-no{color:#8a6a43;border-color:#d3c4ff;background:#fff;border-radius:20px}
-.chipbar{background:#fff;color:var(--hd);border:1px solid #e6e4df;border-radius:16px;box-shadow:0 10px 28px #8a6a431f}
+.hero h1 em{background:linear-gradient(90deg,#ff2e93,#7c3aed,#2979ff);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.file-no{color:#7c3aed;border-color:#d3c4ff;background:#fff;border-radius:20px}
+.chipbar{background:#fff;color:var(--hd);border:1px solid #e3d9ff;border-radius:16px;box-shadow:0 10px 28px #7c3aed1f}
 .chipbar .chip{color:var(--hd)}
-.chipbar input,.lcard input,.lcard select,.form input,.form select,.form textarea{background:#f8f8f6;color:var(--hd);border:1px solid #e6e4df;border-radius:8px}
-.chipbar .sbtn,.lcard button{background:linear-gradient(135deg,#8a6a43,#8a6a43);color:#fff;border-radius:8px}
+.chipbar input,.lcard input,.lcard select,.form input,.form select,.form textarea{background:#faf7ff;color:var(--hd);border:1px solid #d6c9ff;border-radius:8px}
+.chipbar .sbtn,.lcard button{background:linear-gradient(135deg,#7c3aed,#2979ff);color:#fff;border-radius:8px}
 .lcard button:hover{background:linear-gradient(135deg,#9b5cff,#4d94ff)}
-.lcard{background:#fff;color:var(--hd);border-radius:14px;box-shadow:0 10px 28px #8a6a431a}
+.lcard{background:#fff;color:var(--hd);border-radius:14px;box-shadow:0 10px 28px #7c3aed1a}
 .lcard h4{color:var(--hd)}
-.lcard .sub{color:#667085}
-.counters b{background:linear-gradient(90deg,#8a6a43,#8a6a43);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
-.case,.expert,.svctile,.prod,.bcard,.value,.reglist a,.chat{background:#fff;border-color:#e6e4df;border-radius:14px;box-shadow:0 6px 18px #8a6a4312;transition:transform .2s,box-shadow .2s,border-color .2s}
-.case:hover,.expert:hover,.svctile:hover,.bcard:hover,.reglist a:hover{transform:translateY(-3px);box-shadow:0 14px 32px #8a6a432e;border-color:#8a6a43}
-.reglist a{color:#1f2937}
-.catpill{background:#fff;color:#344054;border-color:#e6e4df}
-.catpill:hover{background:#f1f0ec;color:var(--hd);border-color:#8a6a43}
-.spec span{color:#475467;border-color:#e6e4df;background:#f8f8f6}
-.prod ul,.article p{color:#344054}
-.bubble{background:#f1f0ec;color:#344054}
-.bubble.you{background:#fff;color:#1f2937;border-color:#e6e4df}
-.slip{background:#fff;color:var(--hd);box-shadow:0 22px 45px -22px #8a6a4399;border:1px solid #e6e4df}
-.fgrid a{color:#667085}
-.fgrid a:hover{color:#8a6a43}
+.lcard .sub{color:#6a5fa0}
+.counters b{background:linear-gradient(90deg,#ff2e93,#7c3aed);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.case,.expert,.svctile,.prod,.bcard,.value,.reglist a,.chat{background:#fff;border-color:#e3d9ff;border-radius:14px;box-shadow:0 6px 18px #7c3aed12;transition:transform .2s,box-shadow .2s,border-color .2s}
+.case:hover,.expert:hover,.svctile:hover,.bcard:hover,.reglist a:hover{transform:translateY(-3px);box-shadow:0 14px 32px #7c3aed2e;border-color:#7c5cff}
+.reglist a{color:#2a1f55}
+.catpill{background:#fff;color:#3a2d75;border-color:#d6c9ff}
+.catpill:hover{background:#efe8ff;color:var(--hd);border-color:#7c5cff}
+.spec span{color:#4a3d80;border-color:#d6c9ff;background:#faf7ff}
+.prod ul,.article p{color:#3a2d75}
+.bubble{background:#f1ebff;color:#3a2d75}
+.bubble.you{background:#fff;color:#2a1f55;border-color:#d6c9ff}
+.slip{background:#fff;color:var(--hd);box-shadow:0 22px 45px -22px #7c3aed99;border:1px solid #e3d9ff}
+.fgrid a{color:#5f5490}
+.fgrid a:hover{color:#d6247f}
 .fbottom,.bcard .meta,.article .meta{color:#7d72ad}
-.promo{border-radius:14px;box-shadow:0 12px 28px #8a6a4333}
+.promo{border-radius:14px;box-shadow:0 12px 28px #7c3aed33}
 .promo p{color:#fff;opacity:.92}
 
 /* new sections */
 @media(max-width:1050px){.nav-row{flex-wrap:wrap}.tabs{display:flex;order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}}
-.tabs a.joinTab{background:linear-gradient(135deg,#8a6a43,#8a6a43);color:#fff;border-radius:20px;border-bottom:none;margin-left:6px;font-weight:600}
+.tabs a.joinTab{background:linear-gradient(135deg,#ff2e93,#7c3aed);color:#fff;border-radius:20px;border-bottom:none;margin-left:6px;font-weight:600}
 .tabs a.joinTab:hover,.tabs a.joinTab.on{color:#fff;filter:brightness(1.1)}
-.swbar{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:center;background:linear-gradient(120deg,#1f2937 0%,#8a6a43 55%,#8a6a43 120%);color:#fff;border-radius:18px;padding:26px 30px;box-shadow:0 16px 36px #8a6a4344}
+.swbar{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:center;background:linear-gradient(120deg,#2a0f6b 0%,#7c3aed 55%,#ff2e93 120%);color:#fff;border-radius:18px;padding:26px 30px;box-shadow:0 16px 36px #7c3aed44}
 .swbar h3{color:#fff;font-size:clamp(19px,2.2vw,26px);margin:8px 0 6px;line-height:1.2}
-.swbar p{color:#667085;font-size:13px;margin:0 0 12px}
-.swtag{display:inline-block;background:#8a6a43;color:#1f2937;font-size:10.5px;font-weight:700;letter-spacing:.8px;padding:4px 10px;border-radius:20px}
+.swbar p{color:#f1ecff;font-size:13px;margin:0 0 12px}
+.swtag{display:inline-block;background:#ffd23f;color:#2a0f6b;font-size:10.5px;font-weight:700;letter-spacing:.8px;padding:4px 10px;border-radius:20px}
 .swchips{display:flex;gap:8px;flex-wrap:wrap}
 .swchips a{background:#ffffff26;border:1px solid #ffffff55;color:#fff;font-size:11.5px;padding:5px 11px;border-radius:20px}
 .swchips a:hover{background:#fff;color:#4b1fb8}
 .swform{display:flex;flex-direction:column;gap:10px}
-.swform input{background:#fff;color:#1f2937;border:none;border-radius:10px;padding:14px;font-size:13.5px;font-family:var(--sans)}
+.swform input{background:#fff;color:#1d1140;border:none;border-radius:10px;padding:14px;font-size:13.5px;font-family:var(--sans)}
 @media(max-width:850px){.swbar{grid-template-columns:1fr;padding:22px}}
 .stages{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.stage{background:#fff;border:1px solid #e6e4df;border-top:5px solid var(--sc);border-radius:14px;padding:22px;box-shadow:0 6px 18px #8a6a4312}
+.stage{background:#fff;border:1px solid #e3d9ff;border-top:5px solid var(--sc);border-radius:14px;padding:22px;box-shadow:0 6px 18px #7c3aed12}
 .stage .sn{font-family:var(--serif);font-size:13px;color:var(--sc);font-weight:700;letter-spacing:1px}
 .stage h3{font-size:21px;color:var(--hd);margin:4px 0 4px}
 .stage .sd{font-size:12.5px;margin:0 0 12px}
 .stage ul{list-style:none;margin:0;padding:0}
-.stage li{font-size:12.5px;color:#344054;padding:6px 0 6px 18px;border-top:1px dashed #e6e4df;position:relative}
+.stage li{font-size:12.5px;color:#3a2d75;padding:6px 0 6px 18px;border-top:1px dashed #e3d9ff;position:relative}
 .stage li:before{content:"";position:absolute;left:0;top:12px;width:8px;height:8px;border-radius:50%;background:var(--sc)}
 @media(max-width:950px){.stages{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.stages{grid-template-columns:1fr}}
 .swgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.swcard{background:#fff;border:1px solid #e6e4df;border-left:5px solid #8a6a43;border-radius:12px;padding:18px 20px;box-shadow:0 6px 18px #8a6a4312}
+.swcard{background:#fff;border:1px solid #e3d9ff;border-left:5px solid #7c3aed;border-radius:12px;padding:18px 20px;box-shadow:0 6px 18px #7c3aed12}
 .swcard h4{color:var(--hd);font-size:16px;margin-bottom:6px}.swcard p{font-size:12.5px;margin:0}
 @media(max-width:700px){.swgrid{grid-template-columns:1fr}}
 .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
-.step{background:#fff;border:1px solid #e6e4df;border-radius:12px;padding:18px}
-.step b{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#8a6a43,#8a6a43);color:#fff;font-size:13px;margin-bottom:10px}
+.step{background:#fff;border:1px solid #e3d9ff;border-radius:12px;padding:18px}
+.step b{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#ff2e93,#7c3aed);color:#fff;font-size:13px;margin-bottom:10px}
 .step h4{color:var(--hd);font-size:14.5px;margin-bottom:5px}.step p{font-size:12px;margin:0}
 @media(max-width:950px){.steps{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.steps{grid-template-columns:1fr}}
-.swhero{background:#fff;border:1px solid #e6e4df;border-radius:16px;padding:22px;box-shadow:0 18px 40px -18px #8a6a4377;transform:rotate(-2deg)}
-.swline{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed #e6e4df;padding:10px 0;font-size:12.5px}
-.swline:last-child{border-bottom:none}.swline span{color:#667085}.swline b{color:var(--hd);text-align:right}
-.joinband{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;background:linear-gradient(120deg,#8a6a43,#8a6a43);color:#fff;border-radius:18px;padding:26px 30px;box-shadow:0 16px 36px #8a6a4344}
+.swhero{background:#fff;border:1px solid #e3d9ff;border-radius:16px;padding:22px;box-shadow:0 18px 40px -18px #7c3aed77;transform:rotate(-2deg)}
+.swline{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed #d6c9ff;padding:10px 0;font-size:12.5px}
+.swline:last-child{border-bottom:none}.swline span{color:#6a5fa0}.swline b{color:var(--hd);text-align:right}
+.joinband{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;background:linear-gradient(120deg,#ff2e93,#ff7a3d);color:#fff;border-radius:18px;padding:26px 30px;box-shadow:0 16px 36px #ff2e9344}
 .joinband h3{color:#fff;font-size:26px;margin:8px 0 4px}.joinband p{color:#fff;margin:0;max-width:520px;font-size:13.5px}
-.joinband .swtag{background:#fff;color:#8a6a43}
+.joinband .swtag{background:#fff;color:#d6247f}
 .jbbtns{display:flex;gap:12px;flex-wrap:wrap}
-.joinband .btn-primary{background:#fff;color:#8a6a43;box-shadow:none}
+.joinband .btn-primary{background:#fff;color:#d6247f;box-shadow:none}
 .joinband .btn-primary:hover{background:#fff4fa}
 .joinband .btn-ghost{background:transparent;color:#fff;border-color:#fff}
-.joinband .btn-ghost:hover{background:#fff;color:#8a6a43}
+.joinband .btn-ghost:hover{background:#fff;color:#d6247f}
 .joingrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.jcard{background:#fff;border:1px solid #e6e4df;border-top:6px solid var(--jc);border-radius:16px;padding:26px;box-shadow:0 8px 24px #8a6a431a;display:flex;flex-direction:column}
+.jcard{background:#fff;border:1px solid #e3d9ff;border-top:6px solid var(--jc);border-radius:16px;padding:26px;box-shadow:0 8px 24px #7c3aed1a;display:flex;flex-direction:column}
 .jcard .ptag{font-size:11px;color:var(--jc);text-transform:uppercase;letter-spacing:.5px;font-weight:700}
 .jcard h3{font-size:23px;color:var(--hd);margin:8px 0}
-.jcard h5{font-family:var(--sans);font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;color:#667085;margin:16px 0 8px}
-.jcard ul{margin:0 0 6px;padding-left:18px;font-size:13px;color:#344054;line-height:1.7}
+.jcard h5{font-family:var(--sans);font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;color:#6a5fa0;margin:16px 0 8px}
+.jcard ul{margin:0 0 6px;padding-left:18px;font-size:13px;color:#3a2d75;line-height:1.7}
 .jcard .btn-primary{margin-top:auto;align-self:flex-start}
 .jcard .spec{margin-bottom:0}
 @media(max-width:850px){.joingrid{grid-template-columns:1fr}}
@@ -325,121 +325,121 @@ body{color:#1f2937;background:radial-gradient(900px 500px at 92% -8%,#f8f8f6 0%,
 .advhead h2{font-size:clamp(24px,3vw,34px)}
 .advcta{display:flex;gap:10px;flex-wrap:wrap}
 .advtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.advtabs button{font-family:var(--sans);font-size:13px;font-weight:600;padding:10px 18px;border-radius:24px;border:1.5px solid #e6e4df;background:#fff;color:#475467;cursor:pointer}
+.advtabs button{font-family:var(--sans);font-size:13px;font-weight:600;padding:10px 18px;border-radius:24px;border:1.5px solid #d6c9ff;background:#fff;color:#4a3d80;cursor:pointer}
 .advtabs button:hover{border-color:var(--tc)}
-.advtabs button.on{background:var(--tc);border-color:var(--tc);color:#fff;box-shadow:0 6px 16px #8a6a4333}
+.advtabs button.on{background:var(--tc);border-color:var(--tc);color:#fff;box-shadow:0 6px 16px #7c3aed33}
 .advpane{grid-template-columns:repeat(3,1fr);gap:14px}
-.advcard{background:#fff;border:1px solid #e6e4df;border-top:5px solid var(--ac);border-radius:14px;padding:18px 18px 14px;box-shadow:0 6px 18px #8a6a4312}
+.advcard{background:#fff;border:1px solid #e3d9ff;border-top:5px solid var(--ac);border-radius:14px;padding:18px 18px 14px;box-shadow:0 6px 18px #7c3aed12}
 .advcard h4{color:var(--hd);font-size:16px;margin-bottom:10px}
 .advitems{display:flex;flex-wrap:wrap;gap:6px}
-.advitems span{font-size:11.5px;color:#344054;background:#f1f0ec;border:1px solid #e6e4df;border-radius:14px;padding:4px 10px}
+.advitems span{font-size:11.5px;color:#3a2d75;background:#f6f1ff;border:1px solid #e3d9ff;border-radius:14px;padding:4px 10px}
 @media(max-width:950px){.advpane{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.advpane{grid-template-columns:1fr}}
 .deskrow{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:18px;padding:14px 16px;background:#fff;border:1px dashed #cdbcff;border-radius:14px}
-.desklbl{font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;color:#667085;font-weight:700;margin-right:6px}
+.desklbl{font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;color:#6a5fa0;font-weight:700;margin-right:6px}
 .deskp{display:flex;align-items:center;gap:8px}
-.deskp b{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#8a6a43,#8a6a43);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}
-.deskp span{display:block;font-size:12.5px;color:var(--hd);font-weight:600}.deskp i{display:block;font-style:normal;font-size:10.5px;color:#667085}
+.deskp b{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#ff2e93);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}
+.deskp span{display:block;font-size:12.5px;color:var(--hd);font-weight:600}.deskp i{display:block;font-style:normal;font-size:10.5px;color:#6a5fa0}
 .how{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
-.how>div{background:#fff;border:1px solid #e6e4df;border-radius:12px;padding:16px}
-.how b{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#8a6a43;color:#fff;font-size:12px;margin-bottom:8px}
+.how>div{background:#fff;border:1px solid #e3d9ff;border-radius:12px;padding:16px}
+.how b{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#7c3aed;color:#fff;font-size:12px;margin-bottom:8px}
 .how h5{font-family:var(--sans);font-size:13.5px;color:var(--hd);margin:0 0 4px}.how p{font-size:12px;margin:0}
 @media(max-width:850px){.how{grid-template-columns:1fr 1fr}}
-.article .meta b{color:#8a6a43}
+.article .meta b{color:#d6247f}
 
 /* automation engine */
-.wz{background:#fff;border:1px solid #e6e4df;border-radius:18px;padding:22px;box-shadow:0 10px 30px #8a6a431a}
+.wz{background:#fff;border:1px solid #e3d9ff;border-radius:18px;padding:22px;box-shadow:0 10px 30px #7c3aed1a}
 .wzbar{display:flex;gap:6px;list-style:none;margin:0 0 18px;padding:0;flex-wrap:wrap}
-.wzbar li{display:flex;align-items:center;gap:8px;font-size:12px;color:#667085;background:#f1f0ec;border-radius:20px;padding:6px 14px 6px 6px;font-weight:600}
-.wzbar li b{width:22px;height:22px;border-radius:50%;background:#e6e4df;color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px}
-.wzbar li.on{background:linear-gradient(135deg,#8a6a43,#8a6a43);color:#fff}.wzbar li.on b{background:#ffffff40}
-.wzbar li.past b{background:#8a6a43}
-.wzgrp{font-family:var(--sans);font-size:11.5px;text-transform:uppercase;letter-spacing:.7px;color:#667085;margin:18px 0 10px}
+.wzbar li{display:flex;align-items:center;gap:8px;font-size:12px;color:#6a5fa0;background:#f6f1ff;border-radius:20px;padding:6px 14px 6px 6px;font-weight:600}
+.wzbar li b{width:22px;height:22px;border-radius:50%;background:#d6c9ff;color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px}
+.wzbar li.on{background:linear-gradient(135deg,#7c3aed,#ff2e93);color:#fff}.wzbar li.on b{background:#ffffff40}
+.wzbar li.past b{background:#00a97a}
+.wzgrp{font-family:var(--sans);font-size:11.5px;text-transform:uppercase;letter-spacing:.7px;color:#6a5fa0;margin:18px 0 10px}
 .wzcards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.wzcard{text-align:left;background:#f8f8f6;border:1.5px solid #e6e4df;border-radius:12px;padding:14px 16px;cursor:pointer;font-family:var(--sans);display:flex;flex-direction:column;gap:4px;transition:all .15s}
-.wzcard b{color:var(--hd);font-size:14px}.wzcard span{color:#667085;font-size:12px;line-height:1.45}
-.wzcard:hover{border-color:#8a6a43;background:#fff;box-shadow:0 8px 20px #8a6a4326;transform:translateY(-2px)}
+.wzcard{text-align:left;background:#faf7ff;border:1.5px solid #e3d9ff;border-radius:12px;padding:14px 16px;cursor:pointer;font-family:var(--sans);display:flex;flex-direction:column;gap:4px;transition:all .15s}
+.wzcard b{color:var(--hd);font-size:14px}.wzcard span{color:#6a5fa0;font-size:12px;line-height:1.45}
+.wzcard:hover{border-color:#7c3aed;background:#fff;box-shadow:0 8px 20px #7c3aed26;transform:translateY(-2px)}
 @media(max-width:850px){.wzcards{grid-template-columns:1fr 1fr}}@media(max-width:560px){.wzcards{grid-template-columns:1fr}}
 .wzh{color:var(--hd);font-size:19px;margin:0 0 12px}
 .fgrid2{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
 .fld{display:flex;flex-direction:column;gap:5px}.fld.wide{grid-column:1/-1}
-.fld label{font-size:12px;color:#475467;font-weight:600}.fld label i{color:#8a6a43;font-style:normal}
-.fld input,.fld select,.fld textarea{background:#f8f8f6;border:1px solid #e6e4df;border-radius:8px;padding:11px 12px;font-size:13.5px;font-family:var(--sans);color:var(--hd)}
+.fld label{font-size:12px;color:#4a3d80;font-weight:600}.fld label i{color:#ff2e93;font-style:normal}
+.fld input,.fld select,.fld textarea{background:#faf7ff;border:1px solid #d6c9ff;border-radius:8px;padding:11px 12px;font-size:13.5px;font-family:var(--sans);color:var(--hd)}
 .fld textarea{min-height:76px;resize:vertical}
-.fld input:focus,.fld select:focus,.fld textarea:focus{outline:2px solid #8a6a4355;border-color:#8a6a43}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:2px solid #7c5cff55;border-color:#7c5cff}
 @media(max-width:700px){.fgrid2{grid-template-columns:1fr}}
 .chkrow{display:flex;flex-wrap:wrap;gap:10px}
-.chk{display:flex;align-items:center;gap:8px;font-size:13px;color:#344054;background:#f8f8f6;border:1px solid #e6e4df;border-radius:20px;padding:7px 14px;cursor:pointer}
+.chk{display:flex;align-items:center;gap:8px;font-size:13px;color:#3a2d75;background:#faf7ff;border:1px solid #e3d9ff;border-radius:20px;padding:7px 14px;cursor:pointer}
 .opts{display:grid;gap:10px}
-.opt{display:flex;gap:12px;align-items:flex-start;border:1.5px solid #e6e4df;border-radius:12px;padding:14px;cursor:pointer;background:#f8f8f6}
-.opt b{display:block;color:var(--hd);font-size:14px}.opt span{display:block;color:#667085;font-size:12.5px;margin-top:2px}
-.opt:has(input:checked){border-color:#8a6a43;background:#fff;box-shadow:0 6px 16px #8a6a4322}
+.opt{display:flex;gap:12px;align-items:flex-start;border:1.5px solid #e3d9ff;border-radius:12px;padding:14px;cursor:pointer;background:#faf7ff}
+.opt b{display:block;color:var(--hd);font-size:14px}.opt span{display:block;color:#6a5fa0;font-size:12.5px;margin-top:2px}
+.opt:has(input:checked){border-color:#7c3aed;background:#fff;box-shadow:0 6px 16px #7c3aed22}
 .draftdoc{white-space:pre-wrap;word-wrap:break-word;background:#fffdf7;border:1px solid #eadfb8;border-radius:12px;padding:20px 22px;font-family:Georgia,'Times New Roman',serif;font-size:13.5px;line-height:1.65;color:#2a2410;max-height:520px;overflow:auto;margin:0}
 .notes{background:#fff4e0;border:1px solid #ffd58a;border-radius:12px;padding:12px 16px;margin-bottom:12px;font-size:12.5px;color:#5a3d00}
 .notes ul{margin:6px 0 0;padding-left:18px}
-.wzact{margin-top:12px;display:flex;align-items:center;gap:12px}.copied{font-size:12px;color:#8a6a43;font-weight:600}
-.wznav{display:flex;justify-content:space-between;margin-top:18px;padding-top:14px;border-top:1px dashed #e6e4df}
-.hint{font-size:12px;color:#667085;margin:10px 0}.err{display:none;margin-top:10px;background:#ffe9f2;border:1px solid #ffb3d1;color:#a0104f;border-radius:8px;padding:9px 12px;font-size:12.5px}
-.sum{display:grid;grid-template-columns:140px 1fr;gap:6px 12px;font-size:13.5px}.sum dt{color:#667085}.sum dd{margin:0;color:var(--hd);font-weight:600}
-.okbox{background:linear-gradient(135deg,#f0fff9,#f1f0ec);border:1px solid #bfeedd;border-radius:14px;padding:18px}
+.wzact{margin-top:12px;display:flex;align-items:center;gap:12px}.copied{font-size:12px;color:#00a97a;font-weight:600}
+.wznav{display:flex;justify-content:space-between;margin-top:18px;padding-top:14px;border-top:1px dashed #d6c9ff}
+.hint{font-size:12px;color:#6a5fa0;margin:10px 0}.err{display:none;margin-top:10px;background:#ffe9f2;border:1px solid #ffb3d1;color:#a0104f;border-radius:8px;padding:9px 12px;font-size:12.5px}
+.sum{display:grid;grid-template-columns:140px 1fr;gap:6px 12px;font-size:13.5px}.sum dt{color:#6a5fa0}.sum dd{margin:0;color:var(--hd);font-weight:600}
+.okbox{background:linear-gradient(135deg,#f0fff9,#f6f1ff);border:1px solid #bfeedd;border-radius:14px;padding:18px}
 .okbox h4{color:#00805a;margin:0 0 6px}
 .track{list-style:none;margin:14px 0;padding:0 0 0 6px}
-.track li{position:relative;padding:0 0 14px 24px;font-size:13px;color:#475467;border-left:2px solid #e6e4df;margin-left:6px}
-.track li span{position:absolute;left:-7px;top:1px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid #8a6a43}
-.track li.done span{background:#8a6a43;border-color:#8a6a43}
-.plan h4{color:var(--hd);margin:0 0 8px}.plan h5{font-family:var(--sans);font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:#667085;margin:10px 0 6px}
-.plancols{display:grid;grid-template-columns:1fr 1fr;gap:18px}.plan ul,.plan ol{margin:0;padding-left:18px;font-size:13px;color:#344054;line-height:1.7}
+.track li{position:relative;padding:0 0 14px 24px;font-size:13px;color:#4a3d80;border-left:2px solid #d6c9ff;margin-left:6px}
+.track li span{position:absolute;left:-7px;top:1px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid #7c5cff}
+.track li.done span{background:#00a97a;border-color:#00a97a}
+.plan h4{color:var(--hd);margin:0 0 8px}.plan h5{font-family:var(--sans);font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:#6a5fa0;margin:10px 0 6px}
+.plancols{display:grid;grid-template-columns:1fr 1fr;gap:18px}.plan ul,.plan ol{margin:0;padding-left:18px;font-size:13px;color:#3a2d75;line-height:1.7}
 @media(max-width:700px){.plancols{grid-template-columns:1fr}}
-.brief{background:#f8f8f6;border:1px solid #e6e4df;border-radius:12px;padding:16px}.brief h4{margin:0 0 10px;color:var(--hd)}
-.brief dl{display:grid;grid-template-columns:90px 1fr;gap:6px 12px;margin:0;font-size:13px}.brief dt{color:#667085}.brief dd{margin:0;color:var(--hd)}
-.tblw{overflow-x:auto}.mt{border-collapse:collapse;width:100%;font-size:13px;background:#fff;border:1px solid #e6e4df;border-radius:12px;overflow:hidden}
-.mt th{background:#f1f0ec;color:var(--hd);text-align:left;padding:10px 14px;font-size:12px}.mt td{padding:10px 14px;border-top:1px solid #667085;color:#344054}
+.brief{background:#faf7ff;border:1px solid #e3d9ff;border-radius:12px;padding:16px}.brief h4{margin:0 0 10px;color:var(--hd)}
+.brief dl{display:grid;grid-template-columns:90px 1fr;gap:6px 12px;margin:0;font-size:13px}.brief dt{color:#6a5fa0}.brief dd{margin:0;color:var(--hd)}
+.tblw{overflow-x:auto}.mt{border-collapse:collapse;width:100%;font-size:13px;background:#fff;border:1px solid #e3d9ff;border-radius:12px;overflow:hidden}
+.mt th{background:#f1ebff;color:var(--hd);text-align:left;padding:10px 14px;font-size:12px}.mt td{padding:10px 14px;border-top:1px solid #efe9ff;color:#3a2d75}
 .nfind{margin-bottom:16px}.nftabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.nftabs button{font-family:var(--sans);font-size:12.5px;font-weight:600;padding:7px 16px;border-radius:20px;border:1.5px solid #e6e4df;background:#fff;color:#475467;cursor:pointer}
-.nftabs button.on{background:#8a6a43;border-color:#8a6a43;color:#fff}
-.chkbox{background:#fff;border:1px solid #e6e4df;border-radius:16px;padding:18px;display:grid;gap:12px}
-.chkbox textarea{min-height:140px;background:#f8f8f6;border:1px solid #e6e4df;border-radius:10px;padding:12px;font-family:var(--sans);font-size:13px;color:var(--hd)}
+.nftabs button{font-family:var(--sans);font-size:12.5px;font-weight:600;padding:7px 16px;border-radius:20px;border:1.5px solid #d6c9ff;background:#fff;color:#4a3d80;cursor:pointer}
+.nftabs button.on{background:#7c3aed;border-color:#7c3aed;color:#fff}
+.chkbox{background:#fff;border:1px solid #e3d9ff;border-radius:16px;padding:18px;display:grid;gap:12px}
+.chkbox textarea{min-height:140px;background:#faf7ff;border:1px solid #d6c9ff;border-radius:10px;padding:12px;font-family:var(--sans);font-size:13px;color:var(--hd)}
 .chkres{list-style:none;margin:8px 0;padding:0;display:grid;gap:8px}
 .chkres li{display:flex;gap:10px;align-items:flex-start;font-size:13px}
 .chkres li span{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;flex:none}
-.chkres li.ok span{background:#8a6a43}.chkres li.no span{background:#8a6a43}.chkres li i{display:block;font-style:normal;color:#667085;font-size:12px}
+.chkres li.ok span{background:#00a97a}.chkres li.no span{background:#ff2e93}.chkres li i{display:block;font-style:normal;color:#6a5fa0;font-size:12px}
 .steps6{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 @media(max-width:850px){.steps6{grid-template-columns:1fr 1fr}}@media(max-width:560px){.steps6{grid-template-columns:1fr}}
 
 #lb-wrap{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:9999;font-family:var(--sans)}
-#lb-launch{display:flex;align-items:center;gap:8px;border:none;cursor:pointer;color:#fff;background:linear-gradient(135deg,#8a6a43,#8a6a43);padding:13px 20px;border-radius:30px;box-shadow:0 12px 30px #8a6a4377;font-size:14px;font-family:var(--sans)}
+#lb-launch{display:flex;align-items:center;gap:8px;border:none;cursor:pointer;color:#fff;background:linear-gradient(135deg,#7c3aed,#ff2e93);padding:13px 20px;border-radius:30px;box-shadow:0 12px 30px #7c3aed77;font-size:14px;font-family:var(--sans)}
 #lb-launch span{font-size:18px}#lb-launch:hover{filter:brightness(1.08);transform:translateY(-2px)}
-#lb-panel{flex-direction:column;width:min(390px,calc(100vw - 24px));height:min(560px,calc(100vh - 110px));background:#fff;border:1px solid #e6e4df;border-radius:18px;box-shadow:0 24px 60px #1f293744;overflow:hidden}
-.lbh{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:linear-gradient(120deg,#1f2937,#8a6a43 60%,#8a6a43);color:#fff}
+#lb-panel{flex-direction:column;width:min(390px,calc(100vw - 24px));height:min(560px,calc(100vh - 110px));background:#fff;border:1px solid #e3d9ff;border-radius:18px;box-shadow:0 24px 60px #2a0f6b44;overflow:hidden}
+.lbh{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:linear-gradient(120deg,#2a0f6b,#7c3aed 60%,#ff2e93);color:#fff}
 .lbh b{display:block;font-size:15px}.lbh i{display:block;font-style:normal;font-size:11px;opacity:.85;margin-top:2px}
 .lbh button{background:#ffffff26;border:none;color:#fff;width:30px;height:30px;border-radius:50%;font-size:20px;cursor:pointer;line-height:1}
-#lb-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:#f8f8f6}
+#lb-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:#faf7ff}
 .lbm{max-width:88%;display:flex;flex-direction:column;gap:6px}.lbm.user{align-self:flex-end;align-items:flex-end}.lbm.bot{align-self:flex-start}
 .lbt{white-space:pre-wrap;word-wrap:break-word;font-size:13.5px;line-height:1.5;padding:10px 13px;border-radius:14px}
-.lbm.bot .lbt{background:#fff;border:1px solid #e6e4df;color:#1f2937;border-bottom-left-radius:4px}
-.lbm.user .lbt{background:linear-gradient(135deg,#8a6a43,#9b5cff);color:#fff;border-bottom-right-radius:4px}
+.lbm.bot .lbt{background:#fff;border:1px solid #e3d9ff;color:#2a1f55;border-bottom-left-radius:4px}
+.lbm.user .lbt{background:linear-gradient(135deg,#7c3aed,#9b5cff);color:#fff;border-bottom-right-radius:4px}
 .lba{display:flex;flex-direction:column;gap:6px}
 .lbpay,.lbgo{display:block;text-decoration:none;font-size:12.5px;font-weight:600;padding:9px 13px;border-radius:10px;text-align:center}
-.lbpay{background:linear-gradient(135deg,#8a6a43,#8a6a43);color:#fff;box-shadow:0 6px 16px #8a6a4344}
-.lbgo{background:#fff;border:1.5px solid #8a6a43;color:#475467}
-#lb-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px;background:#f8f8f6}
-#lb-chips button{font-family:var(--sans);font-size:12px;border:1.5px solid #e6e4df;background:#fff;color:#475467;border-radius:16px;padding:6px 11px;cursor:pointer}
-#lb-chips button:hover{border-color:#8a6a43;color:#8a6a43}
-.lbf{display:flex;gap:8px;padding:10px 12px;border-top:1px solid #e6e4df;background:#fff}
-.lbf input{flex:1;border:1px solid #e6e4df;border-radius:20px;padding:10px 14px;font-size:13.5px;font-family:var(--sans);background:#f8f8f6;color:#1f2937}
-.lbf input:focus{outline:2px solid #8a6a4355}
-.lbf button{border:none;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#8a6a43,#8a6a43);color:#fff;font-size:15px;cursor:pointer}
+.lbpay{background:linear-gradient(135deg,#ff2e93,#ff7a3d);color:#fff;box-shadow:0 6px 16px #ff2e9344}
+.lbgo{background:#fff;border:1.5px solid #7c5cff;color:#5b2fd6}
+#lb-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px;background:#faf7ff}
+#lb-chips button{font-family:var(--sans);font-size:12px;border:1.5px solid #d6c9ff;background:#fff;color:#4a3d80;border-radius:16px;padding:6px 11px;cursor:pointer}
+#lb-chips button:hover{border-color:#7c3aed;color:#7c3aed}
+.lbf{display:flex;gap:8px;padding:10px 12px;border-top:1px solid #e3d9ff;background:#fff}
+.lbf input{flex:1;border:1px solid #d6c9ff;border-radius:20px;padding:10px 14px;font-size:13.5px;font-family:var(--sans);background:#faf7ff;color:#1d1140}
+.lbf input:focus{outline:2px solid #7c5cff55}
+.lbf button{border:none;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#ff2e93);color:#fff;font-size:15px;cursor:pointer}
 .lbf button:disabled{opacity:.5;cursor:default}
-.lbn{font-size:10.5px;color:#667085;text-align:center;padding:0 12px 8px;background:#fff}
+.lbn{font-size:10.5px;color:#8a7fb8;text-align:center;padding:0 12px 8px;background:#fff}
 .ckgrid{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}
 @media(max-width:800px){.ckgrid{grid-template-columns:1fr}}
-.ckcard{background:#fff;border:1px solid #e6e4df;border-radius:16px;padding:22px;box-shadow:0 8px 24px #8a6a431a}
+.ckcard{background:#fff;border:1px solid #e3d9ff;border-radius:16px;padding:22px;box-shadow:0 8px 24px #7c3aed1a}
 .ckcard h4{color:var(--hd);margin:0 0 12px;font-size:18px}
-.sumcard{background:linear-gradient(160deg,#fff,#f1f0ec);height:fit-content}
+.sumcard{background:linear-gradient(160deg,#fff,#f6f1ff);height:fit-content}
 .ckline{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--hd)}
-.ckline.tot{border-top:1px dashed #e6e4df;margin-top:10px;padding-top:12px;font-size:16px}
+.ckline.tot{border-top:1px dashed #d6c9ff;margin-top:10px;padding-top:12px;font-size:16px}
 /* vehicle theme (scoped) */
-.vt{--va:#ffb400;--vb:#19d3ff;--vbg:#f8f8f6;--vc:#ffffff;--vl:#e6e4df;position:relative;background:radial-gradient(900px 420px at 90% -10%,#19d3ff22,transparent 60%),radial-gradient(700px 360px at -5% 10%,#ffb40022,transparent 60%),var(--vbg);color:#dfe7f2;border-radius:24px;padding:clamp(18px,3vw,34px);box-shadow:0 24px 60px #05080d66;font-family:var(--sans)}
+.vt{--va:#ffb400;--vb:#19d3ff;--vbg:#0b1017;--vc:#131b26;--vl:#243145;position:relative;background:radial-gradient(900px 420px at 90% -10%,#19d3ff22,transparent 60%),radial-gradient(700px 360px at -5% 10%,#ffb40022,transparent 60%),var(--vbg);color:#dfe7f2;border-radius:24px;padding:clamp(18px,3vw,34px);box-shadow:0 24px 60px #05080d66;font-family:var(--sans)}
 .vt h1,.vt h2,.vt h3,.vt h4,.vt h5{color:#fff}
 .v-tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:1.2px;color:var(--va);border:1px solid #ffb40066;border-radius:20px;padding:5px 12px;background:#ffb40014}
 .v-hero h1{font-size:clamp(28px,4vw,46px);line-height:1.12;margin:14px 0 10px;max-width:720px}
@@ -447,17 +447,17 @@ body{color:#1f2937;background:radial-gradient(900px 500px at 92% -8%,#f8f8f6 0%,
 .v-heroform{display:flex;gap:12px;flex-wrap:wrap;align-items:stretch}
 .v-plate{display:flex;align-items:stretch;background:#fff8dc;border:3px solid #111;border-radius:10px;overflow:hidden;min-width:min(340px,100%);box-shadow:0 8px 24px #0008}
 .v-ind{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:#1536b3;color:#fff;font-size:9px;font-weight:700;padding:6px 8px;letter-spacing:.5px}
-.v-ind i{display:block;width:12px;height:12px;border-radius:50%;border:2px solid #8a6a43;background:#fff0}
+.v-ind i{display:block;width:12px;height:12px;border-radius:50%;border:2px solid #ffd23f;background:#fff0}
 .v-plate input{flex:1;border:none;background:transparent;font-family:'Arial Black',Impact,sans-serif;font-size:22px;letter-spacing:3px;text-transform:uppercase;padding:12px 14px;color:#111;min-width:0}
 .v-plate input::placeholder{color:#b8ad80;letter-spacing:2px}.v-plate input:focus{outline:none}
-.v-btn{border:none;cursor:pointer;font-family:var(--sans);font-weight:700;font-size:14px;color:#10151c;background:linear-gradient(135deg,#ffcd3c,#8a6a43);padding:0 24px;min-height:52px;border-radius:12px;box-shadow:0 10px 24px #8a6a4344}
+.v-btn{border:none;cursor:pointer;font-family:var(--sans);font-weight:700;font-size:14px;color:#10151c;background:linear-gradient(135deg,#ffcd3c,#ff9f1c);padding:0 24px;min-height:52px;border-radius:12px;box-shadow:0 10px 24px #ff9f1c44}
 .v-btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
 .v-err{display:none;color:#ff8aa8;font-size:12.5px;margin-top:8px;width:100%}
 .v-h2{font-size:22px;margin:34px 0 4px}
 .v-grp{font-family:var(--sans);font-size:11.5px;letter-spacing:.9px;text-transform:uppercase;color:var(--vb);margin:22px 0 10px}
 .v-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 @media(max-width:900px){.v-grid{grid-template-columns:1fr 1fr}}@media(max-width:580px){.v-grid{grid-template-columns:1fr}}
-.v-svc{display:flex;flex-direction:column;background:linear-gradient(160deg,#16202e,#1f2937);border:1px solid var(--vl);border-radius:16px;padding:18px;transition:all .2s}
+.v-svc{display:flex;flex-direction:column;background:linear-gradient(160deg,#16202e,#111924);border:1px solid var(--vl);border-radius:16px;padding:18px;transition:all .2s}
 .v-svc:hover{border-color:var(--vb);transform:translateY(-3px);box-shadow:0 14px 30px #19d3ff1f}
 .v-ico{font-size:24px;margin-bottom:8px}.v-svc h4{font-size:15.5px;margin:0 0 6px}.v-svc p{font-size:12.5px;color:#9fb0c6;margin:0 0 12px;flex:1}
 .v-svcf{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
@@ -465,7 +465,7 @@ body{color:#1f2937;background:radial-gradient(900px 500px at 92% -8%,#f8f8f6 0%,
 .v-cta{font-size:12.5px;font-weight:700;color:var(--vb);text-decoration:none}.v-cta:hover{text-decoration:underline}
 .v-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:12px}
 @media(max-width:900px){.v-steps{grid-template-columns:1fr 1fr}}
-.v-steps>div{background:#1f2937;border:1px solid var(--vl);border-radius:14px;padding:16px}
+.v-steps>div{background:#111924;border:1px solid var(--vl);border-radius:14px;padding:16px}
 .v-steps b{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--va);color:#10151c;font-size:12px;margin-bottom:8px}
 .v-steps h4{font-size:14px;margin:0 0 4px}.v-steps p{font-size:12px;color:#9fb0c6;margin:0}
 .v-note{font-size:12px;color:#7f93ad;margin:22px 0 0}
@@ -479,14 +479,14 @@ body{color:#1f2937;background:radial-gradient(900px 500px at 92% -8%,#f8f8f6 0%,
 .v-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px;border-bottom:1px solid var(--vl);padding-bottom:12px}
 .v-tabs button{font-family:var(--sans);font-size:13px;font-weight:600;color:#9fb0c6;background:transparent;border:1px solid transparent;border-radius:20px;padding:8px 18px;cursor:pointer}
 .v-tabs button:hover{color:#fff}.v-tabs button.on{background:#ffb4001f;border-color:#ffb40066;color:var(--va)}
-.v-banner{background:#ffffff;border:1px solid var(--vl);border-radius:12px;padding:12px 16px;font-size:12.5px;color:#9fb0c6;margin-bottom:16px}
+.v-banner{background:#131b26;border:1px solid var(--vl);border-radius:12px;padding:12px 16px;font-size:12.5px;color:#9fb0c6;margin-bottom:16px}
 .v-banner.warn{background:#2a2108;border-color:#ffb40066;color:#ffd98a}.v-banner b{color:#fff}
 .v-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
 @media(max-width:800px){.v-stats{grid-template-columns:1fr 1fr}}
-.v-stat{background:linear-gradient(160deg,#16202e,#1f2937);border:1px solid var(--vl);border-radius:14px;padding:16px}
+.v-stat{background:linear-gradient(160deg,#16202e,#111924);border:1px solid var(--vl);border-radius:14px;padding:16px}
 .v-stat span{display:block;font-size:11.5px;color:#7f93ad;margin-bottom:6px}.v-stat b{font-size:26px;color:#fff;font-family:var(--serif)}
 .v-two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:800px){.v-two{grid-template-columns:1fr}}
-.v-card{background:linear-gradient(160deg,#16202e,#1f2937);border:1px solid var(--vl);border-radius:16px;padding:20px}
+.v-card{background:linear-gradient(160deg,#16202e,#111924);border:1px solid var(--vl);border-radius:16px;padding:20px}
 .v-card h4{margin:0 0 12px;font-size:16px}
 .v-qa{display:grid;gap:8px}.v-qa a{display:block;text-decoration:none;color:#dfe7f2;background:#0e151e;border:1px solid var(--vl);border-radius:10px;padding:11px 14px;font-size:13px}
 .v-qa a:hover{border-color:var(--va);color:#fff}
@@ -494,55 +494,55 @@ body{color:#1f2937;background:radial-gradient(900px 500px at 92% -8%,#f8f8f6 0%,
 .v-st{display:inline-block;font-size:11px;font-weight:700;border-radius:12px;padding:3px 10px}
 .v-st.amber{background:#ffb40022;color:#ffc94d}.v-st.green{background:#19d38a22;color:#4be3a6}.v-st.red{background:#ff4d6d22;color:#ff8aa0}.v-st.violet{background:#8b6bff26;color:#b7a4ff}.v-st.grey{background:#ffffff14;color:#9fb0c6}
 .v-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.v-filters button{font-family:var(--sans);font-size:12px;font-weight:600;color:#9fb0c6;background:#1f2937;border:1px solid var(--vl);border-radius:16px;padding:6px 14px;cursor:pointer}
+.v-filters button{font-family:var(--sans);font-size:12px;font-weight:600;color:#9fb0c6;background:#111924;border:1px solid var(--vl);border-radius:16px;padding:6px 14px;cursor:pointer}
 .v-filters button.on{border-color:var(--va);color:var(--va)}
-.v-tbl{width:100%;border-collapse:collapse;font-size:13px;background:#1f2937;border:1px solid var(--vl);border-radius:12px;overflow:hidden}
+.v-tbl{width:100%;border-collapse:collapse;font-size:13px;background:#111924;border:1px solid var(--vl);border-radius:12px;overflow:hidden}
 .v-tbl th{text-align:left;font-size:11px;letter-spacing:.5px;text-transform:uppercase;color:#7f93ad;padding:11px 14px;background:#0e151e}
 .v-tbl td{padding:12px 14px;border-top:1px solid var(--vl);color:#dfe7f2;white-space:nowrap}
 .v-act{display:flex;gap:8px}
 .v-mini{display:inline-block;text-decoration:none;font-size:12px;font-weight:700;color:#10151c;background:var(--va);border-radius:8px;padding:6px 12px}
 .v-mini.ghost{background:transparent;color:var(--vb);border:1px solid var(--vb)}
-.v-empty{background:#1f2937;border:1px dashed var(--vl);border-radius:16px;padding:34px;text-align:center}
+.v-empty{background:#111924;border:1px dashed var(--vl);border-radius:16px;padding:34px;text-align:center}
 .v-empty b{font-size:17px;color:#fff}.v-empty p{color:#9fb0c6;font-size:13px;max-width:460px;margin:8px auto 18px}
 .v-docs{display:grid;gap:10px}
 .v-doc{display:grid;grid-template-columns:150px 170px auto auto;gap:12px;align-items:center;background:#0e151e;border:1px solid var(--vl);border-radius:12px;padding:12px 14px}
 @media(max-width:700px){.v-doc{grid-template-columns:1fr 1fr}}
 .v-doc label{font-size:13px;color:#fff;font-weight:600}
-.v-doc input{background:#1f2937;border:1px solid var(--vl);border-radius:8px;color:#fff;padding:8px 10px;font-family:var(--sans);color-scheme:dark}
+.v-doc input{background:#111924;border:1px solid var(--vl);border-radius:8px;color:#fff;padding:8px 10px;font-family:var(--sans);color-scheme:dark}
 .vt details{border-bottom:1px solid var(--vl);padding:10px 0}.vt summary{cursor:pointer;color:#fff;font-size:13.5px;font-weight:600}.vt details p{color:#9fb0c6;font-size:12.5px;margin:8px 0 0}
-.v-band{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;align-items:center;background:radial-gradient(700px 300px at 100% 0,#19d3ff26,transparent 60%),radial-gradient(500px 260px at 0 100%,#ffb40026,transparent 60%),#f8f8f6;color:#dfe7f2;border-radius:20px;padding:30px;box-shadow:0 18px 44px #05080d66}
+.v-band{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;align-items:center;background:radial-gradient(700px 300px at 100% 0,#19d3ff26,transparent 60%),radial-gradient(500px 260px at 0 100%,#ffb40026,transparent 60%),#0b1017;color:#dfe7f2;border-radius:20px;padding:30px;box-shadow:0 18px 44px #05080d66}
 @media(max-width:850px){.v-band{grid-template-columns:1fr}}
 .v-band h3{color:#fff;font-size:clamp(20px,2.4vw,28px);margin:12px 0 8px;line-height:1.2}.v-band p{color:#9fb0c6;font-size:13.5px;margin:0 0 14px}
-.v-chips{display:flex;gap:8px;flex-wrap:wrap}.v-chips a{font-size:11.5px;color:#dfe7f2;border:1px solid var(--vl,#e6e4df);background:#ffffff0d;border-radius:16px;padding:5px 12px;text-decoration:none}
+.v-chips{display:flex;gap:8px;flex-wrap:wrap}.v-chips a{font-size:11.5px;color:#dfe7f2;border:1px solid var(--vl,#243145);background:#ffffff0d;border-radius:16px;padding:5px 12px;text-decoration:none}
 .v-chips a:hover{border-color:#ffb400;color:#ffb400}
 .v-bandform{display:flex;flex-direction:column;gap:12px}
 .v-bandform .v-btn{min-height:50px}
 .v-band .v-tag{color:#ffb400;border-color:#ffb40066;background:#ffb40014;display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:1.2px;border-radius:20px;padding:5px 12px}
 .v-band .v-plate{min-width:0}
 
-.fbar{display:grid;grid-template-columns:1.3fr 1fr;gap:26px;align-items:center;background:linear-gradient(120deg,#052e5c 0%,#8a6a43 58%,#00c2a8 120%);color:#fff;border-radius:18px;padding:28px 30px;box-shadow:0 16px 36px #8a6a4344}
+.fbar{display:grid;grid-template-columns:1.3fr 1fr;gap:26px;align-items:center;background:linear-gradient(120deg,#052e5c 0%,#0b6fd6 58%,#00c2a8 120%);color:#fff;border-radius:18px;padding:28px 30px;box-shadow:0 16px 36px #0b6fd644}
 @media(max-width:850px){.fbar{grid-template-columns:1fr;padding:22px}}
 .fbar h3{color:#fff;font-size:clamp(19px,2.3vw,27px);margin:8px 0 6px;line-height:1.2}.fbar p{color:#e4f1ff;font-size:13px;margin:0 0 12px}
 .fbtag{display:inline-block;background:#00e0c0;color:#04302c;font-size:10.5px;font-weight:700;letter-spacing:.8px;padding:4px 10px;border-radius:20px}
 .fbchips{display:flex;gap:8px;flex-wrap:wrap}.fbchips a{background:#ffffff26;border:1px solid #ffffff55;color:#fff;font-size:11.5px;padding:5px 11px;border-radius:20px}
 .fbchips a:hover{background:#fff;color:#0b4a9a}
 .fbform{display:flex;flex-direction:column;gap:10px}
-.fbform select{background:#fff;color:#1f2937;border:none;border-radius:10px;padding:14px;font-size:13.5px;font-family:var(--sans)}
+.fbform select{background:#fff;color:#1d1140;border:none;border-radius:10px;padding:14px;font-size:13.5px;font-family:var(--sans)}
 .fbbtn{border:none;cursor:pointer;font-family:var(--sans);font-weight:700;font-size:14px;color:#04302c;background:linear-gradient(135deg,#00e0c0,#7cf4ff);padding:14px 20px;border-radius:10px;box-shadow:0 8px 20px #00e0c044}
 .fbbtn:hover{filter:brightness(1.06)}
 .fblink{color:#d9ecff;font-size:12.5px;text-align:center}.fblink:hover{color:#fff;text-decoration:underline}
-.ebar{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;background:linear-gradient(120deg,#5a2a00,#8a6a43 120%);color:#fff;border-radius:18px;padding:22px 28px;box-shadow:0 12px 30px #8a6a4344}
+.ebar{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;background:linear-gradient(120deg,#5a2a00,#ff9f1c 120%);color:#fff;border-radius:18px;padding:22px 28px;box-shadow:0 12px 30px #ff9f1c44}
 .ebar h3{color:#fff;font-size:clamp(18px,2vw,23px);margin:8px 0 4px}.ebar p{color:#fff3df;margin:0;font-size:13px}
 .ebar .fbbtn{background:#fff;color:#7a3a00;box-shadow:none}
-.modesw{display:flex;background:#f1f0ec;border-radius:20px;padding:3px;margin-right:10px;flex:none}
+.modesw{display:flex;background:#f1ebff;border-radius:20px;padding:3px;margin-right:10px;flex:none}
 .modesw a{font-size:12px;font-weight:700;color:#5b4b96;padding:6px 12px;border-radius:16px;white-space:nowrap}
-.modesw a.on{background:linear-gradient(135deg,#8a6a43,#8a6a43);color:#fff}
-.modesw a[data-m="global"].on{background:linear-gradient(135deg,#8a6a43,#00c2a8)}
-.tabs a.globTab{background:linear-gradient(135deg,#8a6a43,#00c2a8);color:#fff;border-radius:20px;border-bottom:none;font-weight:600}
+.modesw a.on{background:linear-gradient(135deg,#7c3aed,#ff2e93);color:#fff}
+.modesw a[data-m="global"].on{background:linear-gradient(135deg,#0b6fd6,#00c2a8)}
+.tabs a.globTab{background:linear-gradient(135deg,#0b6fd6,#00c2a8);color:#fff;border-radius:20px;border-bottom:none;font-weight:600}
 .tabs a.globTab:hover{color:#fff;filter:brightness(1.08)}
 .modebar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#e8f4ff;border:1px solid #b9dcff;border-radius:12px;padding:10px 16px;font-size:12.5px;color:#0b3a6b;margin-bottom:14px}
-.modebar a{color:#8a6a43;font-weight:700}
-.glhero{background:radial-gradient(800px 360px at 100% 0,#00e0c044,transparent 60%),linear-gradient(125deg,#052e5c 0%,#8a6a43 62%,#00c2a8 130%);color:#fff;border-radius:22px;padding:clamp(24px,4vw,42px);box-shadow:0 20px 48px #8a6a4355}
+.modebar a{color:#0b6fd6;font-weight:700}
+.glhero{background:radial-gradient(800px 360px at 100% 0,#00e0c044,transparent 60%),linear-gradient(125deg,#052e5c 0%,#0b6fd6 62%,#00c2a8 130%);color:#fff;border-radius:22px;padding:clamp(24px,4vw,42px);box-shadow:0 20px 48px #0b6fd655}
 .glhero h1{color:#fff;font-size:clamp(28px,4.2vw,48px);line-height:1.1;margin:14px 0 12px;max-width:760px}
 .glhero p{color:#dcecff;font-size:15px;max-width:640px;margin:0}
 .glmk{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:18px}
@@ -556,10 +556,9 @@ body{color:#1f2937;background:radial-gradient(900px 500px at 92% -8%,#f8f8f6 0%,
 #lb-wa{display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:#25d366;box-shadow:0 10px 24px #25d36688;text-decoration:none}
 #lb-wa:hover{filter:brightness(1.08);transform:translateY(-2px)}
 #lb-launch{animation:lbpulse 2.6s ease-out 1.2s 3}
-@keyframes lbpulse{0%{box-shadow:0 12px 30px #8a6a4377,0 0 0 0 #8a6a4388}70%{box-shadow:0 12px 30px #8a6a4377,0 0 0 18px #8a6a4300}100%{box-shadow:0 12px 30px #8a6a4377,0 0 0 0 #8a6a4300}}
+@keyframes lbpulse{0%{box-shadow:0 12px 30px #7c3aed77,0 0 0 0 #ff2e9388}70%{box-shadow:0 12px 30px #7c3aed77,0 0 0 18px #ff2e9300}100%{box-shadow:0 12px 30px #7c3aed77,0 0 0 0 #ff2e9300}}
 .lbwa{display:block;text-align:center;background:#e9fbf0;color:#0b7a3b;font-size:12.5px;font-weight:700;padding:9px 12px;border-top:1px solid #cdeedc;text-decoration:none}
 .lbwa:hover{background:#d9f7e5}
-
 /* LawBull refined light system — restrained, accessible, and consistent */
 :root{
   color-scheme:light !important;
@@ -611,14 +610,14 @@ body{background:#f8f8f6 !important;color:#1f2937 !important}
   <div class="tabs" id="tabs">
     <a href="#/drafting">Drafting</a><a href="#/consultation">Consultation</a><a href="#/registration">Registration</a>
     <a href="#/tax">Tax &amp; Compliance</a><a href="#/notices">Notices</a><a href="#/affidavit">Affidavit</a>
-    <a href="#/egov">eGov</a><a href="#/vehicle">Vehicle &amp; Challan</a><a href="#/global" class="globTab">LawBull Global</a><a href="#/advisory">Advisory</a><a href="#/software">Finance Software</a><a href="#/ai">LawBull AI</a><a href="#/blog">Blog</a><a href="#/about">About</a><a href="#/join" class="joinTab">Join Us</a>
+    <a href="#/egov">eGov</a><a href="#/vehicle">Vehicle &amp; Challan</a><a href="#/global" class="globTab">LawBull Global</a><a href="#/advisory">Advisory</a><a href="#/software">Finance Software</a><a href="#/ai">LawBull AI</a><a href="#/services">All services</a><a href="#/tools">Calculators</a><a href="#/blog">Blog</a><a href="#/about">About</a><a href="#/join" class="joinTab">Join Us</a>
   </div>
   <a class="login" href="https://erp.lawbull.in/" title="Clients: your orders, invoices and documents. Team: the LawBull workspace.">Login</a>
   <a class="book" href="#/consult">Talk to an expert</a>
 </div></nav>
 <main id="app" class="wrap">
   <section aria-labelledby="seo-home-title" style="padding:48px 0 34px">
-    <p style="color:#8a6a43;letter-spacing:.12em;text-transform:uppercase;font-size:12px">LawBull · Legal · Finance · Compliance</p>
+    <p style="color:#ffd23f;letter-spacing:.12em;text-transform:uppercase;font-size:12px">LawBull · Legal · Finance · Compliance</p>
     <h1 id="seo-home-title" style="font-size:clamp(34px,5vw,58px);line-height:1.08">Legal, Tax, Finance and Compliance Services in India</h1>
     <p style="max-width:820px;font-size:17px">LawBull helps individuals, founders and businesses organise legal-document, tax, registration, compliance and finance requirements. The platform connects users with independent professionals and AI-assisted tools, helping them understand requirements, prepare information and follow up on service requests.</p>
     <p><a href="/#/consult">Talk to an expert</a> · <a href="/#/about">About LawBull</a> · <a href="/#/blog">Read the LawBull blog</a></p>
@@ -634,6 +633,8 @@ body{background:#f8f8f6 !important;color:#1f2937 !important}
       <li><a href="/services/vehicle-challan-assistance/">Traffic e-challan assistance</a></li>
       <li><a href="/services/e-stamp-agreement/">E-stamping and agreement assistance</a></li>
       <li><a href="/services/finance-software/">Finance software and business workflows</a></li>
+      <li><a href="/#/services">All LawBull services: registrations, licences, trademark, company changes, tax, GST, e-stamp and more</a></li>
+      <li><a href="/#/tools">GST, EMI, SIP, FD and RD calculators, and official government lookups</a></li>
     </ul>
   </section>
   <section aria-labelledby="seo-how-title">
@@ -651,7 +652,7 @@ body{background:#f8f8f6 !important;color:#1f2937 !important}
       <p style="font-size:12.5px;max-width:260px">One file number for legal, financial, compliance and vehicle matters — with LawBull AI on the first response and licensed professionals on every review.</p></div>
     <div><h5>Company</h5><a href="#/about">About LawBull</a><a href="#/join/vendor">Join as Vendor</a><a href="#/join/franchise">Franchise Partner</a><a href="#/consult">Contact us</a><a href="#/blog">Blog</a><a href="https://erp.lawbull.in/#/portal">Client login</a><a href="https://erp.lawbull.in/">Team login</a></div>
     <div><h5>Services</h5><a href="#/challan">Pay Challan</a><a href="#/notices">Send Notice</a><a href="#/drafting">Draft a Document</a><a href="#/consultation">Consultation</a><a href="#/advisory">Finance &amp; Legal Advisory</a><a href="#/global">LawBull Global</a><a href="#/foreign">Foreign Companies</a><a href="#/exim">Import-Export</a><a href="#/more">More Services</a></div>
-    <div><h5>Resources</h5><a href="#/registration">Business Registration</a><a href="#/tax">Tax &amp; Compliance</a><a href="#/software">Finance Software</a><a href="#/affidavit">Affidavit &amp; Petition</a><a href="#/egov">eGov Services</a></div>
+    <div><h5>Resources</h5><a href="#/services">All services</a><a href="#/tools">Calculators &amp; lookups</a><a href="#/registration">Business Registration</a><a href="#/tax">Tax &amp; Compliance</a><a href="#/software">Finance Software</a><a href="#/affidavit">Affidavit &amp; Petition</a><a href="#/egov">eGov Services</a></div>
   </div>
   <div class="fbottom"><span>© 2026 LawBull Financials — An intermediary connecting users with independent professionals and AI-assisted tools. Not a law firm.</span><span>Legal · Finance · Compliance</span></div>
 </footer>
@@ -659,63 +660,63 @@ body{background:#f8f8f6 !important;color:#1f2937 !important}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
 <script>
 const SEG = {
-  drafting:{tab:'#8a6a43',title:"Legal Document Drafting",tag:"Drafting",
+  drafting:{tab:'#2979ff',title:"Legal Document Drafting",tag:"Drafting",
     lead:"Rent agreements, NDAs, wills and business contracts, drafted by professionals and delivered as documents you can actually sign.",
     offers:[["Agreements & contracts","NDAs, service agreements, partnership and vendor contracts drafted for your specific terms."],
       ["Rent & property drafts","Residential and commercial rent agreements, ready for e-stamp and e-sign."],
       ["Wills & succession","Plain-language wills and succession documents that hold up when they're needed."]],
     faq:[["How long does a standard draft take?","Most routine drafts — rent agreements, NDAs — are turned around in 24–48 hours."],
       ["Can a draft be customised after the first version?","Yes, revisions are included until the terms match what you actually agreed to."]]},
-  consultation:{tab:'#8a6a43',title:"Expert Consultation",tag:"Consultation",
+  consultation:{tab:'#ffb800',title:"Expert Consultation",tag:"Consultation",
     lead:"Book time with a lawyer, chartered accountant, company secretary or IP specialist — by the minute, not by the retainer.",
     offers:[["Lawyer consultation","Civil, family, criminal, consumer and labour matters, discussed in a focused session."],
       ["CA & CS consultation","Tax, accounting, audit and company-secretarial questions answered by a qualified professional."],
       ["Follow-up continuity","Return to the same professional for a matter you've already discussed."]],
     faq:[["How fast can I get on a call?","Most consultations can be booked for the same day, subject to availability."],
       ["What happens after the call?","You get a written summary of what was discussed and any next steps."]]},
-  registration:{tab:'#8a6a43',title:"Business Registration",tag:"Registration",
+  registration:{tab:'#ff2e93',title:"Business Registration",tag:"Registration",
     lead:"Company, GST, MSME, trademark and startup registrations — one intake, tracked through to the certificate.",
     offers:[["Company registration","Private limited, LLP or OPC incorporation with the right structure for how you'll operate."],
       ["GST & MSME registration","Registration handled with the documentation prepared correctly the first time."],
       ["Trademark & IP filing","Clearance search, filing and follow-through to registration."]],
     faq:[["How long does company registration take?","Typically 10–15 working days once documents are in order."],
       ["Do you handle registration for non-residents?","Yes, with the additional documentation that structure requires."]]},
-  tax:{tab:'#8a6a43',title:"Tax & Compliance",tag:"Tax & Compliance",
+  tax:{tab:'#ffb800',title:"Tax & Compliance",tag:"Tax & Compliance",
     lead:"ITR filing, GST returns, ROC compliance and labour law filings, tracked on a calendar instead of chased at the deadline.",
     offers:[["Income tax filing","ITR filing for individuals and businesses, with deductions actually reviewed, not just entered."],
       ["GST & ROC compliance","Recurring filings tracked so nothing is missed across the financial year."],
       ["Labour & payroll compliance","PF, ESI and labour law filings kept current for growing teams."]],
     faq:[["What if I've already missed a filing deadline?","We assess the penalty exposure first, then file and set up a calendar so it doesn't repeat."],
       ["Can you review last year's filings for errors?","Yes, a compliance review can catch issues before they become notices."]]},
-  notices:{tab:'#8a6a43',title:"Legal Notices",tag:"Notices",
+  notices:{tab:'#2979ff',title:"Legal Notices",tag:"Notices",
     lead:"Cheque bounce, money recovery and consumer notices, drafted and sent by a professional — and replies handled with the same care.",
     offers:[["Send a legal notice","A formal notice for money recovery, cheque bounce or a contractual breach."],
       ["Reply to a notice","A considered response instead of an emotional one, within the deadline you've been given."],
       ["Consumer complaints","Notices and complaints for defective goods or service failures."]],
     faq:[["How quickly can a notice be sent?","Straightforward notices can typically be drafted and dispatched within a day."],
       ["Does a legal notice guarantee payment?","No, but it formally puts the other party on record and is often the step that gets a response."]]},
-  affidavit:{tab:'#8a6a43',title:"Affidavit & Petition",tag:"Affidavit & Petition",
+  affidavit:{tab:'#ff2e93',title:"Affidavit & Petition",tag:"Affidavit & Petition",
     lead:"Affidavits and petitions drafted to the format a court or authority will actually accept, notarised where required.",
     offers:[["Affidavit drafting","Name change, address proof, income and other standard affidavits drafted correctly the first time."],
       ["Petition drafting","Petitions for consumer forums and other authorities, prepared with supporting documents in order."],
       ["Notarisation support","Guidance on notarisation and attestation requirements by state."]],
     faq:[["Can an affidavit be rejected for formatting?","Yes — stamp paper value, notarisation and wording requirements vary by state and purpose."],
       ["Do you handle urgent affidavits?","Same-day drafting is available for standard affidavit types."]]},
-  egov:{tab:'#8a6a43',title:"eGov Services",tag:"eGov",
+  egov:{tab:'#ffb800',title:"eGov Services",tag:"eGov",
     lead:"e-Stamp, e-Sign and other government-linked filings, handled without navigating the portal yourself.",
     offers:[["e-Stamp paper","State-wise e-stamp purchase for agreements and legal documents."],
       ["e-Sign documents","Legally valid digital signatures on any document you upload."],
       ["Government filings","Filings that route through state or central portals, tracked until confirmed."]],
     faq:[["Is e-stamp valid in every state?","Coverage varies by state; we confirm validity for your specific document before purchase."],
       ["Is an e-signature legally binding?","Yes, under the IT Act, when done through a valid certifying authority."]]},
-  ai:{tab:'#8a6a43',title:"LawBull AI",tag:"Technology",
+  ai:{tab:'#ffb800',title:"LawBull AI",tag:"Technology",
     lead:"A first pass on legal, financial and compliance questions, any hour — reviewed by a human expert before anything is filed or signed.",
     offers:[["Instant first read","Ask a question and get a structured first response in seconds, not days."],
       ["Document checklist","LawBull AI builds the document list for your specific matter before you speak to anyone."],
       ["Handoff to a specialist","Every AI conversation can be escalated to a human expert with full context carried over."]],
     faq:[["Is the AI's answer final?","No — it's a starting point. Anything that leads to filing or signing is reviewed by a licensed professional."],
       ["Is my conversation confidential?","Yes, treated with the same confidentiality as a conversation with your case handler."]]},
-  challan:{tab:'#8a6a43',title:"Vehicle Challan Support",tag:"Vehicle Matters",
+  challan:{tab:'#2979ff',title:"Vehicle Challan Support",tag:"Vehicle Matters",
     lead:"Online penalties, court challans, and fleet paperwork, resolved without another trip to the RTO.",
     offers:[["Online challan resolution","Verify, contest or pay e-challans without guessing which portal is authoritative."],
       ["Court challan representation","Cases escalated to a Traffic Court, handled on your behalf."],
@@ -742,17 +743,17 @@ SEG.tax.faq.push(
 );
 
 const TAX_STAGES = [
- {n:"01",c:"#8a6a43",t:"Start",d:"Pick the right structure and get registered.",
+ {n:"01",c:"#2979ff",t:"Start",d:"Pick the right structure and get registered.",
   items:["Business structure advice","Pvt Ltd, LLP, OPC, partnership","Udyam / MSME registration","Startup India recognition","GST, PAN & TAN","Shop, trade & FSSAI licences","IEC for import-export"]},
- {n:"02",c:"#8a6a43",t:"Set up",d:"Put the financial plumbing in place.",
+ {n:"02",c:"#7c3aed",t:"Set up",d:"Put the financial plumbing in place.",
   items:["Bank & payment set-up guidance","Chart of accounts & bookkeeping","Invoicing & billing process","Payroll & PF / ESI set-up","Founder & shareholder agreements","Vendor & client contracts"]},
- {n:"03",c:"#8a6a43",t:"Comply",d:"Never miss a due date again.",
+ {n:"03",c:"#ff2e93",t:"Comply",d:"Never miss a due date again.",
   items:["GST returns & reconciliation","TDS / TCS returns","Income tax & advance tax","ROC & MCA annual filings","Labour, PF, ESI & professional tax","Notice replies & assessments"]},
- {n:"04",c:"#8a6a43",t:"Fund",d:"Documentation that lenders and investors ask for.",
+ {n:"04",c:"#00a97a",t:"Fund",d:"Documentation that lenders and investors ask for.",
   items:["Project reports & CMA data","Bank loan & MUDRA / CGTMSE paperwork","Term sheet & investment documents","ESOP drafting","Valuation support","Cap table maintenance"]},
- {n:"05",c:"#8a6a43",t:"Protect & brand",d:"Own the name you are building.",
+ {n:"05",c:"#ff9f1c",t:"Protect & brand",d:"Own the name you are building.",
   items:["Brand-name clearance search","Trademark registration","Copyright & design registration","Brand licensing agreements","IP assignment & NDAs","Trademark watch & renewals"]},
- {n:"06",c:"#8a6a43",t:"Scale",d:"Add branches, franchises and markets.",
+ {n:"06",c:"#d6247f",t:"Scale",d:"Add branches, franchises and markets.",
   items:["Franchise agreements","Multi-branch finance & MIS","Conversion to Pvt Ltd / LLP","Export compliance & FEMA","ISO & quality certification","Virtual CFO reviews"]}
 ];
 function stagesGrid(){
@@ -816,12 +817,12 @@ function softwarePage(){
 
 /* ===== Join us ===== */
 const JOIN = {
- vendor:{tag:"Vendor",c:"#8a6a43",title:"Join our team as a vendor",
+ vendor:{tag:"Vendor",c:"#2979ff",title:"Join our team as a vendor",
   lead:"For professionals and service providers who want matters routed to them through one structured file system.",
   who:["Lawyers & advocates","Chartered accountants & CS","Notaries & stamp vendors","Document drafters","RTO & challan agents","Compliance professionals","Software developers (finance)"],
   perks:["Matters arrive as structured briefs, not scattered calls","One LawBull point of contact per file","Work only in the areas you choose","Payment terms agreed before you start"],
   need:["Proof of enrolment or qualification (Bar Council, ICAI, ICSI, etc., as applicable)","PAN and bank details","References or a work sample"]},
- franchise:{tag:"Franchise",c:"#8a6a43",title:"Become a LawBull franchise partner",
+ franchise:{tag:"Franchise",c:"#ff2e93",title:"Become a LawBull franchise partner",
   lead:"For entrepreneurs and professional firms who want to run a LawBull desk in their city or district.",
   who:["Professional firms expanding locally","CA / law / CS practices","Business-service centres","Entrepreneurs with a local network"],
   perks:["Operate under the LawBull name and file system","Access to the platform and expert network","Onboarding and process training","Lead routing and central support"],
@@ -862,34 +863,34 @@ SEG.registration.offers.push(
 
 /* ===== Finance & Legal Advisory ===== */
 const ADV = [
- {id:'fin',label:'Tax & Finance',c:'#8a6a43',groups:[
-  ["Direct tax","ITR for individuals, firms, companies, LLPs and trusts; tax planning; advance tax; capital gains; TDS & TCS; 12A / 80G for NGOs; refunds; NRI taxation",'#8a6a43'],
-  ["Indirect tax & GST","GST registration; GSTR-1, 3B, 9 & 9C; ITC reconciliation; refunds; e-invoice & e-way bill; LUT for exports; GST audit; notices & appeals",'#8a6a43'],
-  ["Accounting & bookkeeping","Monthly bookkeeping; bank reconciliation; financial statements; payroll processing; MIS reports; cost accounting; accounts clean-up & migration",'#8a6a43'],
-  ["Audit & assurance","Statutory audit; tax audit; internal audit; stock audit; due diligence; internal financial controls review; forensic review",'#8a6a43'],
-  ["Virtual CFO","Budgeting & forecasting; cash-flow & working-capital management; KPI dashboards; board & investor reporting; cost control",'#8a6a43'],
-  ["Founder & family planning","Succession and estate planning; HUF structuring; ESOP taxation; investment and insurance planning through registered partners where regulated",'#8a6a43']]},
- {id:'leg',label:'Legal',c:'#8a6a43',groups:[
-  ["Contracts & commercial","Founders' & shareholders' agreements; MoUs; vendor, service & distribution agreements; NDAs; franchise & licensing; joint ventures",'#8a6a43'],
-  ["Employment & labour","Offer letters & HR policies; POSH compliance; labour code & shops-establishment compliance; settlements & terminations",'#8a6a43'],
-  ["Intellectual property","Trademark, copyright, design & patent filing; IP licensing & assignment; infringement notices; domain disputes",'#8a6a43'],
-  ["Disputes & litigation","Civil & commercial suits; recovery; cheque bounce (S.138); consumer cases; arbitration & mediation; appeals; NCLT & insolvency matters",'#8a6a43'],
-  ["Property & real estate","Title verification; sale deeds; lease & rent agreements; RERA matters; property due diligence",'#8a6a43'],
-  ["Notices, affidavits & documents","Legal notices & replies; affidavits & notarisation; e-stamp & e-sign; powers of attorney; policy and terms-of-use drafting",'#8a6a43']]},
- {id:'corp',label:'Corporate & Regulatory',c:'#8a6a43',groups:[
-  ["Incorporation & structuring","Private Limited, Public, OPC, LLP, Section 8, partnership, proprietorship, Nidhi & producer companies; foreign subsidiary and liaison office set-up",'#8a6a43'],
-  ["ROC & company secretarial","Annual filings; board & general meetings; minutes & registers; director KYC; share allotment & transfer; charges; auditor appointment; strike-off & revival",'#8a6a43'],
-  ["Licences & registrations","Udyam / MSME; Startup India; FSSAI; trade licence; shop & establishment; IEC; ISO; BIS; legal metrology; PF, ESI & professional tax",'#8a6a43'],
-  ["FEMA & cross-border","FDI and ODI filings; RBI reporting; foreign subsidiary compliance; transfer pricing; tax residency; overseas entity set-up guidance",'#8a6a43'],
-  ["Sector regulators","Guidance on RBI, SEBI and IRDAI-linked requirements, NBFC and payment-sector licensing, and data-protection compliance",'#8a6a43'],
-  ["Restructuring & closure","Mergers & demergers; conversions; business transfers; winding up; insolvency resolution support",'#8a6a43']]},
- {id:'grow',label:'Growth & Funding',c:'#8a6a43',groups:[
-  ["Fundraising","Pitch decks & financial models; valuation; term sheet review; investor due diligence; cap table & ESOP; shareholder agreements",'#8a6a43'],
-  ["Loans & incentives","Project reports; CMA data; MUDRA, CGTMSE & bank loan documentation; subsidy and incentive scheme applications",'#8a6a43'],
-  ["M&A & valuation","Business valuation; deal structuring; sale and purchase agreements; due diligence; post-deal integration compliance",'#8a6a43'],
-  ["Brand & franchise","Name clearance & trademark; brand licensing; franchise model design & agreements; digital and domain compliance",'#8a6a43'],
-  ["Export & global","IEC; LUT & GST for exports; FEMA compliance; export incentive claims; overseas expansion guidance",'#8a6a43'],
-  ["Compliance technology","Compliance calendars; custom finance software; MIS dashboards; document and e-sign workflows",'#8a6a43']]}
+ {id:'fin',label:'Tax & Finance',c:'#2979ff',groups:[
+  ["Direct tax","ITR for individuals, firms, companies, LLPs and trusts; tax planning; advance tax; capital gains; TDS & TCS; 12A / 80G for NGOs; refunds; NRI taxation",'#2979ff'],
+  ["Indirect tax & GST","GST registration; GSTR-1, 3B, 9 & 9C; ITC reconciliation; refunds; e-invoice & e-way bill; LUT for exports; GST audit; notices & appeals",'#7c3aed'],
+  ["Accounting & bookkeeping","Monthly bookkeeping; bank reconciliation; financial statements; payroll processing; MIS reports; cost accounting; accounts clean-up & migration",'#00a97a'],
+  ["Audit & assurance","Statutory audit; tax audit; internal audit; stock audit; due diligence; internal financial controls review; forensic review",'#ff9f1c'],
+  ["Virtual CFO","Budgeting & forecasting; cash-flow & working-capital management; KPI dashboards; board & investor reporting; cost control",'#ff2e93'],
+  ["Founder & family planning","Succession and estate planning; HUF structuring; ESOP taxation; investment and insurance planning through registered partners where regulated",'#d6247f']]},
+ {id:'leg',label:'Legal',c:'#ff2e93',groups:[
+  ["Contracts & commercial","Founders' & shareholders' agreements; MoUs; vendor, service & distribution agreements; NDAs; franchise & licensing; joint ventures",'#ff2e93'],
+  ["Employment & labour","Offer letters & HR policies; POSH compliance; labour code & shops-establishment compliance; settlements & terminations",'#2979ff'],
+  ["Intellectual property","Trademark, copyright, design & patent filing; IP licensing & assignment; infringement notices; domain disputes",'#7c3aed'],
+  ["Disputes & litigation","Civil & commercial suits; recovery; cheque bounce (S.138); consumer cases; arbitration & mediation; appeals; NCLT & insolvency matters",'#00a97a'],
+  ["Property & real estate","Title verification; sale deeds; lease & rent agreements; RERA matters; property due diligence",'#ff9f1c'],
+  ["Notices, affidavits & documents","Legal notices & replies; affidavits & notarisation; e-stamp & e-sign; powers of attorney; policy and terms-of-use drafting",'#d6247f']]},
+ {id:'corp',label:'Corporate & Regulatory',c:'#7c3aed',groups:[
+  ["Incorporation & structuring","Private Limited, Public, OPC, LLP, Section 8, partnership, proprietorship, Nidhi & producer companies; foreign subsidiary and liaison office set-up",'#7c3aed'],
+  ["ROC & company secretarial","Annual filings; board & general meetings; minutes & registers; director KYC; share allotment & transfer; charges; auditor appointment; strike-off & revival",'#2979ff'],
+  ["Licences & registrations","Udyam / MSME; Startup India; FSSAI; trade licence; shop & establishment; IEC; ISO; BIS; legal metrology; PF, ESI & professional tax",'#00a97a'],
+  ["FEMA & cross-border","FDI and ODI filings; RBI reporting; foreign subsidiary compliance; transfer pricing; tax residency; overseas entity set-up guidance",'#ff9f1c'],
+  ["Sector regulators","Guidance on RBI, SEBI and IRDAI-linked requirements, NBFC and payment-sector licensing, and data-protection compliance",'#ff2e93'],
+  ["Restructuring & closure","Mergers & demergers; conversions; business transfers; winding up; insolvency resolution support",'#d6247f']]},
+ {id:'grow',label:'Growth & Funding',c:'#ff9f1c',groups:[
+  ["Fundraising","Pitch decks & financial models; valuation; term sheet review; investor due diligence; cap table & ESOP; shareholder agreements",'#ff9f1c'],
+  ["Loans & incentives","Project reports; CMA data; MUDRA, CGTMSE & bank loan documentation; subsidy and incentive scheme applications",'#2979ff'],
+  ["M&A & valuation","Business valuation; deal structuring; sale and purchase agreements; due diligence; post-deal integration compliance",'#7c3aed'],
+  ["Brand & franchise","Name clearance & trademark; brand licensing; franchise model design & agreements; digital and domain compliance",'#ff2e93'],
+  ["Export & global","IEC; LUT & GST for exports; FEMA compliance; export incentive claims; overseas expansion guidance",'#00a97a'],
+  ["Compliance technology","Compliance calendars; custom finance software; MIS dashboards; document and e-sign workflows",'#d6247f']]}
 ];
 const DESK = [["Anurag Rai","Finance desk"],["Hariom","Finance desk"],["Anubhav","Finance desk"],["Ramesh","Finance desk"],["Abhishek","Legal desk"],["Anand","Legal desk"],["Rakesh","Legal desk"]];
 window.advTab = function(i){
@@ -903,7 +904,7 @@ function advisorySection(full){
   return `<div class="advhead"><div><h2 style="margin:0">Finance &amp; legal advisory for companies.</h2><p style="margin:6px 0 0">Consultants for every stage and every function — pick an area, or tell us the problem and we'll route it.</p></div>
     <div class="advcta"><a class="btn-primary" href="#/consult">Consult a finance advisor</a><a class="btn-ghost" href="#/consult">Consult a legal advisor</a></div></div>
   <div class="advtabs">${tabs}</div>${panes}
-  <div class="deskrow"><span class="desklbl">Advisory desks</span>${desk}<a class="v-link" style="color:#8a6a43;margin-left:auto" href="#/more">More legal &amp; finance services &rarr;</a></div>
+  <div class="deskrow"><span class="desklbl">Advisory desks</span>${desk}<a class="v-link" style="color:#7c3aed;margin-left:auto" href="#/more">More legal &amp; finance services &rarr;</a></div>
   ${full?`<div class="how"><div><b>1</b><h5>Tell us the issue</h5><p>Share the matter and your documents through one intake.</p></div><div><b>2</b><h5>Matched to a desk</h5><p>Routed to the finance or legal desk, or both together.</p></div><div><b>3</b><h5>Advice in writing</h5><p>A written summary of the advice and the next steps.</p></div><div><b>4</b><h5>We carry it through</h5><p>Filing, drafting or representation, tracked on one file.</p></div></div>`:''}`;
 }
 function advisoryPage(){
@@ -1352,8 +1353,8 @@ const TOPSVC = [
  {tag:'Challan',title:'Pay Your Challan',note:'Check and settle it in minutes',price:'Secure online payment',href:'challan'}
 ];
 const PROMOS = [
- {c1:'#8a6a43',c2:'#1f2937',title:'Consumer Notice, drafted & sent in 48 hours',sub:'For defective goods or service failures',href:'notices'},
- {c1:'#8a6a43',c2:'#8a0f5a',title:'Company registration in 7–10 days',sub:'One-stop incorporation partner',href:'registration'},
+ {c1:'#7c3aed',c2:'#2a0f6b',title:'Consumer Notice, drafted & sent in 48 hours',sub:'For defective goods or service failures',href:'notices'},
+ {c1:'#ff2e93',c2:'#8a0f5a',title:'Company registration in 7–10 days',sub:'One-stop incorporation partner',href:'registration'},
  {c1:'#00b8d9',c2:'#0a3d7a',title:'Agreements drafted by senior lawyers',sub:'Reviewed line by line before you sign',href:'drafting'}
 ];
 const PRODUCTS = [
@@ -1508,13 +1509,13 @@ const BLOG = [
 const app = document.getElementById('app');
 
 function seal(){return `<div class="seal-wrap"><svg class="seal" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
-<circle cx="120" cy="120" r="110" fill="none" stroke="#8a6a43" stroke-width="3"/>
-<circle cx="120" cy="120" r="96" fill="none" stroke="#8a6a43" stroke-width="1.4"/>
+<circle cx="120" cy="120" r="110" fill="none" stroke="#ff2e93" stroke-width="3"/>
+<circle cx="120" cy="120" r="96" fill="none" stroke="#ff2e93" stroke-width="1.4"/>
 <path id="tp" fill="none" d="M 120 24 A 96 96 0 1 1 119.9 24"/>
 <text font-family="IBM Plex Sans" font-size="11.5" fill="#e0147f" letter-spacing="3"><textPath href="#tp" startOffset="2%">LAWBULL FINANCIALS &#8226; LEGAL &#8226; FINANCE &#8226; COMPLIANCE &#8226;</textPath></text>
-<line x1="55" y1="120" x2="185" y2="120" stroke="#8a6a43" stroke-width="1"/>
+<line x1="55" y1="120" x2="185" y2="120" stroke="#ff2e93" stroke-width="1"/>
 <text x="120" y="112" text-anchor="middle" font-family="Fraunces" font-size="28" fill="#e0147f" font-weight="600">VERIFIED</text>
-<text x="120" y="140" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#8a6a43" letter-spacing="2">EST. 2019 &#183; PAN INDIA</text>
+<text x="120" y="140" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#ff2e93" letter-spacing="2">EST. 2019 &#183; PAN INDIA</text>
 </svg></div>`}
 
 function blogCard(b){return `<a class="bcard" href="#/blog/${b.slug}"><span class="cat">${b.cat}</span><h3>${b.title}</h3><p>${b.excerpt}</p><span class="meta">${b.date} &middot; By ${b.author||'LawBull Editorial'}</span></a>`}
@@ -1530,7 +1531,7 @@ function toolsRow(){
     <a class="chip" href="#/egov"><span class="ic">🧾</span>eStamp</a>
   </div>
   <div class="lightcards">
-  <div class="lcard" style="--lc:#8a6a43"><span class="lic">🚗</span><h4>Pay Challan</h4><div class="sub">Check status instantly</div>
+  <div class="lcard" style="--lc:#2979ff"><span class="lic">🚗</span><h4>Pay Challan</h4><div class="sub">Check status instantly</div>
     <input id="t-veh" placeholder="DL XX XX XXXX">
     <button onclick="mockTool('t-veh','t-veh-out','Checking against state RTO records for')">Check &amp; Pay Challan Now</button>
     <div class="out" id="t-veh-out"></div></div>
@@ -1542,7 +1543,7 @@ function toolsRow(){
     <input id="t-file" type="text" placeholder="Type a file name to simulate">
     <button onclick="mockTool('t-file','t-file-out','Routing for e-signature')">Sign Document</button>
     <div class="out" id="t-file-out"></div></div>
-  <div class="lcard" style="--lc:#8a6a43"><span class="lic">🧾</span><h4>Buy e-Stamp Online</h4><div class="sub">Fast, secure &amp; legally valid</div>
+  <div class="lcard" style="--lc:#ff9f1c"><span class="lic">🧾</span><h4>Buy e-Stamp Online</h4><div class="sub">Fast, secure &amp; legally valid</div>
     <select id="t-state"><option value="">Select state</option><option>Maharashtra</option><option>Delhi</option><option>Karnataka</option><option>Uttar Pradesh</option></select>
     <button onclick="mockTool('t-state','t-state-out','Preparing stamp paper for')">Buy Stamp Paper Now</button>
     <div class="out" id="t-state-out"></div></div>
@@ -1609,7 +1610,7 @@ function segPage(id){
   if(id==='challan') visual = `<div class="slip"><div class="head">e-Challan Status</div>
     <div class="row"><span>Notice No.</span><span>MH-04-CH-88213</span></div>
     <div class="row"><span>Section</span><span>Motor Vehicles Act</span></div>
-    <div class="row"><span>Status</span><span style="color:#8a6a43;font-weight:600">Under review</span></div>
+    <div class="row"><span>Status</span><span style="color:#ff2e93;font-weight:600">Under review</span></div>
     <div class="row"><span>Assigned to</span><span>LawBull Vehicle Desk</span></div></div>`;
   if(id==='ai') visual = `<div class="chat"><div class="bubble you">How do I start a business in India?</div>
     <div class="bubble">Tell me the business type and state — I'll lay out the steps.</div>
@@ -2058,6 +2059,8 @@ function render(){
   else if(parts[0]==='challan') html = vehiclePage();
   else if(parts[0]==='software') html = softwarePage();
   else if(parts[0]==='join') html = joinPage(parts[1]);
+  else if(parts[0]==='services') html = servicesPage();
+  else if(parts[0]==='tools') html = toolsPage();
   else if(SEG[parts[0]]) html = segPage(parts[0]);
   else html = notFound();
   app.innerHTML = html;
@@ -2068,6 +2071,8 @@ function render(){
   if(parts[0]==='reset-password') setupPasswordUpdate();
   if(parts[0]==='dashboard') void loadDashboard();
   void recordPageView(parts.join('/')||'home');
+  if(parts[0]==='tools') initTools();
+  if(parts[0]==='consult' && parts[1]){const t=document.querySelector('#cform textarea'); if(t && !t.value){let n=parts[1];try{n=decodeURIComponent(n)}catch(e){} t.value='Service: '+n+'\n';}}
   if(parts[0]==='software' && parts[1]==='request'){const r=document.getElementById('req'); if(r) r.scrollIntoView({behavior:'smooth'});}
   if(parts[0]==='join' && parts[1]){const a=document.getElementById('apply'); if(a) setTimeout(()=>a.scrollIntoView({behavior:'smooth'}),50);}
   if(parts[0]) wzInit(parts[0]);
@@ -2408,57 +2413,57 @@ function tabbedCards(tabs){
   return `<div class="advtabs">${t}</div>${p}`;
 }
 const FOR_TABS=[
- {label:'Legal',c:'#8a6a43',groups:[
-  ["Entry & structure","India entry strategy; Subsidiary, branch, liaison or project office, or LLP with FDI; Resident director and nominee; Registered office; Company secretary",'#8a6a43'],
-  ["FDI & RBI","FC-GPR and FC-TRS filings; Annual FLA return; Sector caps and approval routes; External commercial borrowing; Downstream investment",'#8a6a43'],
-  ["Hiring & immigration","Employer of Record; Employment contracts; Global capability centre set-up; Business and employment visas; FRRO registration; OCI",'#8a6a43'],
-  ["Contracts, IP & data","Distribution, franchise and services agreements; IP filings for foreign owners; Customs recordation; Data protection and cross-border transfers",'#8a6a43'],
-  ["Licences & regulators","RBI, SEBI and IRDAI matters; Payments licensing; Telecom; Food and drug import licences; BIS registration",'#8a6a43'],
-  ["Disputes & enforcement","Enforcing foreign judgments and arbitral awards; Debt recovery; Arbitration; Indian court cases",'#8a6a43'],
-  ["Documents from abroad","Apostille; Notarisation; Power of attorney; Stamping in India; e-Sign",'#8a6a43'],
-  ["Exit & NRI","Winding up; Repatriation of funds; NRI property, power of attorney and wills",'#8a6a43']]},
- {label:'Finance',c:'#8a6a43',groups:[
-  ["Outsourced accounting","Bookkeeping and reconciliations; AP and AR; Month-end close; Payroll for US, UK, Australia and others; QuickBooks and Xero migration",'#8a6a43'],
-  ["Tax-return support","US 1040, 1065, 1120 and 1120S preparation; UK VAT, CT600 and self-assessment; Australian BAS; White-label work for foreign CPA firms",'#8a6a43'],
-  ["Transfer pricing","Benchmarking studies; Form 3CEB; Master file; Country-by-country reporting; Advance pricing agreements",'#8a6a43'],
-  ["Withholding & treaty","Payments to non-residents; Form 15CA and 15CB; Tax residency certificate and Form 10F; Treaty benefits; Permanent establishment review",'#8a6a43'],
-  ["Subsidiary compliance","Indian corporate tax; GST including foreign online-service providers; Statutory and tax audit; ROC and secretarial",'#8a6a43'],
-  ["Reporting & CFO","Indian GAAP to US GAAP or IFRS; Group reporting packages; FP&A; Fractional CFO; MIS for the parent",'#8a6a43'],
-  ["Treasury & repatriation","Dividends, royalties and technical fees; Parent loans and ECB; Forex receipts",'#8a6a43'],
-  ["Deals & GIFT City","Valuation; Due diligence; GIFT City funds, treasury and leasing",'#8a6a43']]}
+ {label:'Legal',c:'#0b6fd6',groups:[
+  ["Entry & structure","India entry strategy; Subsidiary, branch, liaison or project office, or LLP with FDI; Resident director and nominee; Registered office; Company secretary",'#0b6fd6'],
+  ["FDI & RBI","FC-GPR and FC-TRS filings; Annual FLA return; Sector caps and approval routes; External commercial borrowing; Downstream investment",'#00a8a0'],
+  ["Hiring & immigration","Employer of Record; Employment contracts; Global capability centre set-up; Business and employment visas; FRRO registration; OCI",'#7c3aed'],
+  ["Contracts, IP & data","Distribution, franchise and services agreements; IP filings for foreign owners; Customs recordation; Data protection and cross-border transfers",'#ff9f1c'],
+  ["Licences & regulators","RBI, SEBI and IRDAI matters; Payments licensing; Telecom; Food and drug import licences; BIS registration",'#ff2e93'],
+  ["Disputes & enforcement","Enforcing foreign judgments and arbitral awards; Debt recovery; Arbitration; Indian court cases",'#d6247f'],
+  ["Documents from abroad","Apostille; Notarisation; Power of attorney; Stamping in India; e-Sign",'#00a97a'],
+  ["Exit & NRI","Winding up; Repatriation of funds; NRI property, power of attorney and wills",'#2979ff']]},
+ {label:'Finance',c:'#00a8a0',groups:[
+  ["Outsourced accounting","Bookkeeping and reconciliations; AP and AR; Month-end close; Payroll for US, UK, Australia and others; QuickBooks and Xero migration",'#00a8a0'],
+  ["Tax-return support","US 1040, 1065, 1120 and 1120S preparation; UK VAT, CT600 and self-assessment; Australian BAS; White-label work for foreign CPA firms",'#0b6fd6'],
+  ["Transfer pricing","Benchmarking studies; Form 3CEB; Master file; Country-by-country reporting; Advance pricing agreements",'#7c3aed'],
+  ["Withholding & treaty","Payments to non-residents; Form 15CA and 15CB; Tax residency certificate and Form 10F; Treaty benefits; Permanent establishment review",'#ff2e93'],
+  ["Subsidiary compliance","Indian corporate tax; GST including foreign online-service providers; Statutory and tax audit; ROC and secretarial",'#ff9f1c'],
+  ["Reporting & CFO","Indian GAAP to US GAAP or IFRS; Group reporting packages; FP&A; Fractional CFO; MIS for the parent",'#00a97a'],
+  ["Treasury & repatriation","Dividends, royalties and technical fees; Parent loans and ECB; Forex receipts",'#d6247f'],
+  ["Deals & GIFT City","Valuation; Due diligence; GIFT City funds, treasury and leasing",'#2979ff']]}
 ];
 const EXIM_TABS=[
- {label:'Finance',c:'#8a6a43',groups:[
-  ["Export incentives","RoDTEP claims; RoSCTL claims; Duty drawback; Pending claims under discontinued schemes",'#8a6a43'],
-  ["Duty-free schemes","Advance Authorisation; DFIA; EPCG and export-obligation closure; RCMC",'#8a6a43'],
-  ["Realisation & forex","FIRC and e-BRC tracking; Export proceeds reconciliation; AD code registration; Forex gain and loss accounting",'#8a6a43'],
-  ["GST on exports","LUT filing; IGST refund; Refund of unused input credit",'#8a6a43'],
-  ["Imports","Customs duty planning; Bill-of-entry reconciliation with GST; Form 15CA and 15CB for import payments; Landed cost",'#8a6a43'],
-  ["Trade finance & margins","Packing credit and bill discounting paperwork; ECGC cover through partners; Shipment-wise profitability",'#8a6a43']]},
- {label:'Legal',c:'#8a6a43',groups:[
-  ["Contracts","Export and import sales contracts; Incoterms; Letter of credit terms; Distribution and agency agreements",'#8a6a43'],
-  ["Trade compliance","SCOMET licences; Import restrictions; Sanctions checks",'#8a6a43'],
-  ["Product approvals","BIS; CDSCO; Wireless-device approvals; FSSAI import clearance",'#8a6a43'],
-  ["Customs & disputes","Classification and valuation disputes; Appeals; Anti-dumping support; AEO status",'#8a6a43'],
-  ["Origin & IP abroad","FTA certificates of origin; Trademark protection abroad",'#8a6a43'],
-  ["Claims & recovery","Debt recovery from foreign buyers; Cargo and marine insurance claims; Arbitration",'#8a6a43']]}
+ {label:'Finance',c:'#ff9f1c',groups:[
+  ["Export incentives","RoDTEP claims; RoSCTL claims; Duty drawback; Pending claims under discontinued schemes",'#ff9f1c'],
+  ["Duty-free schemes","Advance Authorisation; DFIA; EPCG and export-obligation closure; RCMC",'#7c3aed'],
+  ["Realisation & forex","FIRC and e-BRC tracking; Export proceeds reconciliation; AD code registration; Forex gain and loss accounting",'#ff2e93'],
+  ["GST on exports","LUT filing; IGST refund; Refund of unused input credit",'#00a97a'],
+  ["Imports","Customs duty planning; Bill-of-entry reconciliation with GST; Form 15CA and 15CB for import payments; Landed cost",'#2979ff'],
+  ["Trade finance & margins","Packing credit and bill discounting paperwork; ECGC cover through partners; Shipment-wise profitability",'#d6247f']]},
+ {label:'Legal',c:'#0b6fd6',groups:[
+  ["Contracts","Export and import sales contracts; Incoterms; Letter of credit terms; Distribution and agency agreements",'#0b6fd6'],
+  ["Trade compliance","SCOMET licences; Import restrictions; Sanctions checks",'#7c3aed'],
+  ["Product approvals","BIS; CDSCO; Wireless-device approvals; FSSAI import clearance",'#00a8a0'],
+  ["Customs & disputes","Classification and valuation disputes; Appeals; Anti-dumping support; AEO status",'#ff9f1c'],
+  ["Origin & IP abroad","FTA certificates of origin; Trademark protection abroad",'#ff2e93'],
+  ["Claims & recovery","Debt recovery from foreign buyers; Cargo and marine insurance claims; Arbitration",'#d6247f']]}
 ];
 const MORE_TABS=[
- {label:'Legal',c:'#8a6a43',groups:[
-  ["Family","Divorce and separation; Maintenance; Child custody and guardianship; Adoption; Domestic-violence protection; Family settlements",'#8a6a43'],
-  ["Criminal","Bail and anticipatory bail; FIR registration and quashing; Cheque bounce complaints; Defence and trial support",'#8a6a43'],
-  ["Property","Mutation and land records; Partition suits; Builder and RERA complaints; Society disputes; Tenancy and eviction cases",'#8a6a43'],
-  ["Succession","Will drafting and probate; Succession certificate; Legal heir certificate; NRI inheritance",'#8a6a43'],
-  ["Consumer, RTI & cyber","Consumer court filing; RTI applications and appeals; Cybercrime and online fraud; Defamation and takedown; Data-breach advice",'#8a6a43'],
-  ["Labour & banking","Gratuity and PF claims; EPFO disputes; Labour court; SARFAESI and DRT; One-time settlements; Credit-report clean-up; Insurance claim rejections",'#8a6a43'],
-  ["NGOs & documents","Trust, society and Section 8 registration; FCRA; Gazette name change; Apostille and attestation; Certified translation; Notarisation",'#8a6a43']]},
- {label:'Finance',c:'#8a6a43',groups:[
-  ["Personal & founder tax","Capital gains planning; Foreign assets and income reporting; ESOP tax; Crypto and digital-asset tax; Property-sale TDS; Refund tracking; Revised and belated returns",'#8a6a43'],
-  ["Representation","Scrutiny assessments; Appeals to commissioner and tribunal; Rectification",'#8a6a43'],
-  ["Credit","Home and property loans; Working-capital limit enhancement; Invoice discounting and factoring; Credit-score guidance",'#8a6a43'],
-  ["Accounting upgrades","Tally, Zoho and QuickBooks migration; Inventory costing and cost audit; Collections and receivables",'#8a6a43'],
-  ["Valuation & deals","Valuation for income tax, FEMA and Companies Act; ESOP valuation; Financial due diligence; Quality-of-earnings review",'#8a6a43'],
-  ["Planning & reporting","Feasibility studies and project reports; Sustainability reporting; Insurance and mutual funds through licensed partners only",'#8a6a43']]}
+ {label:'Legal',c:'#ff2e93',groups:[
+  ["Family","Divorce and separation; Maintenance; Child custody and guardianship; Adoption; Domestic-violence protection; Family settlements",'#ff2e93'],
+  ["Criminal","Bail and anticipatory bail; FIR registration and quashing; Cheque bounce complaints; Defence and trial support",'#7c3aed'],
+  ["Property","Mutation and land records; Partition suits; Builder and RERA complaints; Society disputes; Tenancy and eviction cases",'#ff9f1c'],
+  ["Succession","Will drafting and probate; Succession certificate; Legal heir certificate; NRI inheritance",'#00a97a'],
+  ["Consumer, RTI & cyber","Consumer court filing; RTI applications and appeals; Cybercrime and online fraud; Defamation and takedown; Data-breach advice",'#2979ff'],
+  ["Labour & banking","Gratuity and PF claims; EPFO disputes; Labour court; SARFAESI and DRT; One-time settlements; Credit-report clean-up; Insurance claim rejections",'#d6247f'],
+  ["NGOs & documents","Trust, society and Section 8 registration; FCRA; Gazette name change; Apostille and attestation; Certified translation; Notarisation",'#00a8a0']]},
+ {label:'Finance',c:'#2979ff',groups:[
+  ["Personal & founder tax","Capital gains planning; Foreign assets and income reporting; ESOP tax; Crypto and digital-asset tax; Property-sale TDS; Refund tracking; Revised and belated returns",'#2979ff'],
+  ["Representation","Scrutiny assessments; Appeals to commissioner and tribunal; Rectification",'#7c3aed'],
+  ["Credit","Home and property loans; Working-capital limit enhancement; Invoice discounting and factoring; Credit-score guidance",'#00a97a'],
+  ["Accounting upgrades","Tally, Zoho and QuickBooks migration; Inventory costing and cost audit; Collections and receivables",'#ff9f1c'],
+  ["Valuation & deals","Valuation for income tax, FEMA and Companies Act; ESOP valuation; Financial due diligence; Quality-of-earnings review",'#ff2e93'],
+  ["Planning & reporting","Feasibility studies and project reports; Sustainability reporting; Insurance and mutual funds through licensed partners only",'#d6247f']]}
 ];
 
 /* ---------- bars on home ---------- */
@@ -2498,7 +2503,7 @@ function morePage(){
   <section style="padding-top:0"><div class="sec-head"><h2 style="font-size:24px">What we can help with</h2><p>Choose legal or finance.</p></div>${tabbedCards(MORE_TABS)}</section>${segTools('more')}${cautionHtml()}`;
 }
 function eximBar(){
-  return `<div class="ebar"><div><span class="fbtag" style="background:#8a6a43;color:#5a3a00">IMPORT-EXPORT</span><h3>Exporter or importer? Never leave an incentive unclaimed.</h3><p>RoDTEP, drawback, Advance Authorisation, EPCG, e-BRC tracking and customs help.</p></div><a class="fbbtn" href="#/exim" style="text-decoration:none;display:inline-block;text-align:center">Open the trade desk &rarr;</a></div>`;
+  return `<div class="ebar"><div><span class="fbtag" style="background:#ffd23f;color:#5a3a00">IMPORT-EXPORT</span><h3>Exporter or importer? Never leave an incentive unclaimed.</h3><p>RoDTEP, drawback, Advance Authorisation, EPCG, e-BRC tracking and customs help.</p></div><a class="fbbtn" href="#/exim" style="text-decoration:none;display:inline-block;text-align:center">Open the trade desk &rarr;</a></div>`;
 }
 
 /* ---------- wizards ---------- */
@@ -2591,28 +2596,28 @@ function modeBanner(){
   return `<div class="modebar"><span>🌐 <b>LawBull Global</b> — for companies and firms outside India.${window._autoGlobal?' We brought you here because you appear to be outside India.':''}</span><a href="#/" onclick="setMode('india')">Looking for India services? Switch &rarr;</a></div>`;
 }
 const GL_TABS=[
- {label:'Legal outsourcing',c:'#8a6a43',groups:[
-  ["Legal research","Legal research and memos; Case-law and statute summaries; Jurisdiction research under attorney supervision",'#8a6a43'],
-  ["Contract support","Contract drafting support; Templates and playbooks; Contract review and redlines; Clause extraction; Contract administration",'#8a6a43'],
-  ["Document work","Document review; Legal documentation; Due diligence support; Compliance documentation",'#8a6a43'],
-  ["Corporate & IP support","Entity maintenance and registers; Trademark and IP docketing; Corporate secretarial support; Immigration paperwork preparation",'#8a6a43'],
-  ["Litigation support","Case chronologies; Paralegal support; Document processing under attorney supervision",'#8a6a43'],
-  ["Indian law for global clients","Indian-law opinions through advocates; Enforcement and recovery in India; Arbitration with an Indian seat",'#8a6a43']]},
- {label:'Finance & accounting',c:'#8a6a43',groups:[
-  ["Bookkeeping & close","Bookkeeping; Bank reconciliation; Month-end close; Accounting data processing",'#8a6a43'],
-  ["AP, AR & payroll","Accounts payable; Accounts receivable; Payroll processing; Expense audits",'#8a6a43'],
-  ["Tax support","Tax-preparation support; VAT, GST and sales-tax workings; Year-end schedules; White-label work for CPA and accounting firms",'#8a6a43'],
-  ["Reporting & analysis","Financial reporting; Management accounts; Budgeting and forecasting; KPI dashboards",'#8a6a43'],
-  ["Audit support","Audit file preparation; Reconciliations and working papers; Statutory support",'#8a6a43'],
-  ["Advisory","Fractional CFO; Transfer pricing; Withholding tax and treaty work",'#8a6a43']]},
- {label:'India entry & compliance',c:'#8a6a43',groups:FOR_TABS[0].groups.concat(FOR_TABS[1].groups.filter(g=>['Subsidiary compliance','Treasury & repatriation','Deals & GIFT City'].indexOf(g[0])>=0))},
- {label:'Import-Export',c:'#8a6a43',groups:EXIM_TABS[0].groups.concat(EXIM_TABS[1].groups)}
+ {label:'Legal outsourcing',c:'#0b6fd6',groups:[
+  ["Legal research","Legal research and memos; Case-law and statute summaries; Jurisdiction research under attorney supervision",'#0b6fd6'],
+  ["Contract support","Contract drafting support; Templates and playbooks; Contract review and redlines; Clause extraction; Contract administration",'#7c3aed'],
+  ["Document work","Document review; Legal documentation; Due diligence support; Compliance documentation",'#00a8a0'],
+  ["Corporate & IP support","Entity maintenance and registers; Trademark and IP docketing; Corporate secretarial support; Immigration paperwork preparation",'#ff9f1c'],
+  ["Litigation support","Case chronologies; Paralegal support; Document processing under attorney supervision",'#ff2e93'],
+  ["Indian law for global clients","Indian-law opinions through advocates; Enforcement and recovery in India; Arbitration with an Indian seat",'#d6247f']]},
+ {label:'Finance & accounting',c:'#00a8a0',groups:[
+  ["Bookkeeping & close","Bookkeeping; Bank reconciliation; Month-end close; Accounting data processing",'#00a8a0'],
+  ["AP, AR & payroll","Accounts payable; Accounts receivable; Payroll processing; Expense audits",'#0b6fd6'],
+  ["Tax support","Tax-preparation support; VAT, GST and sales-tax workings; Year-end schedules; White-label work for CPA and accounting firms",'#7c3aed'],
+  ["Reporting & analysis","Financial reporting; Management accounts; Budgeting and forecasting; KPI dashboards",'#ff9f1c'],
+  ["Audit support","Audit file preparation; Reconciliations and working papers; Statutory support",'#ff2e93'],
+  ["Advisory","Fractional CFO; Transfer pricing; Withholding tax and treaty work",'#00a97a']]},
+ {label:'India entry & compliance',c:'#7c3aed',groups:FOR_TABS[0].groups.concat(FOR_TABS[1].groups.filter(g=>['Subsidiary compliance','Treasury & repatriation','Deals & GIFT City'].indexOf(g[0])>=0))},
+ {label:'Import-Export',c:'#ff9f1c',groups:EXIM_TABS[0].groups.concat(EXIM_TABS[1].groups)}
 ];
 const GL_WHO=[
- ["Accounting and tax firms","US, UK, Canadian and Australian CPA and accountancy firms, tax-preparation firms, bookkeeping and payroll companies, VAT providers, company-formation consultants and compliance firms.",'#8a6a43'],
- ["Law firms and legal service providers","Boutique law firms, contract-management companies, immigration firms, legal documentation companies and litigation support providers.",'#8a6a43'],
- ["Companies working in India","Overseas parents with a subsidiary, branch or captive team in India, and companies planning to enter.",'#8a6a43'],
- ["Exporters and importers","Indian businesses selling abroad or importing, and foreign buyers sourcing from India.",'#8a6a43']
+ ["Accounting and tax firms","US, UK, Canadian and Australian CPA and accountancy firms, tax-preparation firms, bookkeeping and payroll companies, VAT providers, company-formation consultants and compliance firms.",'#0b6fd6'],
+ ["Law firms and legal service providers","Boutique law firms, contract-management companies, immigration firms, legal documentation companies and litigation support providers.",'#7c3aed'],
+ ["Companies working in India","Overseas parents with a subsidiary, branch or captive team in India, and companies planning to enter.",'#00a8a0'],
+ ["Exporters and importers","Indian businesses selling abroad or importing, and foreign buyers sourcing from India.",'#ff9f1c']
 ];
 function globalSteps(){
   const s=[["NDA and scoping call","We sign an NDA first, then understand your work, tools and review standards."],["Pilot batch","A small, real batch of work so you can judge quality and turnaround."],["Process and checks","Written instructions, a review step and agreed quality measures."],["Scale up","Move to a retainer or dedicated team once the pilot meets your standard."]];
@@ -2658,6 +2663,295 @@ PAGES.push('/global');
 })();
 
 setupAuthNav();
+/* ===================== Full service catalogue, calculators and official lookups ===================== */
+/* Every entry is written for LawBull. Entries with a route open the existing page; the rest open an
+   enquiry with the service named, so the team can confirm scope and price. */
+document.head.insertAdjacentHTML('beforeend',`<style>
+.dirnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.dirnav a{font-size:12.5px;padding:7px 12px;border-radius:999px;background:#f3eeff;color:#4b2bb8;border:1px solid #e1d6ff}
+.dirnav a:hover{background:#e9e0ff}
+.dircat{margin:0 0 34px;scroll-margin-top:90px}
+.dircat h2{font-size:22px;margin:0 0 4px}
+.dircat>p{margin:0 0 14px;font-size:13.5px;max-width:720px}
+.dirgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.dircard{background:#fff;border:1px solid #e6defc;border-radius:12px;padding:14px 15px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.dircard h4{font-size:15px;margin:0;color:var(--hd)}
+.dircard p{font-size:12.5px;margin:0;flex:1}
+.dircard a{font-size:12.5px;font-weight:600;color:#d6247f;align-self:flex-start}
+.dirsearch{width:100%;max-width:520px;padding:12px 14px;border-radius:10px;border:1px solid #d6c9ff;background:#faf7ff;font-size:14px;margin:0 0 16px}
+.calcgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.calc{background:#fff;border:1px solid #e6defc;border-radius:12px;padding:16px;min-width:0}
+.calc h3{font-size:17px;margin:0 0 4px}
+.calc .hint{font-size:12px;margin:0 0 10px}
+.calc label{display:block;font-size:12px;margin:8px 0 3px;color:#5f5490}
+.calc input,.calc select{width:100%;padding:10px;border-radius:8px;border:1px solid #d6c9ff;background:#faf7ff;font-size:14px;color:var(--hd)}
+.calc .out{margin-top:12px;padding:10px 12px;border-radius:8px;background:#f6f1ff;font-size:13.5px;line-height:1.6}
+.calc .out b{color:var(--hd)}
+.lookups{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+</style>`);
+
+const DIR = [
+ {id:"start",title:"Start a business",lead:"Pick the structure that matches how you will run, fund and grow the business. We prepare the filings and follow them through to the certificate.",items:[
+  ["Private limited company","Two or more founders, outside investment, ESOPs. Includes name approval, DSC, DIN, incorporation, PAN and TAN.","/registration"],
+  ["Limited liability partnership (LLP)","Partners with limited liability and fewer annual filings than a company.","/registration"],
+  ["One person company (OPC)","A company owned by a single founder, with a nominee.","/registration"],
+  ["Sole proprietorship","The quickest way to trade under your own name, set up with Udyam, GST and a current account.","/registration"],
+  ["Partnership firm","Partnership deed drafting, stamping and registration with the Registrar of Firms where your state requires it.",null],
+  ["Public limited company","For businesses planning a wide shareholder base or a future listing. Minimum three directors and seven shareholders.",null],
+  ["Section 8 (non-profit) company","A company for charitable, educational or social objects, with licence from the ROC.","/more"],
+  ["Nidhi company","A mutual-benefit company that accepts deposits from and lends to its own members.",null],
+  ["Producer company","For farmers and producers who want to pool produce, buy inputs and sell together.",null],
+  ["Trust registration","Trust deed drafting and registration with the sub-registrar for charitable or private trusts.","/more"],
+  ["Society registration","Memorandum and rules drafted and filed under the Societies Registration Act or your state law.","/more"],
+  ["Indian subsidiary, branch or liaison office","India entry for foreign companies, with FDI and RBI reporting.","/foreign"]]},
+ {id:"licences",title:"Licences and registrations",lead:"The registrations most businesses need in the first year, plus sector licences. We confirm what applies to your activity and state before you pay.",items:[
+  ["GST registration","Application, document review, clarification replies and follow-up until the GSTIN is issued.","/registration"],
+  ["Udyam (MSME) registration","MSME certificate for priority lending, government tenders and delayed-payment protection.","/registration"],
+  ["Import export code (IEC)","Code from DGFT, required before you import or export.","/registration"],
+  ["FSSAI registration or licence","Basic registration, state licence or central licence depending on turnover and activity.","/registration"],
+  ["Digital signature certificate (DSC)","Class 3 DSC for MCA, GST, income tax and tender filings.","/registration"],
+  ["Startup India (DPIIT) recognition","Recognition application, for tax and compliance benefits available to eligible startups.","/registration"],
+  ["Shop and establishment registration","Registration under your state's shops and establishments law for offices, shops and outlets.",null],
+  ["Trade licence","Municipal licence to run a business from a particular premises.",null],
+  ["PF and ESI registration","Employer registration with EPFO and ESIC once headcount crosses the legal threshold.",null],
+  ["Professional tax registration","Employer and enrolment certificates in states that levy professional tax.",null],
+  ["12A and 80G registration","Income-tax registrations that make a trust, society or Section 8 company tax-exempt and let donors claim deductions.",null],
+  ["FCRA registration","Permission for non-profits to receive foreign contributions.","/more"],
+  ["ISO certification","ISO 9001, 14001, 45001, 27001, 22000 and other standards, with documentation and audit support.","/registration"],
+  ["HACCP, Halal, CE and other certifications","Product and food-safety certifications through accredited certification bodies.",null],
+  ["BIS registration","Mandatory BIS certification or registration for notified products.","/exim"],
+  ["Drug and cosmetic licences","Manufacturing, wholesale and retail drug licences, and cosmetic import or manufacture registration.",null],
+  ["Fire NOC","No-objection certificate from the fire department for premises that need it.",null],
+  ["Factory licence","Licence under the Factories Act before starting manufacturing operations.",null],
+  ["Legal metrology (LMPC) registration","Registration for packers and importers of pre-packaged goods.",null],
+  ["Plastic and e-waste EPR registration","Extended producer responsibility registration with CPCB for producers, importers and brand owners.",null],
+  ["PSARA licence","Licence for private security agencies.",null],
+  ["APEDA and other export promotion registrations","Registration-cum-membership certificates (RCMC) for exporters.","/exim"],
+  ["GeM seller registration","Registration on the Government e-Marketplace to sell to government buyers.",null],
+  ["NSIC registration","Registration with NSIC for government purchase benefits available to small businesses.",null]]},
+ {id:"ip",title:"Trademark and intellectual property",lead:"Protect your brand, content and inventions, and respond on time when the registry or a competitor raises an issue.",items:[
+  ["Trademark search and filing","Clearance search across classes, then filing for one class with the right description of goods or services.","/registration"],
+  ["Trademark objection reply","A written reply to the examination report, with supporting evidence of use where needed.",null],
+  ["Trademark opposition and hearing","Filing or defending an opposition, and representation at registry hearings.",null],
+  ["Trademark renewal","Renewal every ten years, with a watch on deadlines so the mark does not lapse.",null],
+  ["Trademark assignment","Transfer of a registered or pending mark to a new owner, with registry recordal.",null],
+  ["Copyright registration","Registration for software, literary, artistic, musical and film works.",null],
+  ["Design registration","Protection for the shape, pattern or look of a product.",null],
+  ["Patent search and filing","Prior-art search, provisional and complete specifications, filed by a registered patent agent.",null],
+  ["IP lawyer consultation","A focused session on trademark, copyright or patent questions.","/consultation"]]},
+ {id:"changes",title:"Company and LLP changes",lead:"Event-based filings with the Registrar of Companies, prepared with the board resolutions and forms each change needs.",items:[
+  ["Change of registered office","Within the same city, state or to another state, with the right forms and approvals.",null],
+  ["Add or remove a director or partner","Appointment, resignation or removal, with DIN and ROC filings.",null],
+  ["Company or LLP name change","Name approval and the amended certificate of incorporation.",null],
+  ["Increase in authorised capital","Resolution, stamp duty and ROC filing so you can issue more shares.",null],
+  ["Share transfer and share allotment","Transfer deeds, share certificates, allotment filings and register updates.",null],
+  ["Amending the MOA or AOA","Changes to business objects or internal rules, approved and filed.",null],
+  ["Proprietorship to private limited","Moving an existing proprietorship into a new company.",null],
+  ["Partnership firm to LLP or company","Conversion of a registered firm into an LLP or a company.",null],
+  ["LLP to private limited company","Conversion when you are ready to raise equity investment.",null],
+  ["Private to public, and OPC to private","Conversions between company types as the business grows.",null],
+  ["Charge creation and satisfaction","Registering a loan charge with the ROC, and closing it when the loan is repaid.",null],
+  ["Director KYC and DIN services","Annual director KYC and DIN applications or surrender.","/registration"],
+  ["Company or LLP closure","Strike-off of a company or LLP that has stopped operating.","/registration"],
+  ["Company revival","Restoring a struck-off company through the NCLT or ROC route.",null]]},
+ {id:"tax",title:"Tax filing and GST",lead:"Income tax, TDS and GST work handled on a calendar, with deductions and credits actually checked.",items:[
+  ["Income tax return for salaried individuals","Form 16, AIS and deductions reviewed before filing.","/tax"],
+  ["ITR with capital gains, F&O or crypto","Shares, mutual funds, property sale, futures and options, and digital assets.","/more"],
+  ["ITR with foreign income or assets","Foreign salary, US stocks, ESOPs and RSUs, with foreign asset schedules.","/more"],
+  ["Business income tax return","Proprietors, firms, LLPs and companies, including audit cases.","/tax"],
+  ["HUF tax return","PAN and returns for a Hindu undivided family.",null],
+  ["Advance tax planning","Quarterly estimates so you avoid interest for late payment.","/tax"],
+  ["Revised and belated returns","Fixing a mistake or filing after the due date.","/more"],
+  ["TDS returns and Form 16 / 16A","Quarterly TDS returns, plus Form 16 and 16A for employees and vendors.","/tax"],
+  ["GST return filing","Monthly or quarterly returns with purchase reconciliation for input tax credit.","/tax"],
+  ["GST annual return (GSTR-9 and 9C)","Annual return and reconciliation statement.",null],
+  ["GST amendment, cancellation and revocation","Changing registration details, cancelling a GSTIN, or restoring a cancelled one.",null],
+  ["E-invoicing and e-way bill set-up","Getting your billing ready for e-invoice and e-way bill rules.",null],
+  ["Professional tax returns","Monthly or annual professional tax filings for employers.",null],
+  ["PF and ESI monthly returns","Contribution workings and filings for employers.","/tax"],
+  ["Tax and GST notice replies","A reply that answers the exact ask in the notice, within the deadline.","/tax"],
+  ["Scrutiny and appeals","Representation in assessments and appeals before the commissioner and tribunal.","/more"]]},
+ {id:"books",title:"Accounting, payroll and finance",lead:"Ongoing finance work for growing businesses, from monthly books to funding paperwork.",items:[
+  ["Bookkeeping and accounting","Monthly books, bank reconciliation and MIS.","/tax"],
+  ["Payroll processing","Salary workings, payslips, PF, ESI, TDS and professional tax.",null],
+  ["Virtual CFO","Budgets, cash flow, reporting and compliance oversight without a full-time hire.","/advisory"],
+  ["Project report and CMA data","Reports banks ask for when you apply for a loan.","/advisory"],
+  ["Business valuation","Valuation for tax, FEMA, Companies Act and fundraising.","/more"],
+  ["Due diligence","Financial and legal checks before an investment or acquisition.","/more"],
+  ["Business loans through partner banks","Working capital, term loans, MUDRA and CGTMSE-backed loans.","/more"],
+  ["MSME delayed-payment recovery","Notices and MSME Samadhan applications when buyers pay late.",null],
+  ["Labour law compliance","Registers, returns and policies under labour laws.","/tax"]]},
+ {id:"legal",title:"Legal documents, notices and affidavits",lead:"Draft it yourself with guidance, or have a lawyer draft, review or sign it.",items:[
+  ["Rent and lease agreements","Residential and commercial, ready for e-stamp and e-sign.","/drafting"],
+  ["Business contracts","NDA, service, vendor, employment, partnership, loan and franchise agreements.","/drafting"],
+  ["Wills, gift and settlement deeds","Succession and family documents in plain language.","/drafting"],
+  ["Document review by a lawyer","Your own draft checked clause by clause.","/drafting"],
+  ["Legal notices","Cheque bounce, money recovery, consumer, salary and eviction notices.","/notices"],
+  ["Reply to a legal notice","A measured reply within the deadline you were given.","/notices"],
+  ["Affidavits","Name change, address, income, lost document and general affidavits.","/affidavit"],
+  ["Petitions and consumer complaints","Prepared for the court, forum or authority you are approaching.","/affidavit"]]},
+ {id:"estamp",title:"e-Stamp and e-Sign",lead:"Stamp duty paid online and the document signed digitally, so an agreement can be completed without a visit to a vendor.",items:[
+  ["e-Stamp paper","Choose the state, document type and stamp value. Delivered as a digital certificate you can verify.","/egov"],
+  ["e-Stamp and e-Sign together","Stamp duty and Aadhaar e-sign for every party in one request.","/egov"],
+  ["Bulk e-stamping for businesses","High-volume stamping for loan, rental and HR documents, with API integration on request.",null],
+  ["e-Stamp verification help","Checking a certificate's unique number on the official portal before you rely on it.",null],
+  ["Multi-party e-Sign","Several signers, signing order, reminders and an audit trail.","/egov"],
+  ["Notarisation and attestation","Notary, apostille and attestation for documents used in India or abroad.","/more"],
+  ["Property document verification","Title documents checked by a lawyer before you buy or lend.","/egov"]]},
+ {id:"consult",title:"Talk to an expert",lead:"Paid by the minute or by the session, with a written summary afterwards.",items:[
+  ["Lawyer consultation","Civil, family, criminal, consumer and labour matters.","/consultation"],
+  ["CA consultation","Tax, GST, audit and accounting.","/consultation"],
+  ["Company secretary consultation","Incorporation, ROC filings and company law.","/consultation"],
+  ["Property, divorce, employment and consumer advice","Topic-focused sessions with a lawyer who handles those matters.","/consultation"],
+  ["Finance and legal advisor for companies","Funding, cash flow, contracts and regulatory questions.","/advisory"],
+  ["LawBull AI","Instant answers, with a human expert on anything filed or signed.","/ai"]]},
+ {id:"vehicle",title:"Vehicle and challan",lead:"Challans, RC and licence work in one place.",items:[
+  ["Pay or contest a challan","Online and court challans checked and settled.","/vehicle"],
+  ["RC and licence services","RC transfer, duplicate RC, hypothecation removal, licence renewal and more.","/vehicle"],
+  ["Accident and insurance claims","Help with claims and documentation after an accident.","/vehicle"]]},
+ {id:"global",title:"LawBull Global",lead:"For foreign companies entering India, Indian exporters and importers, and NRIs.",items:[
+  ["Foreign company services","Entry, FDI reporting, hiring, tax and accounting for foreign businesses in India.","/foreign"],
+  ["Export and import desk","Incentives, duty-free schemes, trade compliance and customs disputes.","/exim"],
+  ["Family, property, criminal and NRI matters","Litigation and personal legal work handled by specialists.","/more"]]}
+];
+
+function dirCard([n,d,r]){
+  const href = r ? '#'+r : '#/consult/'+encodeURIComponent(n);
+  return `<div class="dircard" data-q="${esc((n+' '+d).toLowerCase())}"><h4>${esc(n)}</h4><p>${esc(d)}</p><a href="${href}">${r?'Open':'Ask for a quote'} &rarr;</a></div>`;
+}
+function servicesPage(){
+  const nav = DIR.map(c=>`<a href="#/services" data-jump="dir-${c.id}">${esc(c.title)}</a>`).join('');
+  const cats = DIR.map(c=>`<div class="dircat" id="dir-${c.id}"><h2>${esc(c.title)}</h2><p>${esc(c.lead)}</p><div class="dirgrid">${c.items.map(dirCard).join('')}</div></div>`).join('');
+  const total = DIR.reduce((a,c)=>a+c.items.length,0);
+  return `<section style="padding-top:30px"><div class="sec-head"><h1>Every LawBull service</h1><p>${total} services across legal, tax, compliance, registrations and eGov. Fees for services without a listed price are confirmed after we understand your case.</p></div>
+  <input class="dirsearch" id="dirq" type="search" placeholder="Search, e.g. trademark objection, FSSAI, GSTR-9" oninput="dirFilter(this.value)">
+  <div class="dirnav">${nav}<a href="#/tools">Calculators and lookups</a></div>${cats}
+  <p class="hint" id="dirnone" hidden>No service matches that search. <a href="#/consult">Tell us what you need</a> and we will route it.</p></section>`;
+}
+function dirFilter(q){
+  q=(q||'').trim().toLowerCase(); let any=false;
+  document.querySelectorAll('.dircat').forEach(cat=>{let shown=0;
+    cat.querySelectorAll('.dircard').forEach(c=>{const ok=!q||c.dataset.q.includes(q);c.hidden=!ok;if(ok)shown++;});
+    cat.hidden=shown===0; if(shown) any=true;});
+  const none=document.getElementById('dirnone'); if(none) none.hidden=any;
+}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-jump]'); if(!a) return; e.preventDefault();
+  const el=document.getElementById(a.dataset.jump); if(el) el.scrollIntoView({behavior:'smooth'});});
+
+/* ---------- calculators (illustrative; figures are not tax or investment advice) ---------- */
+const inr = n => isFinite(n) ? '₹'+Math.round(n).toLocaleString('en-IN') : '—';
+const numv = id => { const el=document.getElementById(id); return el ? parseFloat(el.value) : NaN; };
+function calcGst(){
+  const amt=numv('g-amt'), rate=numv('g-rate'), mode=document.getElementById('g-mode').value, o=document.getElementById('g-out');
+  if(!(amt>0)||!(rate>=0)){o.innerHTML='Enter an amount and a rate.';return;}
+  let base, tax;
+  if(mode==='add'){base=amt;tax=amt*rate/100;} else {base=amt*100/(100+rate);tax=amt-base;}
+  o.innerHTML=`Taxable value <b>${inr(base)}</b><br>GST at ${rate}% <b>${inr(tax)}</b> (CGST + SGST ${inr(tax/2)} each, or IGST ${inr(tax)})<br>Total <b>${inr(base+tax)}</b>`;
+}
+function calcEmi(){
+  const p=numv('e-p'), r=numv('e-r')/1200, n=numv('e-n')*12, o=document.getElementById('e-out');
+  if(!(p>0)||!(n>0)||!(r>=0)){o.innerHTML='Enter the loan amount, rate and tenure.';return;}
+  const emi = r===0 ? p/n : p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+  o.innerHTML=`Monthly EMI <b>${inr(emi)}</b><br>Total interest <b>${inr(emi*n-p)}</b><br>Total payment <b>${inr(emi*n)}</b>`;
+}
+function calcSip(){
+  const m=numv('s-m'), r=numv('s-r')/1200, n=numv('s-n')*12, o=document.getElementById('s-out');
+  if(!(m>0)||!(n>0)||!(r>=0)){o.innerHTML='Enter the monthly amount, expected return and period.';return;}
+  const fv = r===0 ? m*n : m*((Math.pow(1+r,n)-1)/r)*(1+r);
+  o.innerHTML=`Amount invested <b>${inr(m*n)}</b><br>Estimated value <b>${inr(fv)}</b><br>Estimated gain <b>${inr(fv-m*n)}</b>`;
+}
+function calcFd(){
+  const p=numv('f-p'), r=numv('f-r')/100, y=numv('f-y'), o=document.getElementById('f-out');
+  if(!(p>0)||!(y>0)||!(r>=0)){o.innerHTML='Enter the deposit, rate and period.';return;}
+  const fv=p*Math.pow(1+r/4,4*y);
+  o.innerHTML=`Maturity value <b>${inr(fv)}</b><br>Interest earned <b>${inr(fv-p)}</b>`;
+}
+function calcRd(){
+  const m=numv('d-m'), r=numv('d-r')/100, n=Math.round(numv('d-n')), o=document.getElementById('d-out');
+  if(!(m>0)||!(n>0)||!(r>=0)){o.innerHTML='Enter the monthly deposit, rate and number of months.';return;}
+  let fv=0; for(let i=1;i<=n;i++) fv+=m*Math.pow(1+r/4,4*i/12);
+  o.innerHTML=`Amount deposited <b>${inr(m*n)}</b><br>Maturity value <b>${inr(fv)}</b><br>Interest earned <b>${inr(fv-m*n)}</b>`;
+}
+const LOOKUPS = [
+ ["GST number search","Check a GSTIN's legal name, status and registration date.","https://services.gst.gov.in/services/searchtp"],
+ ["Company and LLP search","Look up company or LLP master data on the MCA portal.","https://www.mca.gov.in/"],
+ ["Trademark search","Public search of the trademark register.","https://tmrsearch.ipindia.gov.in/"],
+ ["Udyam certificate verification","Verify an MSME's Udyam registration number.","https://udyamregistration.gov.in/"],
+ ["e-Stamp certificate verification","Verify a Stock Holding e-stamp certificate by its number.","https://www.shcilestamp.com/"],
+ ["Traffic e-challan status","Check challans against a vehicle or licence number.","https://echallan.parivahan.gov.in/"],
+ ["Income tax e-filing portal","Check refund status, AIS and filed returns.","https://www.incometax.gov.in/"],
+ ["HSN and SAC codes","Find the classification code for goods and services under GST.","https://cbic-gst.gov.in/"]
+];
+function toolsPage(){
+  const lk = LOOKUPS.map(([n,d,u])=>`<div class="dircard"><h4>${esc(n)}</h4><p>${esc(d)}</p><a href="${u}" target="_blank" rel="noopener">Open official site &rarr;</a></div>`).join('');
+  return `<section style="padding-top:30px"><div class="sec-head"><h1>Calculators and lookups</h1><p>Quick estimates for everyday tax and money questions, and direct links to the official government search tools.</p></div>
+  <div class="calcgrid">
+   <div class="calc"><h3>GST calculator</h3><p class="hint">Add GST to a price, or take it out of a GST-inclusive amount.</p>
+    <label for="g-amt">Amount (₹)</label><input id="g-amt" type="number" min="0" value="10000" oninput="calcGst()">
+    <label for="g-rate">GST rate (%)</label><input id="g-rate" type="number" min="0" step="0.25" value="18" list="g-rates" oninput="calcGst()"><datalist id="g-rates"><option value="0"><option value="5"><option value="18"><option value="40"></datalist>
+    <label for="g-mode">This amount is</label><select id="g-mode" onchange="calcGst()"><option value="add">Before GST (add GST)</option><option value="remove">Including GST (remove GST)</option></select>
+    <div class="out" id="g-out"></div></div>
+   <div class="calc"><h3>Loan EMI calculator</h3><p class="hint">Monthly instalment on a loan with a fixed rate.</p>
+    <label for="e-p">Loan amount (₹)</label><input id="e-p" type="number" min="0" value="1000000" oninput="calcEmi()">
+    <label for="e-r">Interest rate (% a year)</label><input id="e-r" type="number" min="0" step="0.05" value="9.5" oninput="calcEmi()">
+    <label for="e-n">Tenure (years)</label><input id="e-n" type="number" min="0" step="0.5" value="5" oninput="calcEmi()">
+    <div class="out" id="e-out"></div></div>
+   <div class="calc"><h3>SIP calculator</h3><p class="hint">Estimated value of a monthly investment. Returns are not guaranteed.</p>
+    <label for="s-m">Monthly investment (₹)</label><input id="s-m" type="number" min="0" value="5000" oninput="calcSip()">
+    <label for="s-r">Expected return (% a year)</label><input id="s-r" type="number" min="0" step="0.5" value="12" oninput="calcSip()">
+    <label for="s-n">Period (years)</label><input id="s-n" type="number" min="0" value="10" oninput="calcSip()">
+    <div class="out" id="s-out"></div></div>
+   <div class="calc"><h3>Fixed deposit calculator</h3><p class="hint">Maturity value with quarterly compounding, before tax.</p>
+    <label for="f-p">Deposit (₹)</label><input id="f-p" type="number" min="0" value="100000" oninput="calcFd()">
+    <label for="f-r">Interest rate (% a year)</label><input id="f-r" type="number" min="0" step="0.05" value="7" oninput="calcFd()">
+    <label for="f-y">Period (years)</label><input id="f-y" type="number" min="0" step="0.25" value="3" oninput="calcFd()">
+    <div class="out" id="f-out"></div></div>
+   <div class="calc"><h3>Recurring deposit calculator</h3><p class="hint">Maturity value of a monthly deposit, quarterly compounding, before tax.</p>
+    <label for="d-m">Monthly deposit (₹)</label><input id="d-m" type="number" min="0" value="5000" oninput="calcRd()">
+    <label for="d-r">Interest rate (% a year)</label><input id="d-r" type="number" min="0" step="0.05" value="6.8" oninput="calcRd()">
+    <label for="d-n">Period (months)</label><input id="d-n" type="number" min="1" value="24" oninput="calcRd()">
+    <div class="out" id="d-out"></div></div>
+  </div>
+  <p class="hint" style="margin-top:12px">Estimates only. Banks, schemes and tax rules can calculate differently; confirm before you decide.</p>
+  <div class="sec-head" style="margin-top:34px"><h2 style="font-size:24px">Official lookups</h2><p>These open the government's own portals in a new tab.</p></div>
+  <div class="lookups">${lk}</div>
+  <div class="actions" style="margin-top:22px"><a class="btn-primary" href="#/services">See every service</a> <a class="btn-ghost" href="#/consult">Talk to an expert</a></div></section>`;
+}
+function initTools(){ ['calcGst','calcEmi','calcSip','calcFd','calcRd'].forEach(f=>window[f]()); }
+
+/* ---------- richer section pages ---------- */
+WF.registration.items.push(
+  regItem("r-partner","Partnership firm","Two or more partners trading together.",["PAN and Aadhaar of every partner","Partnership deed on stamp paper (we draft it)","Address proof of the place of business","Firm's PAN application"],["Draft and sign the partnership deed","Stamp the deed as per state rates","Apply for the firm's PAN","Register with the Registrar of Firms, where your state requires it","Open the bank account, then GST and Udyam if needed"],"about one to three weeks, depending on the state.","Registration with the Registrar of Firms is optional in some states but makes it easier to enforce the firm's rights in court."),
+  regItem("r-sec8","Section 8 (non-profit) company","For charitable, educational or social work.",["PAN and Aadhaar of directors","Address proof of the registered office","Statement of objects and planned activities","Projected income and expenditure for three years"],["Digital signatures and DIN","Name reservation","Licence and incorporation filing with the ROC","PAN and TAN","Apply for 12A and 80G"],"about three to four weeks.",""),
+  regItem("r-trust","Trust or society registration","For charitable work, institutions and associations.",["ID and address proof of trustees or members","Trust deed or memorandum and rules (we draft them)","Registered office proof","Passport-size photos"],["Draft the deed or memorandum","Stamp and sign","Register with the sub-registrar or Registrar of Societies","Apply for PAN","Apply for 12A and 80G"],"about two to four weeks, depending on the state.",""),
+  regItem("r-pfesi","PF and ESI registration","Employer registration once headcount crosses the threshold.",["PAN and incorporation document of the employer","Address proof of the establishment","Bank details","List of employees with salary details","Digital signature of the authorised person"],["Check applicability for your headcount","Register on the EPFO and ESIC portals","Get the establishment codes","Set up monthly contribution and return filing"],"usually within a week.",""),
+  regItem("r-copyright","Copyright registration","For software, content, art, music and films.",["Copy of the work","Author and owner details with ID","No-objection from the author if the owner is different","Power of attorney if we file for you"],["Prepare and file the application","Wait the mandatory objection period","Reply to any examiner query","Registration certificate is issued"],"often several months, as the registry follows a statutory waiting period.",""),
+  regItem("r-tmobj","Trademark objection reply","Reply to the registry's examination report.",["The examination report","Proof of use: invoices, ads, website screenshots with dates","Affidavit of use where needed"],["Read the objection and the cited marks","Draft the written reply with arguments and evidence","File within the deadline","Attend the hearing if the registry schedules one"],"the reply is filed within the deadline, typically one month from the report.","Missing the deadline can lead to the application being treated as abandoned.")
+);
+SEG.registration.offers.push(
+  ["Company and LLP changes","Registered office, directors, name, capital, share transfers, MOA and AOA amendments, conversions, charges, closure and revival."],
+  ["Licences for your sector","Shop and establishment, trade licence, PF and ESI, professional tax, fire NOC, factory, drug and cosmetic, EPR, PSARA, GeM and more."],
+  ["Trademark follow-through","Objection replies, oppositions, hearings, renewals and assignments, not just the first filing."],
+  ["Copyright, design and patents","Registration of creative works and product designs, and patent filing through a registered patent agent."]);
+SEG.registration.faq.push(
+  ["My business is already registered. Can you handle changes?","Yes. Director changes, office shifts, capital increases, share transfers and conversions are filed with the right resolutions and forms."],
+  ["Which licences does my business need?","It depends on the activity, the state and the number of employees. Tell us what you do and where; we list what applies before you pay."]);
+SEG.tax.offers.push(
+  ["Returns for complex income","Capital gains, futures and options, crypto, foreign income and ESOPs, filed with the right schedules."],
+  ["GST beyond monthly returns","Annual returns (GSTR-9 and 9C), registration amendments, cancellation and revocation, e-invoicing and e-way bill set-up."],
+  ["Employer filings","TDS returns with Form 16 and 16A, PF and ESI returns, and professional tax."]);
+SEG.tax.faq.push(
+  ["Can you file an HUF return?","Yes, including the HUF's PAN if it does not have one yet."],
+  ["Do you set up e-invoicing?","Yes. We check whether e-invoicing applies to your turnover and set up the process with your billing software."]);
+SEG.egov.offers.push(
+  ["e-Stamp with e-Sign in one go","Stamp duty is paid online, the certificate is attached to your document, and every party signs with Aadhaar e-sign."],
+  ["Bulk stamping for businesses","High-volume e-stamping for loan, rental and HR documents, with an API option. Quoted on volume."],
+  ["Verifiable certificates","Every e-stamp certificate carries a unique number that can be checked on the official portal."]);
+SEG.egov.faq.push(
+  ["How do I choose the stamp value?","Stamp duty depends on the state and the document, and is sometimes a percentage of the amount involved. We confirm the right article and value before you pay."],
+  ["Can I verify an e-stamp?","Yes. Each certificate has a unique number you can check on the official e-stamp portal. See Calculators and lookups."],
+  ["Is e-stamping available in my state?","Most states and union territories issue e-stamps, but a few still use other methods. We confirm availability for your state and document first."]);
+
 window.addEventListener('hashchange', render);
 render();
 initializeAuth().catch(error=>console.error('LawBull authentication initialization failed:',error.message));
