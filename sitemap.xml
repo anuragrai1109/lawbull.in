@@ -1,12 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.lawbull.in/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://www.lawbull.in/services/legal-document-drafting/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.lawbull.in/services/legal-notice-drafting/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.lawbull.in/services/business-registration/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.lawbull.in/services/tax-compliance/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.lawbull.in/services/financial-advisory/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.lawbull.in/services/vehicle-challan-assistance/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.lawbull.in/services/e-stamp-agreement/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.lawbull.in/services/finance-software/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.lawbull.in/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://www.lawbull.in/services/legal-document-drafting/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.lawbull.in/services/legal-notice-drafting/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.lawbull.in/services/business-registration/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.lawbull.in/services/tax-compliance/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.lawbull.in/services/financial-advisory/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.lawbull.in/services/vehicle-challan-assistance/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.lawbull.in/services/e-stamp-agreement/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.lawbull.in/services/finance-software/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.lawbull.in/global/foreign-companies-india/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.lawbull.in/global/import-export/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.lawbull.in/tools/gst-calculator/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.lawbull.in/tools/emi-calculator/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
