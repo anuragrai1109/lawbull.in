@@ -13,7 +13,7 @@ Already in place: unique titles, meta descriptions and canonicals on the homepag
 | No BreadcrumbList schema | Low–medium | **Fixed** on all service and new pages |
 | Sitemap has no `lastmod` | Low | **Fixed** |
 | Homepage meta description 208 characters (cut off in results) | Low | **Fixed** (149) |
-| Service pages are thin (~390 words each) | High | To do: expand each to 900–1,500 words with process, documents needed, timelines and more FAQs |
+| Service pages are thin (~390 words each) | High | **Phase 2:** 7 pages expanded to 530–620 words with process steps, checklists and 2 more FAQs each (legal-document-drafting left to PR #6). Next: take them to 900+ words |
 | No phone, email or address anywhere on the site | High for trust and local SEO | **Needs Anurag**: decide the public contact details |
 | `sameAs` is empty (no social profiles linked) | Medium | **Needs Anurag**: LinkedIn company page and other official profiles |
 | Blog has no live posts; income-tax transition draft is unpublished | High for traffic | **Needs Anurag**: approve `content/drafts/2026-12-04-income-tax-transition.md` |
@@ -31,7 +31,8 @@ All are linked from the homepage, every service page and the sitemap, and the ha
 ## Roadmap
 
 **Weeks 1–2:** Search Console and Bing Webmaster verification; submit sitemap; Google Business Profile (if there is a public address); add contact details; publish the approved tax article.
-**Weeks 3–6:** Expand the 8 service pages; add standalone pages for the high-intent services now inside hash routes (company registration, trademark registration, GST registration, rent agreement, legal notice format, ITR filing); SIP, FD and RD calculators as their own pages.
+**Phase 2 (7 Dec 2026, done in PR):** standalone pages for company registration, GST registration, trademark registration, ITR filing and rent agreements; legal notice format guide; SIP, FD and RD calculators; `/services/` and `/tools/` hub pages; IndexNow key; public presence kit in `docs/PUBLIC_PRESENCE.md`.
+**Weeks 3–6 (remaining):** Expand the 8 service pages; add standalone pages for the high-intent services now inside hash routes (company registration, trademark registration, GST registration, rent agreement, legal notice format, ITR filing); SIP, FD and RD calculators as their own pages.
 **Months 2–3:** 2 articles a week aimed at founder, SME and exporter questions; a country-specific foreign-company page (USA, UK, UAE, Singapore) once the India desk page gets impressions; listings in startup and legal directories; LinkedIn content linking to the pages.
 **Ongoing:** monthly Search Console review (queries, CTR, pages not indexed); refresh tax and GST pages when rules change.
 
