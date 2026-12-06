@@ -4,8 +4,11 @@
 
 <!doctype html>
 <html lang="en"><head>
-<meta http-equiv="refresh" content="0;url=https://erp.lawbull.in/">
-<script>window.location.replace("https://erp.lawbull.in/" + window.location.search + window.location.hash);</script>
+<script>
+if (!window.location.hash || window.location.hash === "#/") {
+  window.location.replace("https://erp.lawbull.in/" + window.location.search);
+}
+</script>
 
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LawBull Financials | Legal, Tax, Finance & Compliance Services in India</title>
