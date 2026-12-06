@@ -1535,22 +1535,29 @@ function toolsRow(){
     <a class="chip" href="#/registration"><span class="ic">🏢</span>Property Verification</a>
     <a class="chip" href="#/egov"><span class="ic">🧾</span>eStamp</a>
   </div>
+  `;
+}
+
+/* The four quick actions at the top of the home page. Each one opens the enquiry form with the
+   service and what the visitor typed, so it reaches the team as a real request. */
+function quickCards(){
+  return `
   <div class="lightcards">
   <div class="lcard" style="--lc:#2979ff"><span class="lic">🚗</span><h4>Pay Challan</h4><div class="sub">Check status instantly</div>
-    <input id="t-veh" placeholder="DL XX XX XXXX">
-    <button onclick="mockTool('t-veh','t-veh-out','Checking against state RTO records for')">Check &amp; Pay Challan Now</button>
+    <input id="t-veh" placeholder="DL XX XX XXXX" autocomplete="off">
+    <button onclick="quickStart('t-veh','Pay challan for vehicle')">Check &amp; Pay Challan Now</button>
     <div class="out" id="t-veh-out"></div></div>
   <div class="lcard" style="--lc:#00c48c"><span class="lic">💰</span><h4>Recover Money</h4><div class="sub">Legal notices, drafted &amp; sent fast</div>
-    <input id="t-amt" placeholder="Enter amount owed (₹)">
-    <button onclick="mockTool('t-amt','t-amt-out','Drafting a recovery notice for ₹')">Send Legal Notice</button>
+    <input id="t-amt" inputmode="numeric" placeholder="Enter amount owed (₹)">
+    <button onclick="quickStart('t-amt','Money recovery legal notice for ₹')">Send Legal Notice</button>
     <div class="out" id="t-amt-out"></div></div>
   <div class="lcard" style="--lc:#a855f7"><span class="lic">✍️</span><h4>E-Sign Documents</h4><div class="sub">Legally valid digital signatures</div>
-    <input id="t-file" type="text" placeholder="Type a file name to simulate">
-    <button onclick="mockTool('t-file','t-file-out','Routing for e-signature')">Sign Document</button>
+    <input id="t-file" type="text" placeholder="Document name">
+    <button onclick="quickStart('t-file','E-sign document')">Sign Document</button>
     <div class="out" id="t-file-out"></div></div>
   <div class="lcard" style="--lc:#ff9f1c"><span class="lic">🧾</span><h4>Buy e-Stamp Online</h4><div class="sub">Fast, secure &amp; legally valid</div>
-    <select id="t-state"><option value="">Select state</option><option>Maharashtra</option><option>Delhi</option><option>Karnataka</option><option>Uttar Pradesh</option></select>
-    <button onclick="mockTool('t-state','t-state-out','Preparing stamp paper for')">Buy Stamp Paper Now</button>
+    <select id="t-state"><option value="">Select state</option><option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option><option>Bihar</option><option>Chhattisgarh</option><option>Goa</option><option>Gujarat</option><option>Haryana</option><option>Himachal Pradesh</option><option>Jharkhand</option><option>Karnataka</option><option>Kerala</option><option>Madhya Pradesh</option><option>Maharashtra</option><option>Manipur</option><option>Meghalaya</option><option>Mizoram</option><option>Nagaland</option><option>Odisha</option><option>Punjab</option><option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option><option>Telangana</option><option>Tripura</option><option>Uttar Pradesh</option><option>Uttarakhand</option><option>West Bengal</option><option>Andaman and Nicobar Islands</option><option>Chandigarh</option><option>Dadra and Nagar Haveli and Daman and Diu</option><option>Delhi</option><option>Jammu and Kashmir</option><option>Ladakh</option><option>Lakshadweep</option><option>Puducherry</option></select>
+    <button onclick="quickStart('t-state','e-Stamp paper for')">Buy Stamp Paper Now</button>
     <div class="out" id="t-state-out"></div></div>
   </div>`;
 }
@@ -1582,12 +1589,11 @@ function home(){
   <section style="padding-top:8px;padding-bottom:20px"><div class="catscroll">${cats}</div></section>
   <section style="padding-top:0">${foreignBar()}</section>
   <section style="padding-top:0">${eximBar()}</section>
-  <section style="padding-top:0">${vehicleBand()}</section>
   <section style="padding-top:0">${swBar()}</section>
+  <section style="padding-top:0">${quickCards()}</section>
   <section style="padding-top:0"><div class="sec-head"><h2 style="font-size:24px">Top services</h2><p>The requests we get most often</p></div><div class="svcgrid">${svc}</div></section>
   <section style="padding-top:0"><div class="promoband">${promos}</div></section>
   <div class="counters">${counters}</div>
-  <section><div class="sec-head"><h2 style="font-size:24px">Try it now</h2><p>A quick demo — no sign-up needed</p></div>${toolsRow()}</section>
   <section style="padding-top:0"><div class="sec-head"><h2>Our products.</h2><p></p></div><div class="prodgrid">${products}</div></section>
   <section style="padding-top:0"><div class="sec-head"><h2 style="font-size:24px">Get started now</h2><p></p></div><div class="prodgrid">${startnow}</div></section>
   <section style="padding-top:0"><div class="sec-head"><h2>Tax &amp; compliance, start to brand.</h2><p><a class="btn-ghost btn-sm" href="#/tax">Explore all</a></p></div>${stagesGrid()}</section>
@@ -1693,6 +1699,12 @@ function animateCounters(){
     const t = setInterval(()=>{ cur += step; if(cur>=num){cur=num; clearInterval(t);} el.textContent = cur.toLocaleString('en-IN')+suffix; }, 25);
   });
 }
+window.quickStart = function(inputId, label){
+  const el = document.getElementById(inputId), out = document.getElementById(inputId+'-out');
+  const val = el ? String(el.value||'').trim() : '';
+  if(!val){ if(out){out.style.display='block';out.textContent=el&&el.tagName==='SELECT'?'Choose your state first.':'Fill this in first.';} if(el) el.focus(); return; }
+  location.hash = '#/consult/'+encodeURIComponent(label+' '+val);
+};
 window.mockTool = function(inputId, outId, verb){
   const el = document.getElementById(inputId);
   const out = document.getElementById(outId);
