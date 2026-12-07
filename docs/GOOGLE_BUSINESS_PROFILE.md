@@ -9,7 +9,7 @@ This is the copy to enter on https://business.google.com. Google cross-checks th
 - Post 2: now links to the GST registration page, which is live.
 - Tracking tags: added to every post link, so Google enquiries show up as a source in the CRM.
 - Address: set up as a service-area business, as the draft recommended.
-- Phone: used on the profile, but not added to the website until confirmed.
+- Phone, hours and registered office: confirmed and now shown on the website.
 
 ---
 
@@ -21,12 +21,12 @@ This is the copy to enter on https://business.google.com. Google cross-checks th
 | Legal entity | LAWBULL PRIVATE LIMITED | Final. Now shown in the website footer and structured data. |
 | CIN | U70200UP2026PTC249470 | Final. Shown in the website footer. |
 | Incorporated | 29 June 2026 | Final |
-| Registered office | H. No. 23, Ward 68, Shamaroof, Reti-Ghanta Ghar Road, Gorakhpur, Uttar Pradesh 273001 | Not entered on Google and not on the website. Confirm whether it may appear publicly. |
+| Registered office | H. No. 23, Ward 68, Shamaroof, Reti-Ghanta Ghar Road, Gorakhpur, Uttar Pradesh 273001 | Final. Shown on the website as the registered office and in the structured data. Not entered on Google, where the Noida office is used. |
 | Working office (verification address) | Radha Krishna Apartment, 7th Floor, Gali Number 1, Sarfabad, Noida, Uttar Pradesh 201307 | Enter on Google but **hide it** (service-area business). |
 | Public email | lawbull1109@gmail.com | Final. Shown on the website. |
-| Phone | +91 9151670445 | Enter on Google. **Confirm** that it is active for customer calls before it goes on the website. |
+| Phone | +91 9151670445 | Final. Enter on Google; shown on the website. |
 | Website | https://www.lawbull.in | Final |
-| Hours | To be confirmed | Suggested: Mon–Sat 10:00–19:00, Sunday closed, only if someone answers during those hours. |
+| Hours | Monday–Saturday 10:00–19:00, Sunday closed | Final. Enter on Google; shown on the website. |
 
 ## 2. Create and verify the profile
 
@@ -35,7 +35,7 @@ This is the copy to enter on https://business.google.com. Google cross-checks th
 3. **Category:** `Business management consultant` (see section 3).
 4. **"Do you want to add a location customers can visit?"** → **No**. Then enter the Noida working office as the business address; Google keeps it private and uses it only for verification.
 5. **Service areas:** see section 4.
-6. **Phone:** `+91 9151670445`. **Website:** the tracking link in section 3.
+6. **Phone:** `+91 9151670445`. **Hours:** Monday–Saturday 10:00–19:00, Sunday closed. **Website:** the tracking link in section 3.
 7. **Verify:** Google usually asks for a short continuous video. Show the street or building outside the Noida office, then the workspace, then proof that you run the business, for example the certificate of incorporation or a GST certificate, and the office keys. Prepare before recording, because the video can't be edited.
 
 ## 3. Profile content (copy-paste)
@@ -122,11 +122,11 @@ Get the review link from the profile's **Ask for reviews** button. Reply to ever
 | Detail | Google profile | Website |
 |---|---|---|
 | Name: LawBull Financials | ✓ | ✓ |
-| Legal entity and CIN | Not needed | ✓ Footer and structured data (PR #31) |
-| Email: lawbull1109@gmail.com | Not a field in GBP | ✓ Footer and structured data (PR #31) |
-| Phone: +91 9151670445 | ✓ | Pending your confirmation |
-| Address | Hidden (service area) | Not shown, which matches |
-| Hours | Pending | Pending; add to both at the same time |
+| Legal entity and CIN | Not needed | ✓ Footer and structured data |
+| Email: lawbull1109@gmail.com | Not a field in GBP | ✓ Footer and structured data |
+| Phone: +91 9151670445 | ✓ | ✓ Footer and structured data |
+| Address | Noida office, hidden (service area) | Registered office (Gorakhpur) in footer, as the legal address |
+| Hours: Mon–Sat 10:00–19:00 | ✓ Enter at setup | ✓ Footer and structured data |
 | Profile link | After verification | To be added to the footer and `sameAs` once you send it |
 
 **Ongoing:** one post a week; reply to reviews within 48 hours; 2–3 new photos a month; whenever a service page is added to the site, add the same service on Google; whenever contact details or hours change, update the website and Google on the same day.
