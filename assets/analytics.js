@@ -1,12 +1,23 @@
-/* LawBull analytics: Google Analytics 4 loads only after the visitor allows it.
-   Shared by the homepage app and every static page. No form values, names,
-   email addresses, phone numbers or account details are sent. */
+/* LawBull analytics: Google Tag Manager loads only after the visitor opts in.
+   Shared by the homepage app and public static pages. The GTM container must
+   contain a Google tag for G-PP43L664V9 with send_page_view set to false.
+   No form values, names, email addresses, phone numbers or account details
+   are sent to analytics. */
 (function () {
-  var GA_ID = 'G-PP43L664V9';
+  var GTM_ID = 'GTM-NLFX6K4H';
   var KEY = 'lawbull_analytics_consent';
 
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  window.gtag('consent', 'default', {
+    analytics_storage: 'denied',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    functionality_storage: 'granted',
+    security_storage: 'granted',
+    wait_for_update: 500
+  });
   window.lbGaLoaded = false;
 
   function getChoice() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
@@ -24,27 +35,34 @@
   function trackPageView() {
     if (!window.lbGaLoaded) return;
     var p = pagePath();
-    window.gtag('event', 'page_view', { page_title: document.title, page_location: location.origin + p, page_path: p });
+    window.gtag('event', 'page_view', {
+      page_title: document.title,
+      page_location: location.origin + p,
+      page_path: p
+    });
   }
 
   function enable() {
-    window['ga-disable-' + GA_ID] = false;
     if (window.lbGaLoaded) return;
     window.lbGaLoaded = true;
+    window.gtag('consent', 'update', {
+      analytics_storage: 'granted',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
     var s = document.createElement('script');
     s.async = true;
-    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
-    s.onload = function () {
-      window.gtag('js', new Date());
-      window.gtag('config', GA_ID, { send_page_view: false });
-      trackPageView();
-    };
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(GTM_ID);
     document.head.appendChild(s);
+    trackPageView();
   }
 
   function deleteGaCookies() {
     var host = location.hostname;
-    var domains = ['', host, '.' + host, '.' + host.replace(/^www\./, '')];
+    var root = host.replace(/^www\./, '');
+    var domains = ['', host, '.' + host, '.' + root];
     document.cookie.split(';').forEach(function (c) {
       var name = c.split('=')[0].trim();
       if (name === '_ga' || name.indexOf('_ga_') === 0) {
@@ -56,8 +74,13 @@
   }
 
   function disable() {
-    window['ga-disable-' + GA_ID] = true;
     window.lbGaLoaded = false;
+    window.gtag('consent', 'update', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
     deleteGaCookies();
   }
 
@@ -68,7 +91,7 @@
     b.setAttribute('role', 'region');
     b.setAttribute('aria-label', 'Analytics preferences');
     b.style.cssText = 'position:fixed;z-index:1000;left:16px;right:16px;bottom:16px;max-width:760px;margin:0 auto;padding:16px 18px;background:#fff;color:#2a1f55;border:1px solid #d6c9ff;border-radius:14px;box-shadow:0 12px 36px #24104a33;font:13px/1.55 Arial,sans-serif;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap';
-    b.innerHTML = '<div style="flex:1;min-width:220px">LawBull uses optional Google Analytics to understand how the website is used. It stays off unless you allow it, and you can change your choice at any time from "Analytics preferences" at the bottom of every page. No enquiry form values or account details are sent to Google Analytics. <a href="/privacy-policy/#cookies-and-tracking" style="color:#6d28d9;text-decoration:underline">Privacy policy</a></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="lb-analytics-reject" style="padding:9px 13px;border:1px solid #7c3aed;border-radius:8px;background:#fff;color:#4c1d95;cursor:pointer">Reject optional</button><button type="button" id="lb-analytics-accept" style="padding:9px 13px;border:0;border-radius:8px;background:#7c3aed;color:#fff;cursor:pointer">Allow analytics</button></div>';
+    b.innerHTML = '<div style="flex:1;min-width:220px">LawBull uses optional Google Analytics to understand how the website is used. It stays off unless you allow it, and you can change your choice at any time from "Analytics preferences" at the bottom of every page. No enquiry form values or account details are sent to analytics. <a href="/privacy-policy/#cookies-and-tracking" style="color:#6d28d9;text-decoration:underline">Privacy policy</a></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="lb-analytics-reject" style="padding:9px 13px;border:1px solid #7c3aed;border-radius:8px;background:#fff;color:#4c1d95;cursor:pointer">Reject optional</button><button type="button" id="lb-analytics-accept" style="padding:9px 13px;border:0;border-radius:8px;background:#7c3aed;color:#fff;cursor:pointer">Allow analytics</button></div>';
     document.body.appendChild(b);
     document.getElementById('lb-analytics-accept').addEventListener('click', function () { setChoice('granted'); b.remove(); enable(); });
     document.getElementById('lb-analytics-reject').addEventListener('click', function () { setChoice('denied'); b.remove(); disable(); });
