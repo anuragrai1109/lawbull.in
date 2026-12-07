@@ -22,7 +22,7 @@ This is the copy to enter on https://business.google.com. Google cross-checks th
 | CIN | U70200UP2026PTC249470 | Final. Shown in the website footer. |
 | GSTIN | 09AAGCL9570M1ZP (Uttar Pradesh) | Final. Shown in the website footer and structured data. The GST certificate also works as proof of business in the verification video. |
 | Incorporated | 29 June 2026 | Final |
-| Registered office | H. No. 23, Ward 68, Shamaroof, Reti-Ghanta Ghar Road, Gorakhpur, Uttar Pradesh 273001 | Final. Shown on the website as the registered office and in the structured data. Not entered on Google, where the Noida office is used. |
+| Registered office | Noida, Gautam Buddha Nagar, Uttar Pradesh | Shown on the website as the registered office (changed from Gorakhpur on 7 Dec 2026). The street address is not published. |
 | Working office (verification address) | Radha Krishna Apartment, 7th Floor, Gali Number 1, Sarfabad, Noida, Uttar Pradesh 201307 | Enter on Google but **hide it** (service-area business). |
 | Public email | lawbull1109@gmail.com | Final. Shown on the website. |
 | Phone | +91 9151670445 | Final. Enter on Google; shown on the website. |
@@ -126,7 +126,7 @@ Get the review link from the profile's **Ask for reviews** button. Reply to ever
 | Legal entity, CIN and GSTIN | Not needed | ✓ Footer and structured data |
 | Email: lawbull1109@gmail.com | Not a field in GBP | ✓ Footer and structured data |
 | Phone: +91 9151670445 | ✓ | ✓ Footer and structured data |
-| Address | Noida office, hidden (service area) | Registered office (Gorakhpur) in footer, as the legal address |
+| Address | Noida office, hidden (service area) | Registered office (Noida, Gautam Buddha Nagar) in footer, as the legal address |
 | Hours: Mon–Sat 10:00–19:00 | ✓ Enter at setup | ✓ Footer and structured data |
 | Profile link | After verification | To be added to the footer and `sameAs` once you send it |
 
