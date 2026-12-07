@@ -1845,7 +1845,7 @@ function setupAuthForms(){
     const {error}=await lbSupabase.auth.signUp({
       email,password,
       options:{
-        data:{full_name:fullName},
+        data:{full_name:fullName,lawbull_account_type:'customer'},
         emailRedirectTo:window.location.origin+window.location.pathname
       }
     });
