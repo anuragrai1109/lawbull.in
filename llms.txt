@@ -14,11 +14,19 @@
 - [E-Stamping and Agreement Assistance](https://www.lawbull.in/services/e-stamp-agreement/): Get help preparing agreement information and understanding e-stamp and execution requirements with LawBull.
 - [Finance Software and Business Workflows](https://www.lawbull.in/services/finance-software/): Explore finance software and workflow solutions for invoicing, expenses, reporting and business records with LawBull.
 
+- [Company registration](https://www.lawbull.in/services/company-registration/): private limited company, OPC and LLP registration process and documents.
+- [GST registration](https://www.lawbull.in/services/gst-registration/): who must register, thresholds, process and documents.
+- [Trademark registration](https://www.lawbull.in/services/trademark-registration/): search, filing, examination, opposition and renewal.
+- [Income tax return filing](https://www.lawbull.in/services/itr-filing/): ITR forms, AY 2026–27 vs Tax Year 2026–27, documents and e-verification.
+- [Rent agreement](https://www.lawbull.in/services/rent-agreement/): clauses, stamp duty, e-stamping and registration.
+- [Legal notice format](https://www.lawbull.in/guides/legal-notice-format/): parts of a legal notice, sample format and cheque bounce timelines.
+
 ## LawBull Global and tools
 - [Legal and finance services for foreign companies in India](https://www.lawbull.in/global/foreign-companies-india/): India entry, subsidiary set-up, FDI and RBI filings, accounting, payroll, transfer pricing and withholding tax for foreign companies.
 - [Import-export desk](https://www.lawbull.in/global/import-export/): RoDTEP and drawback claims, Advance Authorisation, EPCG, e-BRC tracking, GST refunds on exports, customs and trade contracts.
 - [GST calculator](https://www.lawbull.in/tools/gst-calculator/): add or remove GST with the CGST, SGST and IGST split.
 - [Loan EMI calculator](https://www.lawbull.in/tools/emi-calculator/): monthly instalment, total interest and total payment.
+- [SIP, FD and RD calculators](https://www.lawbull.in/tools/): savings and investment estimates.
 
 ## Important scope note
 Service availability, professional credentials, fees, statutory requirements and timelines must be confirmed before engagement. Legal and tax outcomes depend on facts and applicable law.
