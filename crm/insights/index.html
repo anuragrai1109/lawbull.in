@@ -28,7 +28,7 @@ async function boot(){
  const {data:{session}}=await sb.auth.getSession();if(!session){loginForm();return}
  user=session.user;
  const p=await sb.from('profiles').select('role,email').eq('id',user.id).single();
- if(p.error||!p.data||!['owner','staff','sales'].includes(p.data.role)){auth.innerHTML='<div class="error">This account does not have dashboard access. Ask the LawBull administrator to assign the appropriate CRM role.</div>';return}
+ if(p.error||!p.data||p.data.role !== 'owner'){auth.innerHTML='<div class="error">This account does not have dashboard access. Ask the LawBull administrator to assign the appropriate CRM role.</div>';return}
  role=p.data.role;
  const [leads,inv,calls,touches,web,views,integrations,targets,quotes]=await Promise.all([
   rows('crm_leads','id,company,stage,value,currency,owner_id,source,service,created_at',2500),
