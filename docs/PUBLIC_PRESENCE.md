@@ -22,13 +22,13 @@ These steps need LawBull's own logins (Google, GoDaddy, LinkedIn and so on), so 
 ## 2. Bing Webmaster Tools + IndexNow
 
 1. Go to https://www.bing.com/webmasters → **Import from Google Search Console** (verifies in one click once step 1 is done).
-2. The site now carries an IndexNow key file at `https://www.lawbull.in/bd43c32b8a8b79413caf1883bd9d2309.txt`. After each deploy, new or changed URLs can be pushed to Bing, Yandex and other IndexNow engines instantly:
+2. The site carries the IndexNow key that Bing Webmaster Tools issued, at `https://www.lawbull.in/2e88b5fbebae40ad96a667639600e5ab.txt` (added 7 Dec 2026). Use this key so submissions show in Bing Webmaster Tools. The older key file `bd43c32b8a8b79413caf1883bd9d2309.txt` stays in place and still works. After each deploy, new or changed URLs can be pushed to Bing, Yandex and other IndexNow engines instantly:
 
 ```bash
 curl -X POST https://api.indexnow.org/indexnow -H "Content-Type: application/json" -d '{
   "host": "www.lawbull.in",
-  "key": "bd43c32b8a8b79413caf1883bd9d2309",
-  "keyLocation": "https://www.lawbull.in/bd43c32b8a8b79413caf1883bd9d2309.txt",
+  "key": "2e88b5fbebae40ad96a667639600e5ab",
+  "keyLocation": "https://www.lawbull.in/2e88b5fbebae40ad96a667639600e5ab.txt",
   "urlList": ["https://www.lawbull.in/services/", "https://www.lawbull.in/tools/"]
 }'
 ```
