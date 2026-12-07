@@ -606,14 +606,13 @@ body{background:#f8f8f6 !important;color:#1f2937 !important}
 :focus-visible{outline:2px solid #8a6a43 !important;outline-offset:3px}
 
 </style>
-<!-- Google Analytics 4: LawBull production property -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-PP43L664V9"></script>
+<!-- Google Analytics 4: load only after the visitor opts into analytics -->
 <script>
   window.dataLayer = window.dataLayer || [];
   window.gtag = function(){window.dataLayer.push(arguments);};
-  window.gtag('js', new Date());
-  window.gtag('config', 'G-PP43L664V9', {send_page_view:false});
+  window.lbGaLoaded = false;
   function lbGaTrackPageView(){
+    if(!window.lbGaLoaded) return;
     var route = (location.hash || '#/').replace(/^#\/?/, '').split('/')[0] || 'home';
     var pagePath = location.pathname + '#/' + route;
     window.gtag('event', 'page_view', {
@@ -622,8 +621,43 @@ body{background:#f8f8f6 !important;color:#1f2937 !important}
       page_path: pagePath
     });
   }
+  function lbGaEnable(){
+    if(window.lbGaLoaded) return;
+    window.lbGaLoaded = true;
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=G-PP43L664V9';
+    script.onload = function(){
+      window.gtag('js', new Date());
+      window.gtag('config', 'G-PP43L664V9', {send_page_view:false});
+      lbGaTrackPageView();
+    };
+    document.head.appendChild(script);
+  }
+  function lbInitAnalyticsConsent(){
+    var choice = null;
+    try{choice = localStorage.getItem('lawbull_analytics_consent');}catch(e){}
+    if(choice === 'granted'){lbGaEnable();return;}
+    if(choice === 'denied') return;
+    var banner = document.createElement('aside');
+    banner.id = 'lb-analytics-consent';
+    banner.setAttribute('role','region');
+    banner.setAttribute('aria-label','Analytics preferences');
+    banner.style.cssText = 'position:fixed;z-index:1000;left:16px;right:16px;bottom:16px;max-width:760px;margin:0 auto;padding:16px 18px;background:#fff;color:#2a1f55;border:1px solid #d6c9ff;border-radius:14px;box-shadow:0 12px 36px #24104a33;font:13px/1.55 Arial,sans-serif;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap';
+    banner.innerHTML = '<div style="flex:1;min-width:220px">LawBull uses optional analytics to understand website usage and improve the service. Analytics is off unless you allow it. No enquiry form values or account details are sent to Google Analytics. <a href="/privacy-policy/" target="_blank" rel="noopener" style="color:#6d28d9;text-decoration:underline">Privacy policy</a></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="lb-analytics-reject" style="padding:9px 13px;border:1px solid #7c3aed;border-radius:8px;background:#fff;color:#4c1d95;cursor:pointer">Reject optional</button><button type="button" id="lb-analytics-accept" style="padding:9px 13px;border:0;border-radius:8px;background:#7c3aed;color:#fff;cursor:pointer">Allow analytics</button></div>';
+    document.body.appendChild(banner);
+    document.getElementById('lb-analytics-accept').addEventListener('click',function(){
+      try{localStorage.setItem('lawbull_analytics_consent','granted');}catch(e){}
+      banner.remove();
+      lbGaEnable();
+    });
+    document.getElementById('lb-analytics-reject').addEventListener('click',function(){
+      try{localStorage.setItem('lawbull_analytics_consent','denied');}catch(e){}
+      banner.remove();
+    });
+  }
   window.addEventListener('hashchange', lbGaTrackPageView);
-  window.addEventListener('DOMContentLoaded', lbGaTrackPageView);
+  window.addEventListener('DOMContentLoaded', lbInitAnalyticsConsent);
 </script>
 </head>
 <body>
@@ -1755,7 +1789,7 @@ window.mockTool = function(inputId, outId, verb){
 };
 
 function lbGaEvent(eventName, parameters){
-  if(typeof window.gtag !== 'function') return;
+  if(!window.lbGaLoaded || typeof window.gtag !== 'function') return;
   window.gtag('event', eventName, parameters || {});
 }
 
