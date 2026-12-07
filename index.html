@@ -605,7 +605,27 @@ body{background:#f8f8f6 !important;color:#1f2937 !important}
 .fbottom{border-color:#e6e4df !important;color:#667085 !important}
 :focus-visible{outline:2px solid #8a6a43 !important;outline-offset:3px}
 
-</style></head>
+</style>
+<!-- Google Analytics 4: LawBull production property -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PP43L664V9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function(){window.dataLayer.push(arguments);};
+  window.gtag('js', new Date());
+  window.gtag('config', 'G-PP43L664V9', {send_page_view:false});
+  function lbGaTrackPageView(){
+    var route = (location.hash || '#/').replace(/^#\\/?/, '').split('/')[0] || 'home';
+    var pagePath = location.pathname + '#/' + route;
+    window.gtag('event', 'page_view', {
+      page_title: document.title,
+      page_location: location.origin + pagePath,
+      page_path: pagePath
+    });
+  }
+  window.addEventListener('hashchange', lbGaTrackPageView);
+  window.addEventListener('DOMContentLoaded', lbGaTrackPageView);
+</script>
+</head>
 <body>
 <nav class="nav"><div class="nav-row">
   <a class="brand" href="#/"><img src="/assets/brand/logo.png" alt="LawBull" width="52" height="34"><span style="font-family:var(--sans);font-size:12.5px;color:var(--ink-soft);letter-spacing:.3px">Financials</span></a>
@@ -1734,6 +1754,11 @@ window.mockTool = function(inputId, outId, verb){
   out.textContent = val ? `${verb} ${val} — demo only, no live data.` : `Enter a value above to try this demo.`;
 };
 
+function lbGaEvent(eventName, parameters){
+  if(typeof window.gtag !== 'function') return;
+  window.gtag('event', eventName, parameters || {});
+}
+
 const LB_SUPABASE_URL = 'https://tsyqqzakgpnpjjtaeajq.supabase.co';
 const LB_SUPABASE_KEY = 'sb_publishable_4Ah7E-vJCgjqK5Te2GAouw_8IlthCVB';
 const lbSupabase = window.supabase.createClient(LB_SUPABASE_URL, LB_SUPABASE_KEY);
@@ -1871,6 +1896,7 @@ function setupAuthForms(){
       }
     });
     if(error){setAuthMessage('lb-signup-message',error.message,true);return;}
+    lbGaEvent('sign_up', {method:'email'});
     signup.reset();
     setAuthMessage('lb-signup-message','Account created. Check your email to verify it, then sign in.',false);
   });
@@ -1930,6 +1956,7 @@ function setupEnquiryForms(){
         if(confirm){confirm.textContent='We could not save your request. Please try again shortly.';confirm.style.color='#ff8aaa';}
         return;
       }
+      lbGaEvent('generate_lead', {form_id:(form.id||'service_enquiry').slice(0,80),service_area:route.slice(0,80)});
       form.reset();
       if(confirm){confirm.textContent='Your request was sent securely. The LawBull team will follow up.';confirm.style.color='var(--brasslight)';}
     });
