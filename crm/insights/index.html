@@ -21,7 +21,7 @@ function section(id,title,content){return '<section id="'+id+'"><div class="sect
 function panel(title,body){return '<div class="panel"><h3>'+title+'</h3>'+body+'</div>'}
 function item(a,b){return '<div class="item"><span>'+a+'</span><b>'+b+'</b></div>'}
 async function rows(table,select='*',limit=2000,orderBy='created_at'){const r=await sb.from(table).select(select).order(orderBy,{ascending:false}).limit(limit);return r}
-function esc(v){return String(v??'—').replace(/[&<>\"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[ch]))}
+function esc(v){return String(v??'—').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\"/g,'&quot;').replace(/'/g,'&#39;')}
 function detailTable(title, data, cols, note=''){const body=data.length?data.map(row=>'<tr>'+cols.map(col=>'<td>'+esc(typeof col.value==='function'?col.value(row):row[col.key])+'</td>').join('')+'</tr>').join(''):'<tr><td colspan="'+cols.length+'" class="muted">No records available for this period.</td></tr>';return '<div class="detail-head"><h3>'+title+'</h3><span class="tag">'+fmt(data.length)+' records</span></div><div class="tablewrap"><table><thead><tr>'+cols.map(col=>'<th>'+esc(col.label)+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table></div>'+(note?'<p class="detail-note">'+note+'</p>':'')}
 function groupBy(rows,key){const out={};rows.forEach(r=>{const k=r[key]||'Unassigned';out[k]=(out[k]||0)+1});return Object.entries(out).sort((a,b)=>b[1]-a[1])}
 async function boot(){
