@@ -1,39 +1,50 @@
-# LawBull Google Business Profile pack
+# LawBull Google Business Profile: final setup
 
-**Prepared:** 7 December 2026 · **Owner:** Anurag Rai · **Images:** `docs/brand-kit/`
+**Prepared:** 7 December 2026 · **Business owner:** Anurag Rai · **Images:** `docs/brand-kit/`
 
-Google Business Profile (GBP) is what shows LawBull on Google Maps and in the panel on the right of Google search. Google cross-checks it against the website, so the name, address, phone and services here **must match lawbull.in exactly**. Everything below is ready to paste. The only blanks are the contact details, marked `[TO FILL]`.
+This is the copy to enter on https://business.google.com. Google cross-checks the profile against lawbull.in, so the name, contact details and services must match the website exactly.
+
+**Changes from the draft pack:**
+- Service areas: "PAN India" and "Global" can't be entered, because Google only accepts specific cities and regions. India-wide and foreign-company work is covered in the description instead.
+- Post 2: now links to the GST registration page, which is live.
+- Tracking tags: added to every post link, so Google enquiries show up as a source in the CRM.
+- Address: set up as a service-area business, as the draft recommended.
+- Phone: used on the profile, but not added to the website until confirmed.
 
 ---
 
-## 1. Before you start: decide these once
+## 1. Business information
 
-| Item | Value | Use it everywhere |
+| Item | Value | Status |
 |---|---|---|
-| Business name | **LawBull Financials** | Exactly this; no keywords added (Google suspends profiles with keyword-stuffed names) |
-| Address | `[TO FILL]` office or business address that can receive post or pass video verification | Website footer, schema, GBP, directories |
-| Phone | `[TO FILL]` one business number, ideally one that also has WhatsApp | Same |
-| Email | `[TO FILL]` for example hello@lawbull.in | Same |
-| Hours | `[TO FILL]` for example Mon–Sat, 10:00–19:00 | Same |
+| Business name (on Google) | **LawBull Financials** | Final. Don't add keywords to the name. |
+| Legal entity | LAWBULL PRIVATE LIMITED | Final. Now shown in the website footer and structured data. |
+| CIN | U70200UP2026PTC249470 | Final. Shown in the website footer. |
+| Incorporated | 29 June 2026 | Final |
+| Registered office | H. No. 23, Ward 68, Shamaroof, Reti-Ghanta Ghar Road, Gorakhpur, Uttar Pradesh 273001 | Not entered on Google and not on the website. Confirm whether it may appear publicly. |
+| Working office (verification address) | Radha Krishna Apartment, 7th Floor, Gali Number 1, Sarfabad, Noida, Uttar Pradesh 201307 | Enter on Google but **hide it** (service-area business). |
+| Public email | lawbull1109@gmail.com | Final. Shown on the website. |
+| Phone | +91 9151670445 | Enter on Google. **Confirm** that it is active for customer calls before it goes on the website. |
+| Website | https://www.lawbull.in | Final |
+| Hours | To be confirmed | Suggested: Mon–Sat 10:00–19:00, Sunday closed, only if someone answers during those hours. |
 
-If LawBull serves clients online without walk-ins, choose **"I deliver goods and services to my customers"**, add service areas, and **hide the address**. Google still needs a real address for verification.
+## 2. Create and verify the profile
 
-## 2. Create and verify
-
-1. Go to https://business.google.com and sign in with the LawBull Google account (the same one used for Search Console).
-2. **Add business** → name `LawBull Financials` → primary category (below).
-3. Location: add the address, or choose service areas and hide the address.
-4. Phone and website (below).
-5. **Verify.** Google usually asks for a short video showing the business sign or premises, the documents and equipment, and proof of management (for example the office keys or the business registration). Have these ready before you start recording.
-6. After verification, fill in sections 3–7.
+1. Sign in at https://business.google.com with the LawBull Google account.
+2. **Business name:** `LawBull Financials`.
+3. **Category:** `Business management consultant` (see section 3).
+4. **"Do you want to add a location customers can visit?"** → **No**. Then enter the Noida working office as the business address; Google keeps it private and uses it only for verification.
+5. **Service areas:** see section 4.
+6. **Phone:** `+91 9151670445`. **Website:** the tracking link in section 3.
+7. **Verify:** Google usually asks for a short continuous video. Show the street or building outside the Noida office, then the workspace, then proof that you run the business, for example the certificate of incorporation or a GST certificate, and the office keys. Prepare before recording, because the video can't be edited.
 
 ## 3. Profile content (copy-paste)
 
 **Primary category:** Business management consultant
-**Additional categories** (add only what LawBull actually provides through its professionals): Tax consultant · Bookkeeping service · Business to business service
-**Do not use:** *Lawyer*, *Law firm*, *Legal services* or *Attorney*. LawBull is an intermediary, not a law firm, and a wrong category can get the profile suspended.
+**Additional categories:** Tax consultant · Bookkeeping service · Business to business service
+**Never choose:** Lawyer, Law firm, Legal services or Attorney. LawBull is not a law firm, and a wrong category can get the profile suspended.
 
-**Website (with tracking, so GBP enquiries show up as a source in the CRM):**
+**Website link:**
 ```
 https://www.lawbull.in/?utm_source=google&utm_medium=organic&utm_campaign=gbp
 ```
@@ -42,80 +53,80 @@ https://www.lawbull.in/?utm_source=google&utm_medium=organic&utm_campaign=gbp
 https://www.lawbull.in/?utm_source=google&utm_medium=organic&utm_campaign=gbp_booking#/consult
 ```
 
-**Business description (740 characters; Google allows 750 and doesn't allow links in it):**
-> LawBull Financials helps individuals, founders and businesses across India get legal, tax, registration and finance work done in one place. Services include company and LLP registration, GST registration and returns, income tax return filing, trademark registration, Udyam, IEC and FSSAI registration, rent agreements, partnership deeds, affidavits, wills, legal notices and e-stamping, plus bookkeeping and business finance support. LawBull also runs an India desk for foreign companies setting up in India and a trade desk for exporters and importers. LawBull organises your requirement and connects you with independent, qualified professionals such as chartered accountants, company secretaries and advocates. LawBull is not a law firm.
+**Business description (706 of 750 characters):**
+> LawBull Financials helps individuals, founders and businesses across India with legal documentation, taxation, registration, compliance and financial support. Our services include company and LLP registration, GST registration and returns, income tax filing, trademark registration, Udyam, IEC and FSSAI registration, rent agreements, partnership deeds, affidavits, legal notices and e-stamping, bookkeeping and business finance support. We also assist foreign companies entering India and exporters and importers with trade compliance. LawBull coordinates requirements with independent qualified professionals, including chartered accountants, company secretaries and advocates. LawBull is not a law firm.
 
-**Opening date:** `[TO FILL]` the month LawBull started trading
+**Opening date:** June 2026, the incorporation month. Use the actual trading start month instead if it was later.
 
-**Service areas:** India-wide work is done online, so add the cities you actively serve first (up to 20), for example Gorakhpur, Lucknow, Delhi, Noida, Mumbai, Bengaluru, plus `Uttar Pradesh` and `India`. `[CONFIRM]`
+## 4. Service areas
 
-**Attributes:** Online appointments ✓ · Online consultations ✓ (only if true) · Identifies as women-owned / other ownership attributes only if they genuinely apply.
+Google allows up to 20 service areas and expects them to be places you actually serve, roughly within a couple of hours of the business. It can't record "PAN India" or "Global"; the description covers that. Suggested:
 
-## 4. Services (each links to its page on the site)
+`Noida` · `Greater Noida` · `Ghaziabad` · `Delhi` · `Gurugram` · `Faridabad` · `Gorakhpur` · `Lucknow`
 
-Add each under **Edit services** → *Add custom service*. Google allows a description of up to 300 characters per service.
+Remove any you don't actively serve.
 
-| Service | Description (≤ 300 characters) |
+## 5. Services (Edit services → Add custom service)
+
+| Service | Description |
 |---|---|
-| Company registration | Private limited company, OPC or LLP registration through company secretaries and chartered accountants. Structure advice, SPICe+ filing, PAN, TAN and post-incorporation compliance. |
-| GST registration and returns | GST registration, GSTR-1 and GSTR-3B filing, input tax credit reconciliation and replies to GST notices. |
-| Income tax return filing | ITR preparation and filing for salaried people, professionals and businesses, AIS reconciliation and e-verification. |
-| Trademark registration | Trademark search, filing, replies to objections, opposition support and renewal for brand names and logos. |
-| Udyam (MSME) registration | Free government Udyam registration with help on classification, and support for delayed-payment claims. |
-| IEC registration | Importer Exporter Code from DGFT and the free April–June annual update. |
-| FSSAI registration and licence | Basic registration, state or central food licence on FoSCoS under the limits that apply from 1 April 2026. |
-| Rent agreement | Rent or leave-and-licence agreement drafting, e-stamping and registration where your state requires it. |
-| Legal notice drafting | Legal notices and replies for recovery, cheque bounce, contract and property matters, through independent advocates. |
-| Partnership deed, affidavit and will | Drafting of partnership deeds, affidavits and wills, with stamping, notarisation or registration as required. |
-| Bookkeeping and business finance | Bookkeeping, monthly MIS, cash-flow forecasting and fractional CFO support for small businesses. |
-| Services for foreign companies | India entry, subsidiary set-up, FDI and RBI filings, accounting, payroll and transfer pricing for foreign companies. |
-| Import-export compliance | RoDTEP and drawback claims, Advance Authorisation, EPCG, e-BRC tracking, GST refunds on exports and customs support. |
+| Company Registration | Private limited company, OPC and LLP registration through qualified professionals, including incorporation documentation, filings, PAN, TAN and post-incorporation compliance. |
+| GST Registration and Returns | GST registration, GST return filing, GSTR-1, GSTR-3B, input tax credit reconciliation and assistance with GST notices. |
+| Income Tax Return Filing | Income tax return preparation and filing for individuals, salaried professionals and businesses, including tax credit reconciliation and e-verification. |
+| Trademark Registration | Trademark search, application filing, examination response support, opposition assistance and renewal. |
+| Udyam MSME Registration | Udyam registration assistance, MSME classification and related compliance support. |
+| IEC Registration | Importer Exporter Code registration and related DGFT compliance assistance. |
+| FSSAI Registration and Licence | Food business registration and licence application assistance. |
+| Rent Agreement | Rent agreement drafting, e-stamping and registration assistance where applicable. |
+| Legal Notice Drafting | Legal notice preparation and reply assistance through independent advocates. |
+| Partnership Deed, Affidavit and Will | Document drafting, stamping, notarisation and registration assistance as applicable. |
+| Bookkeeping and Business Finance | Bookkeeping, management information reports, cash flow forecasting and business finance support. |
+| Foreign Company Services | India entry assistance, subsidiary setup coordination, FDI and RBI compliance support, accounting and payroll assistance. |
+| Import and Export Compliance | RoDTEP, duty drawback, Advance Authorisation, EPCG, e-BRC tracking, export GST refund and customs compliance assistance. |
 
-## 5. Photos
+## 6. Photos
 
 | Image | File | Where |
 |---|---|---|
-| Logo | `docs/brand-kit/gbp-logo-720x720.png` | Photos → Logo |
-| Cover | `docs/brand-kit/gbp-cover-1024x576.png` | Photos → Cover. Google crops covers differently on phone and desktop, so check both. |
-| Real photos | `[TO SHOOT]` office front with signage, workspace, team (with consent), a client meeting (with consent) | Add 5–10 at launch, then 2–3 a month |
+| Logo | `gbp-logo-720x720.png` | Photos → Logo |
+| Cover | `gbp-cover-1024x576.png` | Photos → Cover. Check how it's cropped on both phone and desktop. |
+| Office, team, client meetings | To be photographed | Real photos only; get consent from anyone shown. Start with 5–10, then add 2–3 a month. |
 
-Use real photos only. Stock photos and photos with text overlays perform worse and can be removed by Google.
+## 7. First six Google posts (one a week)
 
-## 6. First six Google posts (one a week)
+Add a photo or the cover image to each post, choose **Learn more**, and paste the link.
 
-Each post: an image (the cover or a real photo), the text, then the **Learn more** button with the link. Add `?utm_source=google&utm_medium=organic&utm_campaign=gbp_post` to each link.
+1. **Introducing LawBull Financials.** LawBull Financials brings registration, taxation, compliance and documentation support together for individuals, founders and businesses. Explore our services and helpful resources.
+   `https://www.lawbull.in/services/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post`
+2. **GST services.** Need help with GST registration, return filing or tax compliance? LawBull helps businesses manage their GST requirements.
+   `https://www.lawbull.in/services/gst-registration/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post`
+3. **Starting a company?** Explore private limited company, OPC and LLP registration requirements and documentation.
+   `https://www.lawbull.in/services/company-registration/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post`
+4. **Import and export compliance.** Explore support for exporters and importers, including export documentation, e-BRC tracking and related assistance.
+   `https://www.lawbull.in/global/import-export/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post`
+5. **GST calculator.** Calculate GST on your transactions with our free online GST calculator.
+   `https://www.lawbull.in/tools/gst-calculator/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post`
+6. **Trademark registration.** Build and protect your brand with trademark search and registration assistance.
+   `https://www.lawbull.in/services/trademark-registration/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post`
 
-1. **Now on Google.** LawBull Financials brings registration, tax, compliance and legal paperwork into one place for individuals, founders and small businesses. Browse our free guides and calculators. → `https://www.lawbull.in/services/`
-2. **FSSAI limits changed on 1 April 2026.** Basic registration now covers food businesses with turnover up to ₹1.5 crore, and a state licence up to ₹50 crore. Check which one you need. → `https://www.lawbull.in/services/fssai-registration/`
-3. **Starting a company?** Private limited, OPC or LLP: compare the structures, see the SPICe+ process and the documents to keep ready. → `https://www.lawbull.in/services/company-registration/`
-4. **Exporters: are you claiming everything?** RoDTEP, drawback, IGST refunds and e-BRC tracking: what to follow from invoice to realisation. → `https://www.lawbull.in/global/import-export/`
-5. **Free GST calculator.** Add GST to a price or take it out of an inclusive amount, with the CGST, SGST and IGST split. → `https://www.lawbull.in/tools/gst-calculator/`
-6. **Protect your brand.** How trademark search, filing, examination and registration work in India, and when you can use ™ and ®. → `https://www.lawbull.in/services/trademark-registration/`
+## 8. Reviews
 
-## 7. Reviews
+After completing a service, customers may be invited to share genuine feedback:
 
-- After each completed job, send the review link (GBP → **Ask for reviews** gives a short link). Template (WhatsApp or email):
-  > Hi [name], thank you for working with LawBull on your [service]. If you were happy with it, a short Google review would really help us: [review link]. Thank you! – Team LawBull
-- **Never** write, buy or swap reviews, or offer discounts for them. Google removes them and can suspend the profile.
-- Reply to every review within 48 hours. Never confirm client details in a public reply.
-  - Positive: "Thank you, [first name]! We're glad the [service] went smoothly. – Team LawBull"
-  - Negative: "We're sorry to hear this, [first name]. We'd like to put it right. Please write to us at [email] so we can look into it. – Team LawBull"
+> Hello, thank you for choosing LawBull Financials. We appreciate your trust in our services. If you would like to share your experience, we would be grateful for an honest Google review: [review link]. Thank you for your support.
 
-## 8. Keeping GBP and lawbull.in in sync (maintenance)
+Get the review link from the profile's **Ask for reviews** button. Reply to every review professionally within 48 hours, and never disclose confidential customer information. Never write, buy or reward reviews.
 
-| When | What |
-|---|---|
-| Weekly | One Google post linking to a page on lawbull.in; reply to new reviews |
-| Monthly | Add 2–3 real photos; check Performance (calls, website clicks, searches) and the `utm_campaign=gbp` leads in the CRM |
-| When a page is added to lawbull.in | Add it as a GBP service with the same name |
-| When contact details or hours change | Update GBP, the website footer and schema, and all directory listings **the same day** |
-| Before holidays | Set special hours (Diwali, Holi and so on) |
-| Quarterly | Check that the name, address, phone, categories and services match the website exactly; check that no one has suggested edits to the profile |
+## 9. Website and profile in sync
 
-## 9. What the website needs from you to link up with GBP
+| Detail | Google profile | Website |
+|---|---|---|
+| Name: LawBull Financials | ✓ | ✓ |
+| Legal entity and CIN | Not needed | ✓ Footer and structured data (PR #31) |
+| Email: lawbull1109@gmail.com | Not a field in GBP | ✓ Footer and structured data (PR #31) |
+| Phone: +91 9151670445 | ✓ | Pending your confirmation |
+| Address | Hidden (service area) | Not shown, which matches |
+| Hours | Pending | Pending; add to both at the same time |
+| Profile link | After verification | To be added to the footer and `sameAs` once you send it |
 
-Send the developer:
-1. The final **address, phone, email and hours** from section 1
-2. The **GBP link** after verification (the "Share profile" link, for example `https://maps.app.goo.gl/...`)
-
-They will then add a contact block to the site footer, and add the address, phone, opening hours, map link and `sameAs` profile links to the Organization structured data. That ties the website and the profile together in Google's eyes.
+**Ongoing:** one post a week; reply to reviews within 48 hours; 2–3 new photos a month; whenever a service page is added to the site, add the same service on Google; whenever contact details or hours change, update the website and Google on the same day.
