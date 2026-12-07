@@ -1598,6 +1598,19 @@ function home(){
   <section style="padding-top:0">${swBar()}</section>
   <section style="padding-top:0">${quickCards()}</section>
   <section style="padding-top:0"><div class="sec-head"><h2 style="font-size:24px">Top services</h2><p>The requests we get most often</p></div><div class="svcgrid">${svc}</div></section>
+  <section class="service-directory" aria-labelledby="service-directory-title" style="padding-top:0">
+    <div class="sec-head"><h2 id="service-directory-title" style="font-size:24px">Browse all services</h2><p>Explore LawBull's legal, tax, finance and compliance service information.</p></div>
+    <div class="svcgrid">
+      <a class="svctile" href="/services/legal-document-drafting/"><span class="badge">Legal</span><h4>Legal document drafting</h4><span class="note">Agreements, contracts, rent documents and business drafts</span></a>
+      <a class="svctile" href="/services/legal-notice-drafting/"><span class="badge">Legal</span><h4>Legal notice drafting</h4><span class="note">Notice preparation, replies and dispute correspondence</span></a>
+      <a class="svctile" href="/services/business-registration/"><span class="badge">Business</span><h4>Business registration</h4><span class="note">Company, LLP and startup compliance information</span></a>
+      <a class="svctile" href="/services/tax-compliance/"><span class="badge">Tax</span><h4>Income tax and GST</h4><span class="note">Tax return, GST and compliance support</span></a>
+      <a class="svctile" href="/services/financial-advisory/"><span class="badge">Finance</span><h4>Financial advisory</h4><span class="note">Business finance planning and reporting support</span></a>
+      <a class="svctile" href="/services/vehicle-challan-assistance/"><span class="badge">Vehicle</span><h4>Traffic e-Challan assistance</h4><span class="note">Challan status, payment records and assistance routes</span></a>
+      <a class="svctile" href="/services/e-stamp-agreement/"><span class="badge">Documents</span><h4>E-stamping and agreements</h4><span class="note">Agreement preparation and e-stamp guidance</span></a>
+      <a class="svctile" href="/services/finance-software/"><span class="badge">Software</span><h4>Finance software</h4><span class="note">Invoicing, expenses and business workflows</span></a>
+    </div>
+  </section>
   <section style="padding-top:0"><div class="promoband">${promos}</div></section>
   <div class="counters">${counters}</div>
   <section style="padding-top:0"><div class="sec-head"><h2>Our products.</h2><p></p></div><div class="prodgrid">${products}</div></section>
@@ -1771,6 +1784,7 @@ function loginPage(){
       <h2 style="font-size:22px;color:var(--hd);margin-bottom:8px">New customer?</h2>
       <p style="font-size:13px">Create an account to see service progress and records linked to your email.</p>
       <form class="form" id="lb-signup-form" data-auth>
+        <input required type="text" id="lb-signup-name" autocomplete="name" maxlength="200" placeholder="Full name">
         <input required type="email" id="lb-signup-email" autocomplete="email" placeholder="Email address">
         <input required type="password" id="lb-signup-password" autocomplete="new-password" minlength="12" placeholder="Create a password (12+ characters)">
         <button class="btn-primary" type="submit">Create customer account</button>
@@ -1836,16 +1850,23 @@ function setupAuthForms(){
     const password=document.getElementById('lb-login-password').value;
     const {error}=await lbSupabase.auth.signInWithPassword({email,password});
     if(error){setAuthMessage('lb-login-message',error.message,true);return;}
+    // Idempotently ensure every existing customer has one CRM lead; staff/owner accounts are ignored.
+    const {error:leadSyncError}=await lbSupabase.rpc('ensure_customer_lead');
+    if(leadSyncError) console.error('LawBull CRM customer lead sync failed:',leadSyncError.message);
     location.hash='#/dashboard';
   });
   const signup=document.getElementById('lb-signup-form');
   if(signup) signup.addEventListener('submit',async event=>{
     event.preventDefault();
+    const fullName=document.getElementById('lb-signup-name').value.trim();
     const email=document.getElementById('lb-signup-email').value.trim().toLowerCase();
     const password=document.getElementById('lb-signup-password').value;
     const {error}=await lbSupabase.auth.signUp({
       email,password,
-      options:{emailRedirectTo:window.location.origin+window.location.pathname}
+      options:{
+        data:{full_name:fullName,lawbull_account_type:'customer'},
+        emailRedirectTo:window.location.origin+window.location.pathname
+      }
     });
     if(error){setAuthMessage('lb-signup-message',error.message,true);return;}
     signup.reset();
