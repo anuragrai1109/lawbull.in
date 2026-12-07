@@ -20,6 +20,7 @@ This is the copy to enter on https://business.google.com. Google cross-checks th
 | Business name (on Google) | **LawBull Financials** | Final. Don't add keywords to the name. |
 | Legal entity | LAWBULL PRIVATE LIMITED | Final. Now shown in the website footer and structured data. |
 | CIN | U70200UP2026PTC249470 | Final. Shown in the website footer. |
+| GSTIN | 09AAGCL9570M1ZP (Uttar Pradesh) | Final. Shown in the website footer and structured data. The GST certificate also works as proof of business in the verification video. |
 | Incorporated | 29 June 2026 | Final |
 | Registered office | H. No. 23, Ward 68, Shamaroof, Reti-Ghanta Ghar Road, Gorakhpur, Uttar Pradesh 273001 | Final. Shown on the website as the registered office and in the structured data. Not entered on Google, where the Noida office is used. |
 | Working office (verification address) | Radha Krishna Apartment, 7th Floor, Gali Number 1, Sarfabad, Noida, Uttar Pradesh 201307 | Enter on Google but **hide it** (service-area business). |
@@ -122,7 +123,7 @@ Get the review link from the profile's **Ask for reviews** button. Reply to ever
 | Detail | Google profile | Website |
 |---|---|---|
 | Name: LawBull Financials | ✓ | ✓ |
-| Legal entity and CIN | Not needed | ✓ Footer and structured data |
+| Legal entity, CIN and GSTIN | Not needed | ✓ Footer and structured data |
 | Email: lawbull1109@gmail.com | Not a field in GBP | ✓ Footer and structured data |
 | Phone: +91 9151670445 | ✓ | ✓ Footer and structured data |
 | Address | Noida office, hidden (service area) | Registered office (Gorakhpur) in footer, as the legal address |
