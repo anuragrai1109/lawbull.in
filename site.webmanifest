@@ -1,0 +1,13 @@
+{
+  "name": "LawBull Financials",
+  "short_name": "LawBull",
+  "description": "Legal, tax, compliance and finance support in India.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#faf7f0",
+  "theme_color": "#14141a",
+  "icons": [
+    {"src": "/assets/brand/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/assets/brand/icon-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}
