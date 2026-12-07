@@ -28,22 +28,12 @@ async function boot(){
  const {data:{session}}=await sb.auth.getSession();if(!session){loginForm();return}
  user=session.user;
  const p=await sb.from('profiles').select('role,email').eq('id',user.id).single();
- if(p.error||!p.data||p.data.role !== 'owner'){auth.innerHTML='<div class="error">This account does not have dashboard access. Ask the LawBull administrator to assign the appropriate CRM role.</div>';return}
- role=p.data.role;
- const [leads,inv,calls,touches,web,views,integrations,targets,quotes]=await Promise.all([
-  rows('crm_leads','id,company,stage,value,currency,owner_id,source,service,created_at',2500),
-  rows('crm_invoices','id,amount,status,issued_on,created_at',2000),
-  rows('crm_call_events','id,employee_id,lead_id,direction,call_status,duration_seconds,started_at,provider',2500),
-  rows('crm_lead_touches','id,employee_id,lead_id,channel,outcome,created_at,next_follow_up_at',2500),
-  rows('website_events','id,event_name,page_path,utm_source,utm_medium,utm_campaign,created_at',2500),
-  rows('page_views','id,route,viewed_at',2500,'viewed_at'),
-  sb.from('bi_integrations').select('*').order('category'),
-  rows('crm_sales_targets','id,employee_id,revenue_target,leads_target,calls_target,period_start,period_end',500),
-  rows('crm_quotes','id,status,created_at',1000)
- ]);
- const errors=[leads,inv,calls,touches,web,views,integrations,targets,quotes].filter(x=>x.error);
- const missing=errors.map(x=>x.error?.message||'Unknown').join(' · ');
- const L=leads.data||[], I=inv.data||[], C=calls.data||[], T=touches.data||[], W=web.data||[], V=views.data||[], G=integrations.data||[], Q=quotes.data||[], TG=targets.data||[];
+ if(p.error||!p.data){auth.innerHTML='<div class="error">Your account profile could not be verified. Please contact the LawBull administrator.</div>';return}
+ const {data:report,error:reportError}=await sb.rpc('get_management_insights');
+ if(reportError||!report){auth.innerHTML='<div class="error">Management dashboard access denied. This report is available only to the owner and users explicitly granted admin or senior-management access. If you have just been granted access, sign out and sign in again.</div>';return}
+ role=p.data.role==='owner'?'owner':'management';
+ const errors=[], missing='';
+ const L=report.leads||[], I=report.invoices||[], C=report.calls||[], T=report.touches||[], W=report.website_events||[], V=report.page_views||[], G=report.integrations||[], Q=report.quotes||[], TG=report.targets||[];
  const won=L.filter(x=>x.stage==='Won'), open=L.filter(x=>!['Won','Lost'].includes(x.stage)), paid=I.filter(x=>x.status==='Paid').reduce((a,x)=>a+Number(x.amount||0),0);
  const today=new Date();today.setHours(0,0,0,0);const isToday=d=>new Date(d)>=today;
  const callsToday=C.filter(x=>isToday(x.started_at)), viewsToday=V.filter(x=>isToday(x.viewed_at)), enquiriesToday=L.filter(x=>isToday(x.created_at));
