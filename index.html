@@ -1765,6 +1765,7 @@ function loginPage(){
       <h2 style="font-size:22px;color:var(--hd);margin-bottom:8px">New customer?</h2>
       <p style="font-size:13px">Create an account to see service progress and records linked to your email.</p>
       <form class="form" id="lb-signup-form" data-auth>
+        <input required type="text" id="lb-signup-name" autocomplete="name" maxlength="200" placeholder="Full name">
         <input required type="email" id="lb-signup-email" autocomplete="email" placeholder="Email address">
         <input required type="password" id="lb-signup-password" autocomplete="new-password" minlength="12" placeholder="Create a password (12+ characters)">
         <button class="btn-primary" type="submit">Create customer account</button>
@@ -1830,16 +1831,23 @@ function setupAuthForms(){
     const password=document.getElementById('lb-login-password').value;
     const {error}=await lbSupabase.auth.signInWithPassword({email,password});
     if(error){setAuthMessage('lb-login-message',error.message,true);return;}
+    // Idempotently ensure every existing customer has one CRM lead; staff/owner accounts are ignored.
+    const {error:leadSyncError}=await lbSupabase.rpc('ensure_customer_lead');
+    if(leadSyncError) console.error('LawBull CRM customer lead sync failed:',leadSyncError.message);
     location.hash='#/dashboard';
   });
   const signup=document.getElementById('lb-signup-form');
   if(signup) signup.addEventListener('submit',async event=>{
     event.preventDefault();
+    const fullName=document.getElementById('lb-signup-name').value.trim();
     const email=document.getElementById('lb-signup-email').value.trim().toLowerCase();
     const password=document.getElementById('lb-signup-password').value;
     const {error}=await lbSupabase.auth.signUp({
       email,password,
-      options:{emailRedirectTo:window.location.origin+window.location.pathname}
+      options:{
+        data:{full_name:fullName},
+        emailRedirectTo:window.location.origin+window.location.pathname
+      }
     });
     if(error){setAuthMessage('lb-signup-message',error.message,true);return;}
     signup.reset();
