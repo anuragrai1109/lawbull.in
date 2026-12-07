@@ -6,7 +6,7 @@
 <html lang="en"><head>
 
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>LawBull Financials | Legal, Tax, Finance & Compliance Services in India</title>
+<title>LawBull | Legal, Tax & Compliance Services in India</title>
 <meta name="description" content="Legal documents, tax and GST compliance, business registration, e-stamping and finance support for individuals, founders and businesses across India.">
 <link rel="canonical" href="https://www.lawbull.in/">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
@@ -922,7 +922,7 @@ function advisorySection(full){
 }
 function advisoryPage(){
   return `<section style="padding-top:30px">${advisorySection(true)}</section>
-  <section style="padding-top:0"><div class="sec-head"><h2 style="font-size:24px">Book an advisory session</h2><p>A specialist responds within one business day.</p></div>
+  <section style="padding-top:0"><div class="sec-head"><h2 style="font-size:24px">Book an advisory session</h2><p>The team will review your enquiry and contact you about availability and next steps.</p></div>
   <form class="form"><select required aria-label="Service"><option value="">Advisory type</option><option>Finance advisory</option><option>Legal advisory</option><option>Both finance and legal</option></select>
   <input required placeholder="Full name"><input required type="tel" placeholder="Mobile number"><input type="email" placeholder="Email address">
   <input placeholder="Company name & type"><input placeholder="Area (e.g. GST, contracts, funding)">
@@ -1098,7 +1098,7 @@ function consultItem(id,name,desc,topics){return {id:id,group:"Choose your exper
   fields:[["name","Your name",T],["phone","Mobile number",T],["topic","Topic",topics],["brief","Describe your situation briefly",A],["lang","Language",["English","Hindi"]],["date","Preferred date",D],["slot","Preferred time",TIMES],["mode","Mode",["Phone call","Video call"]]],
   html:v=>`<div class="brief"><h4>Case brief for the ${esc(name.replace('Talk to a ','').replace('Talk to an ','').replace('Talk to ',''))}</h4><dl><dt>Client</dt><dd>${esc(v.name)} &middot; ${esc(v.phone)}</dd><dt>Topic</dt><dd>${esc(v.topic)}</dd><dt>Situation</dt><dd>${esc(v.brief)}</dd><dt>Slot</dt><dd>${esc(v.date)} at ${esc(v.slot)} &middot; ${esc(v.mode)} &middot; ${esc(v.lang)}</dd></dl><p class="hint">After the session you receive a written summary of what was discussed and the next steps.</p></div>`};}
 WF.consultation = {
- title:"Book a consultation", sub:"Pick the expert, share a short brief and choose a slot. The expert reads your brief before the call.",
+ title:"Request a consultation", sub:"Pick the expert, share a short brief and choose a slot. The expert reads your brief before the call.",
  groups:["Choose your expert"],methods:null,addons:null,
  items:[
   consultItem("c-law","Talk to a lawyer","Civil, family, criminal, consumer, labour and property matters.",["Civil dispute","Family matter","Property","Consumer","Employment","Criminal","Other"]),
@@ -1337,46 +1337,46 @@ SEG.egov.flow=[["Choose the service","e-Stamp, e-Sign, certificates and more."],
 SEG.challan.flow=[["Enter the vehicle details","Number and, if you have it, the challan number."],["We check the status","Online or court-linked."],["You pay or contest","With proof where you contest."],["We handle follow-up","Receipt or order shared."]];
 
 const EXPERTS = [
- {role:'Lawyer',name:'Talk to a Lawyer',exp:'25+ yrs experience · 500+ consultations',price:'₹499 / 20 min',spec:['Civil','Family','Criminal','Consumer','Labour']},
- {role:'Chartered Accountant',name:'Talk to a CA',exp:'7+ yrs experience · 100+ consultations',price:'₹50 / min',spec:['Taxation','GST','Audit','ITR','Advisory']},
- {role:'Company Secretary',name:'Talk to a CS',exp:'11+ yrs experience · 100+ consultations',price:'₹50 / min',spec:['Business Setup','Annual Filings','ROC','MCA']},
- {role:'IP Specialist',name:'Talk to an IP Lawyer',exp:'34+ yrs experience · 100+ consultations',price:'₹139 / 10 min',spec:['Trademark','Copyright','Patent']}
+ {role:'Lawyer',name:'Talk to a Lawyer',exp:'Civil, family, criminal, consumer, labour and property matters',price:'Fee confirmed before booking',spec:['Civil','Family','Criminal','Consumer','Labour']},
+ {role:'Chartered Accountant',name:'Talk to a CA',exp:'Taxation, GST, audit, ITR and business advisory',price:'Fee confirmed before booking',spec:['Taxation','GST','Audit','ITR','Advisory']},
+ {role:'Company Secretary',name:'Talk to a CS',exp:'Business setup, annual filings, ROC and MCA',price:'Fee confirmed before booking',spec:['Business Setup','Annual Filings','ROC','MCA']},
+ {role:'IP Specialist',name:'Talk to an IP Lawyer',exp:'Trademark, copyright and intellectual property',price:'Fee confirmed before booking',spec:['Trademark','Copyright','Patent']}
 ];
 const REGS = ["Company Registration","Trademark Registration","Startup India Registration","GST Registration","MSME Registration","ISO Certification"];
 ["Digital Signature (DSC)","FSSAI / Food Licence","Import Export Code (IEC)","Trade Licence","Shop & Establishment","Halal Certification","Director KYC & DIN","Company / LLP Closure"].forEach(x=>REGS.push(x));
-const COUNTERS = [["12,400+","Legal matters indexed"],["1,800+","Laws & acts recognised"],["9,600+","Agreements drafted"],["5,200+","Consultations delivered"],["21,000+","Users served across India"]];
+const COUNTERS = [];
 const FAQS = [
- ["How do I start a consultation with LawBull?","Share your requirement through the consultation form with your name, issue and preferred time — a specialist responds within one business day."],
- ["What kinds of matters does LawBull cover?","Property disputes, civil and criminal matters, business compliance, tax, contracts and vehicle challans, with a specialist for each area."],
- ["Do I need an account to use LawBull?","No account is required for a single request, but creating one lets you track matters and documents over time."],
- ["Is my information kept confidential?","Yes — consultations and documents are handled with the same confidentiality as any professional engagement."],
- ["Can I return to the same expert for a follow-up?","Yes, returning clients can request the same lawyer or specialist to keep continuity on a matter."],
- ["Are LawBull's professionals verified?","Every lawyer, CA and CS on the platform has their credentials and registration verified before they take a consultation."]
+ ["How do I contact LawBull?","Choose a service and submit an enquiry. The team will review it and contact you about scope, professional availability, fees and next steps."],
+ ["What kinds of matters does LawBull cover?","Property disputes, civil and criminal matters, business compliance, tax, contracts and vehicle challans. The exact scope depends on the service and professional engagement."],
+ ["Do I need an account to use LawBull?","No account is required to submit a general enquiry. Creating an account can help you view account-linked service records where available."],
+ ["How is my information handled?","Please review our Privacy Policy for details about the information we collect, how enquiries are processed and how to contact us about privacy requests."],
+ ["Can I request the same professional again?","You can tell us your preference. Continuity depends on the professional’s availability and the engagement agreed for the matter."],
+ ["How are professionals selected?","Where a service requires an independent professional, relevant qualifications and engagement details should be confirmed before the professional is appointed."]
 ];
 const CATS = ["NDA","Service Agreement","Rent Agreement","Business Agreement","Succession Planning","Will","Personal & Family","Divorce Consultation","Property & Assets","Employment Issues","Consumer Law","Licenses & Registration","Company Registration","IP Services","Business Conversion","Labour Compliance","Accounting & Tax","Send a Notice","Reply to a Notice","Affidavit Online"];
 const TOPSVC = [
- {tag:'Notices',title:'Send a Legal Notice',note:'Drafted and dispatched by tomorrow',price:'Trusted by 1,000+ users',href:'notices'},
- {tag:'Tax',title:'File Your ITR',note:'Start now, no last-minute rush',price:'Deductions reviewed, not just entered',href:'tax'},
- {tag:'eGov',title:'Buy an e-Stamp',note:'Delivered by tomorrow, any state',price:'Pan-India coverage',href:'egov'},
- {tag:'Registration',title:'Register a Pvt Ltd Company',note:'Incorporated in 10–15 days',price:'from ₹6,999',href:'registration'},
- {tag:'eGov',title:'e-Sign Any Document',note:'Legally valid, ready by tomorrow',price:'Trusted by 1,000+ users',href:'egov'},
- {tag:'Registration',title:'GST Registration',note:'GSTIN in about 5 working days',price:'from ₹2,999',href:'registration'},
- {tag:'Drafting',title:'Draft a Rent Agreement',note:'Delivered by tomorrow',price:'from ₹499',href:'drafting'},
- {tag:'Consultation',title:'Talk to a Lawyer',note:'Get on a call within 30 minutes',price:'₹499 / 20 min',href:'consultation'},
- {tag:'Challan',title:'Pay Your Challan',note:'Check and settle it in minutes',price:'Secure online payment',href:'challan'}
+ {tag:'Notices',title:'Legal notice assistance',note:'Preparation and dispatch depend on the matter',price:'Request a consultation',href:'notices'},
+ {tag:'Tax',title:'Income tax return support',note:'Requirements depend on income and filing status',price:'Confirm scope and fee',href:'tax'},
+ {tag:'eGov',title:'E-stamp assistance',note:'Availability and duty depend on state and document',price:'Confirm state availability',href:'egov'},
+ {tag:'Registration',title:'Private limited company',note:'Timeline depends on documents and government processing',price:'Request a quote',href:'registration'},
+ {tag:'eGov',title:'E-sign guidance',note:'Eligibility and provider availability vary',price:'Confirm requirements',href:'egov'},
+ {tag:'Registration',title:'GST registration',note:'Subject to eligibility and verification',price:'Request a quote',href:'registration'},
+ {tag:'Drafting',title:'Rent agreement drafting',note:'Scope and execution requirements vary',price:'Request a quote',href:'drafting'},
+ {tag:'Consultation',title:'Professional consultation',note:'Appointment subject to availability',price:'Fee confirmed before booking',href:'consultation'},
+ {tag:'Challan',title:'Traffic e-challan assistance',note:'Payment and resolution routes depend on challan status',price:'Check eligibility first',href:'challan'}
 ];
 const PROMOS = [
- {c1:'#7c3aed',c2:'#2a0f6b',title:'Consumer Notice, drafted & sent in 48 hours',sub:'For defective goods or service failures',href:'notices'},
- {c1:'#ff2e93',c2:'#8a0f5a',title:'Company registration in 7–10 days',sub:'One-stop incorporation partner',href:'registration'},
- {c1:'#00b8d9',c2:'#0a3d7a',title:'Agreements drafted by senior lawyers',sub:'Reviewed line by line before you sign',href:'drafting'}
+ {c1:'#7c3aed',c2:'#2a0f6b',title:'Responding to a consumer dispute?',sub:'Organise the facts and documents before seeking professional advice',href:'notices'},
+ {c1:'#ff2e93',c2:'#8a0f5a',title:'Planning to register a company?',sub:'Understand the documents, steps and compliance obligations',href:'registration'},
+ {c1:'#00b8d9',c2:'#0a3d7a',title:'Need an agreement prepared?',sub:'Share the terms and confirm review scope before execution',href:'drafting'}
 ];
 const PRODUCTS = [
- {name:'LawBull AI',tag:'24/7, no waiting',desc:'Instant answers to legal, tax and compliance questions, with a human expert reviewing anything that gets filed or signed.',feats:['24/7 legal Q&A','Case strength check','Document checklists','Escalation to a specialist'],cta:'Ask LawBull AI',href:'ai'},
- {name:'Legal Notices',tag:'Delivered in 15 minutes',desc:'Court-ready notices for cheque bounce and money recovery, drafted by a professional and dispatched the same day.',feats:['Cheque bounce notices','Demand & recovery notices','Notice drafting & review','Reply to a notice received'],cta:'Send a Notice',href:'notices'}
+ {name:'LawBull AI',tag:'AI-assisted information',desc:'Explore general legal, tax and compliance information and organise questions for review. AI output is informational and is not a substitute for advice from a qualified professional.',feats:['General legal and tax information','Document checklists','Question preparation','Escalation to a professional where available'],cta:'Explore LawBull AI',href:'ai'},
+ {name:'Legal Notices',tag:'Notice preparation assistance',desc:'Organise facts and supporting documents for a legal notice or reply. Scope, professional review, dispatch method and timing are confirmed before engagement.',feats:['Cheque bounce notice enquiries','Demand and recovery notice enquiries','Notice drafting requests','Reply-to-notice assistance'],cta:'Request notice assistance',href:'notices'}
 ];
 const STARTNOW = [
- {tag:'Lawyer-drafted agreements',title:'Draft any document',desc:'Get any legal draft prepared within 24–48 hours by an experienced lawyer.',feats:['Starts at ₹499','e-Stamp & e-Sign available','Customised to your terms'],cta:'Draft a document',href:'drafting'},
- {tag:'Expert document review',title:'Document review & consultation',desc:'Have an agreement or notice reviewed by a professional before you sign or send it.',feats:['Starting at ₹25 per page','e-Stamp & e-Sign included','Legally binding, court-accepted'],cta:'Get a document reviewed',href:'consultation'}
+ {tag:'Document preparation',title:'Request a legal draft',desc:'Share the document type and agreed terms. The team will confirm scope, professional availability and expected timeline before work begins.',feats:['Scope confirmed before engagement','State-specific stamp duty may apply','Execution requirements explained'],cta:'Request a draft',href:'drafting'},
+ {tag:'Document review',title:'Request a document review',desc:'Ask for an agreement or notice to be reviewed. The appropriate reviewer, fee and deliverables are confirmed before engagement.',feats:['Review scope agreed in advance','Professional credentials confirmed for the engagement','Next steps explained'],cta:'Request a review',href:'consultation'}
 ];
 const BLOG = [
  {slug:'gst-notice-reply',author:'Anurag Rai',desk:'Finance',cat:'tax',title:"How to respond to a GST notice without panicking",date:'12 Sep 2026',
@@ -1527,8 +1527,8 @@ function seal(){return `<div class="seal-wrap"><svg class="seal" viewBox="0 0 24
 <path id="tp" fill="none" d="M 120 24 A 96 96 0 1 1 119.9 24"/>
 <text font-family="IBM Plex Sans" font-size="11.5" fill="#e0147f" letter-spacing="3"><textPath href="#tp" startOffset="2%">LAWBULL FINANCIALS &#8226; LEGAL &#8226; FINANCE &#8226; COMPLIANCE &#8226;</textPath></text>
 <line x1="55" y1="120" x2="185" y2="120" stroke="#ff2e93" stroke-width="1"/>
-<text x="120" y="112" text-anchor="middle" font-family="Fraunces" font-size="28" fill="#e0147f" font-weight="600">VERIFIED</text>
-<text x="120" y="140" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#ff2e93" letter-spacing="2">EST. 2019 &#183; PAN INDIA</text>
+<text x="120" y="112" text-anchor="middle" font-family="Fraunces" font-size="28" fill="#e0147f" font-weight="600">LAWBULL</text>
+<text x="120" y="140" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#ff2e93" letter-spacing="2">LEGAL &#183; FINANCE &#183; COMPLIANCE</text>
 </svg></div>`}
 
 function blogCard(b){return `<a class="bcard" href="#/blog/${b.slug}"><span class="cat">${b.cat}</span><h3>${b.title}</h3><p>${b.excerpt}</p><span class="meta">${b.date} &middot; By ${b.author||'LawBull Editorial'}</span></a>`}
@@ -1590,8 +1590,8 @@ function home(){
   <header class="hero">
     <div><span class="file-no">File No. LB-2026 &middot; Open Matter</span>
     <h1>Every matter,<br>handled like it's <em>on the record.</em></h1>
-    <p class="lead">Legal, financial, compliance and eGov services for individuals and businesses across India — one file, one team, tracked from first call to closed matter.</p>
-    <div class="actions"><a class="btn-primary" href="#/consult">Talk to an expert</a><a class="btn-ghost" href="#/blog">Read the blog</a></div></div>
+    <p class="lead">Legal, financial, compliance and eGov service information for individuals, founders and businesses across India. Share your requirement and LawBull will help identify the relevant next step.</p>
+    <div class="actions"><a class="btn-primary" href="#/consult">Request a consultation</a><a class="btn-ghost" href="#/services">Explore services</a></div></div>
     ${seal()}
   </header>
   <section style="padding-top:8px;padding-bottom:20px"><div class="catscroll">${cats}</div></section>
@@ -1613,8 +1613,8 @@ function home(){
       <a class="svctile" href="/services/finance-software/"><span class="badge">Software</span><h4>Finance software</h4><span class="note">Invoicing, expenses and business workflows</span></a>
     </div>
   </section>
-  <section style="padding-top:0"><div class="promoband">${promos}</div></section>
-  <div class="counters">${counters}</div>
+  <section style="padding-top:0" aria-labelledby="how-lawbull-works"><div class="sec-head"><h2 id="how-lawbull-works">How an enquiry works</h2><p>Know what happens before you commit.</p></div><div class="cases"><div class="case"><h3>1. Choose a service</h3><p>Review the service information and select the area that matches your requirement.</p></div><div class="case"><h3>2. Share the details</h3><p>Send an enquiry with the basic facts and documents needed to understand the request.</p></div><div class="case"><h3>3. Confirm before proceeding</h3><p>Confirm the professional, scope, fees, deliverables and expected timeline before engagement.</p></div></div></section><section style="padding-top:0"><div class="promoband">${promos}</div></section>
+  
   <section style="padding-top:0"><div class="sec-head"><h2>Our products.</h2><p></p></div><div class="prodgrid">${products}</div></section>
   <section style="padding-top:0"><div class="sec-head"><h2 style="font-size:24px">Get started now</h2><p></p></div><div class="prodgrid">${startnow}</div></section>
   <section style="padding-top:0"><div class="sec-head"><h2>Tax &amp; compliance, start to brand.</h2><p><a class="btn-ghost btn-sm" href="#/tax">Explore all</a></p></div>${stagesGrid()}</section>
@@ -1623,14 +1623,14 @@ function home(){
   <section style="padding-top:0"><div class="sec-head"><h2>Services, organised by matter.</h2><p>Open any practice for offerings and FAQs.</p></div><div class="cases">${cases}</div></section>
   <section style="padding-top:0"><div class="sec-head"><h2 style="font-size:24px">Business registration</h2><p></p></div><div class="reglist">${regs}</div></section>
   <section style="padding-top:0"><div class="certs">
-    <div><b>256-bit</b> encryption on all documents</div><div><b>Verified</b> professionals only</div><div><b>PAN India</b> service coverage</div><div><b>24/7</b> LawBull AI first response</div>
+    <div><b>Clear scope</b> before engagement</div><div><b>Professional details</b> confirmed before booking</div><div><b>India-focused</b> service information</div><div><b>Customer dashboard</b> for account-linked records</div>
   </div></section>
   <section style="padding-top:0">${joinTeaser()}</section>
   <section style="padding-top:0"><div class="sec-head"><h2>From the blog.</h2><p><a class="btn-ghost btn-sm" href="#/blog">All posts</a></p></div><div class="bloggrid">${latest}</div></section>
   <section style="padding-top:0"><div class="sec-head"><h2 style="font-size:24px">Frequently asked</h2><p></p></div><div class="faq">${faqs}</div></section>
   <section style="padding-top:0"><div class="sec-head"><h2>Open a file with LawBull.</h2><p></p></div>
-  <p style="max-width:520px;margin-bottom:18px">Tell us what's going on and a specialist responds within one business day.</p>
-  <a class="btn-primary" href="#/consult">Book a consultation</a></section>`;
+  <p style="max-width:520px;margin-bottom:18px">Tell us what you need. The LawBull team will review your enquiry and contact you about service scope, availability and next steps.</p>
+  <a class="btn-primary" href="#/consult">Request a consultation</a></section>`;
 }
 
 function segPage(id){
@@ -1697,14 +1697,14 @@ function about(){
 }
 
 function consult(){
-  return `<section><div class="sec-head"><h1>Open a file with LawBull.</h1><p>A specialist responds within one business day.</p></div>
+  return `<section><div class="sec-head"><h1>Request a consultation.</h1><p>This form sends an enquiry, not a confirmed appointment. We will contact you to confirm availability, scope and fees.</p></div>
   <form class="form" id="cform">
     <input required placeholder="Full name"><input required type="tel" placeholder="Mobile number">
     <input type="email" placeholder="Email address">
     <select required aria-label="Service"><option value="">Select service</option><option>Drafting</option><option>Consultation</option>
     <option>Business Registration</option><option>Tax & Compliance</option><option>Finance Advisory</option><option>Legal Advisory</option><option>Finance Software</option><option>Notices</option><option>Affidavit & Petition</option><option>eGov</option><option>Vehicle Challan</option></select>
     <textarea placeholder="Briefly describe your requirement"></textarea>
-    <p class="form-consent" style="font-size:12px;opacity:.8;margin:2px 0 6px">By submitting, you agree to the LawBull <a href="/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a> and <a href="/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>.</p><button class="btn-primary" type="submit">Request consultation</button>
+    <p class="form-consent" style="font-size:12px;opacity:.8;margin:2px 0 6px">By submitting, you agree to the LawBull <a href="/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a> and <a href="/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>.</p><button class="btn-primary" type="submit">Send enquiry</button>
     <div class="confirm" id="confirm"></div>
   </form></section>`;
 }
