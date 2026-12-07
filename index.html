@@ -614,7 +614,7 @@ body{background:#f8f8f6 !important;color:#1f2937 !important}
   window.gtag('js', new Date());
   window.gtag('config', 'G-PP43L664V9', {send_page_view:false});
   function lbGaTrackPageView(){
-    var route = (location.hash || '#/').replace(/^#\\/?/, '').split('/')[0] || 'home';
+    var route = (location.hash || '#/').replace(/^#\/?/, '').split('/')[0] || 'home';
     var pagePath = location.pathname + '#/' + route;
     window.gtag('event', 'page_view', {
       page_title: document.title,
