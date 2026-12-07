@@ -661,7 +661,7 @@ body{background:#f8f8f6 !important;color:#1f2937 !important}
   <div class="fgrid">
     <div><img src="/assets/brand/logo.png" alt="LawBull" width="150" height="98" loading="lazy" style="width:150px;height:auto;margin-bottom:12px;display:block">
       <p style="font-size:12.5px;max-width:260px">One file number for legal, financial, compliance and vehicle matters — with LawBull AI on the first response and licensed professionals on every review.</p></div>
-    <div><h5>Company</h5><a href="#/about">About LawBull</a><a href="#/join/vendor">Join as Vendor</a><a href="#/join/franchise">Franchise Partner</a><a href="#/consult">Contact us</a><a href="#/blog">Blog</a><a href="/#/login">Client login</a></div>
+    <div><h5>Company</h5><a href="#/about">About LawBull</a><a href="#/join/vendor">Join as Vendor</a><a href="#/join/franchise">Franchise Partner</a><a href="#/consult">Contact us</a><a href="#/blog">Blog</a><a href="/#/login">Client login</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms-of-service/">Terms of Service</a></div>
     <div><h5>Services</h5><a href="#/challan">Pay Challan</a><a href="#/notices">Send Notice</a><a href="#/drafting">Draft a Document</a><a href="#/consultation">Consultation</a><a href="#/advisory">Finance &amp; Legal Advisory</a><a href="#/global">LawBull Global</a><a href="#/foreign">Foreign Companies</a><a href="#/exim">Import-Export</a><a href="#/more">More Services</a></div>
     <div><h5>Resources</h5><a href="#/services">All services</a><a href="#/tools">Calculators &amp; lookups</a><a href="#/registration">Business Registration</a><a href="#/tax">Tax &amp; Compliance</a><a href="#/software">Finance Software</a><a href="#/affidavit">Affidavit &amp; Petition</a><a href="#/egov">eGov Services</a></div>
   </div>
@@ -824,7 +824,7 @@ function softwarePage(){
   <select required aria-label="Service"><option value="">What do you need?</option>${SW_TYPES.map(t=>`<option>${t[0]}</option>`).join('')}<option>Something else</option></select>
   <input placeholder="Number of users / branches">
   <textarea placeholder="Describe the financial work the software should handle">${pre}</textarea>
-  <button class="btn-primary" type="submit">Request a scoping call</button>
+  <p class="form-consent" style="font-size:12px;opacity:.8;margin:2px 0 6px">By submitting, you agree to the LawBull <a href="/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a> and <a href="/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>.</p><button class="btn-primary" type="submit">Request a scoping call</button>
   <div class="confirm">Request noted. This is a prototype; nothing was sent.</div></form></section>`;
 }
 
@@ -859,7 +859,7 @@ function joinPage(kind){
   <input required placeholder="Full name"><input required type="tel" placeholder="Mobile number"><input type="email" placeholder="Email address">
   <input required placeholder="City & state"><input placeholder="Profession / firm / current business">
   <textarea placeholder="Tell us about your experience and why you want to join"></textarea>
-  <button class="btn-primary" type="submit">Submit application</button>
+  <p class="form-consent" style="font-size:12px;opacity:.8;margin:2px 0 6px">By submitting, you agree to the LawBull <a href="/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a> and <a href="/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>.</p><button class="btn-primary" type="submit">Submit application</button>
   <div class="confirm">Application noted. This is a prototype; nothing was sent.</div></form></section>`;
 }
 function taxExtra(){
@@ -927,7 +927,7 @@ function advisoryPage(){
   <input required placeholder="Full name"><input required type="tel" placeholder="Mobile number"><input type="email" placeholder="Email address">
   <input placeholder="Company name & type"><input placeholder="Area (e.g. GST, contracts, funding)">
   <textarea placeholder="Describe the issue or the decision you need advice on"></textarea>
-  <button class="btn-primary" type="submit">Request advisory session</button>
+  <p class="form-consent" style="font-size:12px;opacity:.8;margin:2px 0 6px">By submitting, you agree to the LawBull <a href="/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a> and <a href="/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>.</p><button class="btn-primary" type="submit">Request advisory session</button>
   <div class="confirm">Request noted. This is a prototype; nothing was sent.</div></form></section>`;
 }
 
@@ -1704,7 +1704,7 @@ function consult(){
     <select required aria-label="Service"><option value="">Select service</option><option>Drafting</option><option>Consultation</option>
     <option>Business Registration</option><option>Tax & Compliance</option><option>Finance Advisory</option><option>Legal Advisory</option><option>Finance Software</option><option>Notices</option><option>Affidavit & Petition</option><option>eGov</option><option>Vehicle Challan</option></select>
     <textarea placeholder="Briefly describe your requirement"></textarea>
-    <button class="btn-primary" type="submit">Request consultation</button>
+    <p class="form-consent" style="font-size:12px;opacity:.8;margin:2px 0 6px">By submitting, you agree to the LawBull <a href="/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a> and <a href="/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>.</p><button class="btn-primary" type="submit">Request consultation</button>
     <div class="confirm" id="confirm"></div>
   </form></section>`;
 }
@@ -1789,7 +1789,7 @@ function loginPage(){
         <input required type="text" id="lb-signup-name" autocomplete="name" maxlength="200" placeholder="Full name">
         <input required type="email" id="lb-signup-email" autocomplete="email" placeholder="Email address">
         <input required type="password" id="lb-signup-password" autocomplete="new-password" minlength="12" placeholder="Create a password (12+ characters)">
-        <button class="btn-primary" type="submit">Create customer account</button>
+        <p class="form-consent" style="font-size:12px;opacity:.8;margin:2px 0 6px">By submitting, you agree to the LawBull <a href="/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a> and <a href="/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>.</p><button class="btn-primary" type="submit">Create customer account</button>
         <div class="confirm" id="lb-signup-message" role="status" style="display:block"></div>
       </form>
       <p class="hint" style="margin-top:20px">Email verification is required. LawBull staff access is restricted to approved staff accounts; customers cannot grant themselves staff access.</p>
@@ -2535,7 +2535,7 @@ function pageIntro(tag,title,lead,cta1,cta2){
 }
 function reqForm(opts,label){
   return `<section style="padding-top:0"><div class="sec-head"><h2 style="font-size:24px">${label}</h2><p>Scope and fees are shared after a short call.</p></div>
-  <form class="form"><input required placeholder="Full name"><input required placeholder="Company name"><input required placeholder="Email address" type="email"><input placeholder="Country / city"><select required aria-label="Service"><option value="">What do you need?</option>${opts.map(o=>`<option>${o}</option>`).join('')}</select><input placeholder="Preferred call time and time zone"><textarea placeholder="Tell us about your business and what you need"></textarea><button class="btn-primary" type="submit">Request a scoping call</button><div class="confirm">Request noted. This is a prototype; nothing was sent.</div></form></section>`;
+  <form class="form"><input required placeholder="Full name"><input required placeholder="Company name"><input required placeholder="Email address" type="email"><input placeholder="Country / city"><select required aria-label="Service"><option value="">What do you need?</option>${opts.map(o=>`<option>${o}</option>`).join('')}</select><input placeholder="Preferred call time and time zone"><textarea placeholder="Tell us about your business and what you need"></textarea><p class="form-consent" style="font-size:12px;opacity:.8;margin:2px 0 6px">By submitting, you agree to the LawBull <a href="/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a> and <a href="/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>.</p><button class="btn-primary" type="submit">Request a scoping call</button><div class="confirm">Request noted. This is a prototype; nothing was sent.</div></form></section>`;
 }
 function modelsHtml(){
   const m=[["Per project","A defined scope with a fixed deliverable, such as an entity set-up or a transfer pricing study."],["Monthly retainer","Ongoing accounting, payroll and compliance on a steady monthly scope."],["Dedicated team","A named team that works as an extension of your finance or legal function."],["White-label for firms","Back-office work for foreign accounting and law firms, delivered under your name."]];

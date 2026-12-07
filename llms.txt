@@ -32,5 +32,9 @@
 - [Loan EMI calculator](https://www.lawbull.in/tools/emi-calculator/): monthly instalment, total interest and total payment.
 - [SIP, FD and RD calculators](https://www.lawbull.in/tools/): savings and investment estimates.
 
+## Policies
+- [Privacy Policy](https://www.lawbull.in/privacy-policy/)
+- [Terms of Service](https://www.lawbull.in/terms-of-service/)
+
 ## Important scope note
 Service availability, professional credentials, fees, statutory requirements and timelines must be confirmed before engagement. Legal and tax outcomes depend on facts and applicable law.
