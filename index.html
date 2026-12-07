@@ -1772,27 +1772,27 @@ async function initializeAuth(){
 }
 
 function loginPage(){
-  return `<section><div class="sec-head"><h1>Sign in to LawBull.</h1><p>Customers can create an account. Verified LawBull staff use their invited email.</p></div>
+  return `<section><div class="sec-head"><h1>Sign in to LawBull.</h1><p>Verify with a six-digit code sent to your email or mobile. No password and no sign-in link.</p></div>
     <div style="max-width:740px;background:var(--ink2);border:1px solid var(--line-dark);padding:24px;border-radius:4px">
-      <h2 style="font-size:22px;color:var(--hd);margin-bottom:14px">Welcome back</h2>
+      <h2 style="font-size:22px;color:var(--hd);margin-bottom:14px">Welcome to your LawBull account</h2>
       <form class="form" id="lb-login-form" data-auth>
-        <input required type="email" id="lb-login-email" autocomplete="username" placeholder="Email address">
-        <input required type="password" id="lb-login-password" autocomplete="current-password" placeholder="Password">
-        <button class="btn-primary" type="submit">Sign in</button>
-        <button class="btn-ghost" type="button" id="lb-reset-password">Send password reset link</button>
-        <div class="confirm" id="lb-login-message" role="status" style="display:block"></div>
+        <label for="lb-login-method">Verification method</label>
+        <select id="lb-login-method">
+          <option value="email">Email OTP</option>
+          <option value="phone">Mobile SMS OTP</option>
+        </select>
+        <input required type="email" id="lb-login-email" autocomplete="email" placeholder="Email address">
+        <input type="tel" id="lb-login-phone" autocomplete="tel" placeholder="Mobile number in international format, e.g. +919876543210" hidden>
+        <input type="text" id="lb-login-name" autocomplete="name" maxlength="200" placeholder="Full name (new customers, optional)">
+        <input type="tel" id="lb-link-phone" autocomplete="tel" placeholder="Optional: link a mobile number for future mobile OTP sign-in">
+        <input type="text" id="lb-login-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="Six-digit code" hidden>
+        <button class="btn-primary" type="submit" id="lb-login-submit">Send verification code</button>
+        <button class="btn-ghost" type="button" id="lb-login-resend" hidden>Resend code</button>
+        <button class="btn-ghost" type="button" id="lb-login-change" hidden>Change email or mobile</button>
+        <div class="confirm" id="lb-login-message" role="status" aria-live="polite" style="display:block"></div>
       </form>
-      <hr style="border:0;border-top:1px solid var(--line-dark);margin:24px 0">
-      <h2 style="font-size:22px;color:var(--hd);margin-bottom:8px">New customer?</h2>
-      <p style="font-size:13px">Create an account to see service progress and records linked to your email.</p>
-      <form class="form" id="lb-signup-form" data-auth>
-        <input required type="text" id="lb-signup-name" autocomplete="name" maxlength="200" placeholder="Full name">
-        <input required type="email" id="lb-signup-email" autocomplete="email" placeholder="Email address">
-        <input required type="password" id="lb-signup-password" autocomplete="new-password" minlength="12" placeholder="Create a password (12+ characters)">
-        <p class="form-consent" style="font-size:12px;opacity:.8;margin:2px 0 6px">By submitting, you agree to the LawBull <a href="/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a> and <a href="/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>.</p><button class="btn-primary" type="submit">Create customer account</button>
-        <div class="confirm" id="lb-signup-message" role="status" style="display:block"></div>
-      </form>
-      <p class="hint" style="margin-top:20px">Email verification is required. LawBull staff access is restricted to approved staff accounts; customers cannot grant themselves staff access.</p>
+      <p class="hint" style="margin-top:20px">New customers can create an account with Email OTP. You can verify and link a mobile number during sign-in, then use either email OTP or mobile SMS OTP next time. Mobile sign-in is available only for a number already linked to your verified account.</p>
+      <p class="hint" style="margin-top:8px">Mobile OTP requires an active SMS delivery provider. Standard SMS charges and carrier rules may apply.</p>
     </div></section>`;
 }
 
@@ -1846,43 +1846,144 @@ function setAuthMessage(id,message,isError){
 
 function setupAuthForms(){
   const login=document.getElementById('lb-login-form');
-  if(login) login.addEventListener('submit',async event=>{
-    event.preventDefault();
-    const email=document.getElementById('lb-login-email').value.trim().toLowerCase();
-    const password=document.getElementById('lb-login-password').value;
-    const {error}=await lbSupabase.auth.signInWithPassword({email,password});
-    if(error){setAuthMessage('lb-login-message',error.message,true);return;}
-    // Idempotently ensure every existing customer has one CRM lead; staff/owner accounts are ignored.
-    const {error:leadSyncError}=await lbSupabase.rpc('ensure_customer_lead');
-    if(leadSyncError) console.error('LawBull CRM customer lead sync failed:',leadSyncError.message);
-    location.hash='#/dashboard';
-  });
-  const signup=document.getElementById('lb-signup-form');
-  if(signup) signup.addEventListener('submit',async event=>{
-    event.preventDefault();
-    const fullName=document.getElementById('lb-signup-name').value.trim();
-    const email=document.getElementById('lb-signup-email').value.trim().toLowerCase();
-    const password=document.getElementById('lb-signup-password').value;
-    const {error}=await lbSupabase.auth.signUp({
-      email,password,
-      options:{
-        data:{full_name:fullName,lawbull_account_type:'customer'},
-        emailRedirectTo:window.location.origin+window.location.pathname
+  if(login){
+    const method=document.getElementById('lb-login-method');
+    const email=document.getElementById('lb-login-email');
+    const phone=document.getElementById('lb-login-phone');
+    const name=document.getElementById('lb-login-name');
+    const linkPhone=document.getElementById('lb-link-phone');
+    const code=document.getElementById('lb-login-code');
+    const submit=document.getElementById('lb-login-submit');
+    const resend=document.getElementById('lb-login-resend');
+    const change=document.getElementById('lb-login-change');
+    let step='request';
+    let pendingEmail='';
+    let pendingPhone='';
+    let phoneToLink='';
+
+    function renderAuthStep(){
+      const byEmail=method.value==='email';
+      email.hidden=!byEmail;
+      email.required=byEmail;
+      phone.hidden=byEmail;
+      phone.required=!byEmail;
+      name.hidden=!byEmail;
+      linkPhone.hidden=!byEmail||step!=='request';
+      code.hidden=step==='request';
+      code.required=step!=='request';
+      method.disabled=step!=='request';
+      submit.textContent=step==='request'?'Send verification code':step==='phone-change'?'Verify mobile number':'Verify code and sign in';
+      resend.hidden=step==='request';
+      change.hidden=step==='request';
+    }
+    method.addEventListener('change',renderAuthStep);
+    renderAuthStep();
+
+    async function finishLogin(){
+      // Idempotently create/attach one CRM lead for customers; staff accounts are ignored.
+      const {error:leadSyncError}=await lbSupabase.rpc('ensure_customer_lead');
+      if(leadSyncError) console.error('LawBull CRM customer lead sync failed:',leadSyncError.message);
+      location.hash='#/dashboard';
+    }
+
+    login.addEventListener('submit',async event=>{
+      event.preventDefault();
+      const btn=submit;
+      btn.disabled=true;
+      setAuthMessage('lb-login-message','',false);
+      try{
+        if(step==='request'){
+          if(method.value==='email'){
+            pendingEmail=email.value.trim().toLowerCase();
+            phoneToLink=linkPhone.value.trim();
+            if(phoneToLink&&!/^\\+[1-9]\\d{7,14}$/.test(phoneToLink)){
+              setAuthMessage('lb-login-message','Enter the optional mobile number in international format, e.g. +919876543210.',true);return;
+            }
+            const fullName=name.value.trim();
+            const {error}=await lbSupabase.auth.signInWithOtp({
+              email:pendingEmail,
+              options:{shouldCreateUser:true,data:{full_name:fullName||undefined,lawbull_account_type:'customer'}}
+            });
+            if(error){setAuthMessage('lb-login-message',error.message,true);return;}
+            step='verify';
+            setAuthMessage('lb-login-message','A six-digit code has been sent to '+pendingEmail+'. Enter it below.',false);
+          }else{
+            pendingPhone=phone.value.trim();
+            if(!/^\\+[1-9]\\d{7,14}$/.test(pendingPhone)){
+              setAuthMessage('lb-login-message','Enter the mobile number in international format, e.g. +919876543210.',true);return;
+            }
+            const {error}=await lbSupabase.auth.signInWithOtp({
+              phone:pendingPhone,
+              options:{shouldCreateUser:false}
+            });
+            if(error){setAuthMessage('lb-login-message',error.message,true);return;}
+            step='verify';
+            setAuthMessage('lb-login-message','A six-digit SMS code has been sent to '+pendingPhone+'. Enter it below.',false);
+          }
+          renderAuthStep();
+          return;
+        }
+
+        const token=code.value.trim();
+        if(!/^\\d{6}$/.test(token)){
+          setAuthMessage('lb-login-message','Enter the six-digit verification code.',true);return;
+        }
+
+        if(step==='phone-change'){
+          const {error}=await lbSupabase.auth.verifyOtp({phone:phoneToLink,token,type:'phone_change'});
+          if(error){setAuthMessage('lb-login-message',error.message,true);return;}
+          await finishLogin();
+          return;
+        }
+
+        const result=method.value==='email'
+          ? await lbSupabase.auth.verifyOtp({email:pendingEmail,token,type:'email'})
+          : await lbSupabase.auth.verifyOtp({phone:pendingPhone,token,type:'sms'});
+        if(result.error){setAuthMessage('lb-login-message',result.error.message,true);return;}
+
+        if(method.value==='email'&&phoneToLink){
+          const currentPhone=result.data.user?.phone||'';
+          if(currentPhone!==phoneToLink){
+            const {error}=await lbSupabase.auth.updateUser({phone:phoneToLink});
+            if(error){setAuthMessage('lb-login-message','Email verified. Mobile linking could not be started: '+error.message,true);return;}
+            step='phone-change';
+            code.value='';
+            setAuthMessage('lb-login-message','Email verified. We sent a second code by SMS to '+phoneToLink+'. Enter it to link this number for future mobile sign-in.',false);
+            renderAuthStep();
+            return;
+          }
+        }
+        await finishLogin();
+      }catch(error){
+        console.error('LawBull OTP sign-in failed:',error);
+        setAuthMessage('lb-login-message','Unable to complete verification. Please try again.',true);
+      }finally{
+        btn.disabled=false;
       }
     });
-    if(error){setAuthMessage('lb-signup-message',error.message,true);return;}
-    signup.reset();
-    setAuthMessage('lb-signup-message','Account created. Check your email to verify it, then sign in.',false);
-  });
-  const reset=document.getElementById('lb-reset-password');
-  if(reset) reset.addEventListener('click',async()=>{
-    const email=document.getElementById('lb-login-email').value.trim().toLowerCase();
-    if(!email){setAuthMessage('lb-login-message','Enter your email address first.',true);return;}
-    const {error}=await lbSupabase.auth.resetPasswordForEmail(email,{
-      redirectTo:window.location.origin+window.location.pathname
+
+    resend.addEventListener('click',async()=>{
+      resend.disabled=true;
+      try{
+        if(step==='phone-change'){
+          const {error}=await lbSupabase.auth.updateUser({phone:phoneToLink});
+          setAuthMessage('lb-login-message',error?error.message:'A new mobile verification code has been requested.',!!error);
+        }else if(method.value==='email'){
+          const {error}=await lbSupabase.auth.signInWithOtp({email:pendingEmail,options:{shouldCreateUser:true,data:{full_name:name.value.trim()||undefined,lawbull_account_type:'customer'}}});
+          setAuthMessage('lb-login-message',error?error.message:'A new email code has been requested.',!!error);
+        }else{
+          const {error}=await lbSupabase.auth.signInWithOtp({phone:pendingPhone,options:{shouldCreateUser:false}});
+          setAuthMessage('lb-login-message',error?error.message:'A new SMS code has been requested.',!!error);
+        }
+      }catch(error){
+        setAuthMessage('lb-login-message','Unable to resend the code. Please try again.',true);
+      }finally{resend.disabled=false;}
     });
-    setAuthMessage('lb-login-message',error?error.message:'If the account exists, a password reset email has been sent.',!!error);
-  });
+
+    change.addEventListener('click',()=>{
+      step='request';code.value='';setAuthMessage('lb-login-message','',false);renderAuthStep();
+    });
+  }
 }
 
 function addEnquiryConsent(form){
