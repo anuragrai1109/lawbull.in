@@ -129,6 +129,34 @@
   };
   window.lbOpenAnalyticsPrefs = showBanner;
 
+  /* Contact and form-intent events. Only the page path and a form id are sent:
+     never phone numbers, message text or anything typed into a form.
+     Leads themselves are counted once, as generate_lead, by the app after a
+     successful save; these events only measure intent. */
+  function linkKind(a) {
+    var href = (a.getAttribute('href') || '').toLowerCase();
+    if (href.indexOf('tel:') === 0) return 'click_to_call';
+    if (href.indexOf('https://wa.me/') === 0 || href.indexOf('https://api.whatsapp.com/') === 0 || href.indexOf('whatsapp://') === 0) return 'click_whatsapp';
+    return null;
+  }
+  document.addEventListener('click', function (ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+    if (!a) return;
+    var kind = linkKind(a);
+    if (kind) window.lbGaEvent(kind, { link_page: pagePath() });
+  }, true);
+
+  var startedForms = {};
+  var SKIP_FORMS = { 'lb-login-form': 1, 'lb-update-password-form': 1 };
+  document.addEventListener('focusin', function (ev) {
+    var f = ev.target && ev.target.form;
+    if (!f) return;
+    var id = (f.id || f.getAttribute('name') || 'form').slice(0, 80);
+    if (SKIP_FORMS[id] || startedForms[id + '|' + pagePath()]) return;
+    startedForms[id + '|' + pagePath()] = true;
+    window.lbGaEvent('form_start', { form_id: id, link_page: pagePath() });
+  }, true);
+
   function init() {
     addPreferencesLink();
     var choice = getChoice();
