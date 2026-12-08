@@ -1932,7 +1932,7 @@ function loginPage(){
           <h2 class="auth-h" id="lb-code-title">Enter your verification code</h2>
           <p class="auth-sent" id="lb-code-sent"></p>
           <label for="lb-login-code">Verification code</label>
-          <input id="lb-login-code" class="auth-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="••••••">
+          <input id="lb-login-code" class="auth-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="••••••">
           <div class="auth-row">
             <button class="btn-ghost" type="button" id="lb-login-resend">Resend code</button>
             <button class="auth-link" type="button" id="lb-login-change">Use a different email or mobile</button>
@@ -2115,15 +2115,15 @@ function setupAuthForms(){
         if(error){setAuthMessage('lb-login-message',friendly(error,mode==='phone'?'phone-send':'email-send'),true);return;}
         codeTitle.textContent=mode==='email'?'Check your email':'Check your phone';
         codeSent.textContent=mode==='email'
-          ?'We emailed a verification code to '+target+'. Enter it below. If the email shows a sign-in button instead of a code, open it on this device and you will be signed in. It can take a minute to arrive; check spam or promotions if you do not see it.'
+          ?'We emailed a one-time code to '+target+'. Enter it below to sign in. It can take a minute to arrive; check spam or promotions if you do not see it.'
           :'We sent a verification code by SMS to '+target+'. It can take a minute to arrive.';
         setStep('verify');
         startCooldown(60);
         return;
       }
 
-      const token=code.value.replace(/\s/g,'');
-      if(!/^\d{6,8}$/.test(token)){
+      const token=code.value.replace(/\D/g,'');
+      if(!/^\d{6,10}$/.test(token)){
         setAuthMessage('lb-login-message','Enter the verification code from your '+(step==='phone-change'||mode==='phone'?'SMS':'email')+'.',true);code.focus();return;
       }
       window.lbLoginInProgress=true;
@@ -2395,7 +2395,7 @@ function render(){
   let html;
   // Return from an email sign-in link: Supabase reads the tokens from the URL and fires SIGNED_IN.
   if(/(^|&)access_token=/.test(hash)) html = `<section class="auth-page"><div class="sec-head"><h1>Signing you in…</h1><p>One moment while we open your dashboard.</p></div></section>`;
-  else if(/(^|&)error(_code)?=/.test(hash)) html = `<section class="auth-page"><div class="sec-head"><h1>That sign-in link has expired</h1><p>Sign-in links work once and only for a short time. Request a new code and use the latest email.</p></div><a class="btn-primary" href="#/login">Sign in again</a></section>`;
+  else if(/(^|&)error(_code)?=/.test(hash)) html = `<section class="auth-page"><div class="sec-head"><h1>That sign-in link is no longer valid</h1><p>LawBull now signs you in with a one-time code instead of a link. Request a new code and enter it on the sign-in page.</p></div><a class="btn-primary" href="#/login">Get a sign-in code</a></section>`;
   else if(parts.length===0) html = home();
   else if(parts[0]==='about') html = about();
   else if(parts[0]==='blog' && parts[1]) html = blogPost(parts[1]);
