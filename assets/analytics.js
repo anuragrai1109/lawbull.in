@@ -99,7 +99,15 @@
 
   function addPreferencesLink() {
     var footer = document.querySelector('footer');
-    if (!footer || footer.querySelector('.lb-analytics-prefs')) return;
+    if (!footer) return;
+    var placed = footer.querySelector('.lb-analytics-prefs');
+    if (placed) {
+      if (!placed.getAttribute('data-bound')) {
+        placed.setAttribute('data-bound', '1');
+        placed.addEventListener('click', function (ev) { ev.preventDefault(); showBanner(); });
+      }
+      return;
+    }
     var anchors = footer.querySelectorAll('a[href="/refund-policy/"], a[href="/terms-of-service/"]');
     var after = anchors[anchors.length - 1];
     var a = document.createElement('a');
