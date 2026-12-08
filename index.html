@@ -666,7 +666,7 @@ html{scroll-padding-top:112px}
 <div class="tabbar"><div class="tabbar-in">
   <button type="button" class="tabnav prev" aria-hidden="true" tabindex="-1">&#8249;</button>
   <div class="tabs" id="tabs">
-    <a href="#/" class="homeTab"><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M10 2.5 2 9h2.2v8.5h4.6v-5h2.4v5h4.6V9H18z" fill="currentColor"/></svg>Home</a><a href="#/drafting">Drafting</a><a href="#/consultation">Consultation</a><a href="#/registration">Registration</a>
+    <a href="#/" class="homeTab" aria-label="Go to LawBull home page">Home</a><a href="#/drafting">Drafting</a><a href="#/consultation">Consultation</a><a href="#/registration">Registration</a>
     <a href="#/tax">Tax &amp; Compliance</a><a href="#/notices">Notices</a><a href="#/affidavit">Affidavit</a>
     <a href="#/egov">eGov</a><a href="#/vehicle">Vehicle &amp; Challan</a><a href="#/global" class="globTab">LawBull Global</a><a href="#/advisory">Advisory</a><a href="#/software">Finance Software</a><a href="#/ai">LawBull AI</a><a href="#/services">All services</a><a href="#/tools">Calculators</a><a href="#/blog">Blog</a><a href="#/about">About</a><a href="#/join" class="joinTab">Join Us</a>
   </div>
@@ -1661,6 +1661,7 @@ function home(){
   <section style="padding-top:0">${swBar()}</section>
   <section style="padding-top:0">${quickCards()}</section>
   <section style="padding-top:0"><div class="sec-head"><h2 style="font-size:24px">Top services</h2><p>The requests we get most often</p></div><div class="svcgrid">${svc}</div></section>
+
   <section style="padding-top:0" aria-labelledby="how-lawbull-works"><div class="sec-head"><h2 id="how-lawbull-works">How an enquiry works</h2><p>Know what happens before you commit.</p></div><div class="cases"><div class="case"><h3>1. Choose a service</h3><p>Review the service information and select the area that matches your requirement.</p></div><div class="case"><h3>2. Share the details</h3><p>Send an enquiry with the basic facts and documents needed to understand the request.</p></div><div class="case"><h3>3. Confirm before proceeding</h3><p>Confirm the professional, scope, fees, deliverables and expected timeline before engagement.</p></div></div></section><section style="padding-top:0"><div class="promoband">${promos}</div></section>
   
   <section style="padding-top:0"><div class="sec-head"><h2>Our products.</h2><p></p></div><div class="prodgrid">${products}</div></section>
