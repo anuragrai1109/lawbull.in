@@ -653,6 +653,8 @@ html{scroll-padding-top:112px}
   .nav .tabs a::after{left:11px;right:11px}
 }
 </style>
+<!-- Google Analytics 4: consent-gated, see /assets/analytics.js -->
+<script src="/assets/analytics.js" defer></script>
 </head>
 <body>
 <nav class="nav"><div class="nav-row">
@@ -1924,6 +1926,7 @@ function setupAuthForms(){
       }
     });
     if(error){setAuthMessage('lb-signup-message',error.message,true);return;}
+    if(window.lbGaEvent) window.lbGaEvent('sign_up', {method:'email'});
     signup.reset();
     setAuthMessage('lb-signup-message','Account created. Check your email to verify it, then sign in.',false);
   });
@@ -1983,6 +1986,7 @@ function setupEnquiryForms(){
         if(confirm){confirm.textContent='We could not save your request. Please try again shortly.';confirm.style.color='#ff8aaa';}
         return;
       }
+      if(window.lbGaEvent) window.lbGaEvent('generate_lead', {form_id:(form.id||'service_enquiry').slice(0,80),service_area:route.slice(0,80)});
       form.reset();
       if(confirm){confirm.textContent='Your request was sent securely. The LawBull team will follow up.';confirm.style.color='var(--brasslight)';}
     });
