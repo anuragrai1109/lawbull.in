@@ -2086,7 +2086,9 @@ function setupAuthForms(){
     if(leadSyncError) console.error('LawBull CRM customer lead sync failed:',leadSyncError.message);
     if(window.lbGaEvent) window.lbGaEvent('login',{method:mode==='email'?'email_otp':'sms_otp'});
     window.lbLoginInProgress=false;
-    location.hash='#/dashboard';
+    const returnTo=sessionStorage.getItem('lb_auth_return_to');
+    if(returnTo){sessionStorage.removeItem('lb_auth_return_to');location.hash=returnTo;}
+    else location.hash='#/dashboard';
   }
 
   login.addEventListener('submit',async event=>{
@@ -3525,6 +3527,125 @@ footer{max-width:none !important;padding-left:clamp(16px,4vw,64px) !important;pa
 .auth-wa:hover{background:#1ebe5b}
 .auth-alt .btn-ghost{padding:10px 16px!important}
 </style>
+
+<script id="lawbull-service-access-gate">
+(function(){
+  'use strict';
+  const KEY='lb_auth_prompt_dismissed';
+  const RETURN_KEY='lb_auth_return_to';
+  const SERVICE_ROOTS=new Set(['services','consult','checkout','vehicle','challan','advisory','global','foreign','exim','more','software','drafting','registration','tax','notices','affidavit','egov','india','financials','join']);
+  let modal=null, modalFormReady=false, lastAllowedHash='';
+  const hasSession=()=>!!(window.lbAuthSession&&window.lbAuthSession.user);
+  function routeFromHash(value){
+    const raw=String(value||'').replace(/^#\/?/,'').split('?')[0];
+    return raw.split('/').filter(Boolean);
+  }
+  function isProtectedHash(value){
+    const p=routeFromHash(value); if(!p.length)return false;
+    return SERVICE_ROOTS.has(p[0]) || !!(window.SEG&&window.SEG[p[0]]);
+  }
+  function currentHash(){return location.hash||'#/';}
+  function openPrompt(returnTo,showLogin){
+    if(returnTo) try{sessionStorage.setItem(RETURN_KEY,returnTo);}catch(e){}
+    if(modal){modal.hidden=false;modal.setAttribute('aria-hidden','false');return;}
+    modal=document.createElement('div');
+    modal.id='lb-service-auth-modal';
+    modal.setAttribute('role','dialog');
+    modal.setAttribute('aria-modal','true');
+    modal.setAttribute('aria-label','Sign in to continue');
+    modal.innerHTML='<div class="lb-gate-backdrop"></div><section class="lb-gate-panel"><button type="button" class="lb-gate-close" aria-label="Close sign-in prompt">×</button><div class="lb-gate-heading"><span class="lb-gate-kicker">LAWBULL ACCOUNT</span><h2>Sign in when you are ready</h2><p>Browse public information freely. Sign in is required to view service details, submit an enquiry or place an order.</p></div><div class="lb-gate-login"></div></section>';
+    document.body.appendChild(modal);
+    const close=()=>{modal.hidden=true;modal.setAttribute('aria-hidden','true');try{sessionStorage.setItem(KEY,'1');}catch(e){}};
+    modal.querySelector('.lb-gate-close').addEventListener('click',close);
+    modal.querySelector('.lb-gate-backdrop').addEventListener('click',close);
+    const slot=modal.querySelector('.lb-gate-login');
+    if(showLogin && typeof window.loginPage==='function'){
+      slot.innerHTML=window.loginPage();
+      if(typeof window.setupAuthForms==='function'){window.setupAuthForms();modalFormReady=true;}
+    }else{
+      slot.innerHTML='<p class="lb-gate-note">You can close this window to continue browsing. Sign in will be requested again when you open a service.</p><button type="button" class="btn-primary lb-gate-signin">Sign in / Create account</button>';
+      slot.querySelector('.lb-gate-signin').addEventListener('click',()=>{
+        slot.innerHTML=window.loginPage();
+        window.setupAuthForms();
+        modalFormReady=true;
+      });
+    }
+    modal.hidden=false;modal.setAttribute('aria-hidden','false');
+    document.body.classList.add('lb-gate-open');
+    const observer=new MutationObserver(()=>{
+      if(hasSession()){
+        modal.remove();modal=null;document.body.classList.remove('lb-gate-open');
+        if(location.hash!==sessionStorage.getItem(RETURN_KEY) && sessionStorage.getItem(RETURN_KEY)) location.hash=sessionStorage.getItem(RETURN_KEY);
+        observer.disconnect();
+      }
+    });
+    observer.observe(document.documentElement,{childList:true,subtree:true});
+  }
+  function closeModal(){
+    if(modal){modal.remove();modal=null;document.body.classList.remove('lb-gate-open');}
+  }
+  function requireAuth(target){
+    if(hasSession())return true;
+    openPrompt(target,true);
+    return false;
+  }
+  document.addEventListener('click',function(event){
+    const a=event.target.closest&&event.target.closest('a[href]');
+    if(!a)return;
+    const href=a.getAttribute('href')||'';
+    if(href.startsWith('#/') && isProtectedHash(href)){
+      if(!requireAuth(href)){event.preventDefault();event.stopImmediatePropagation();}
+      return;
+    }
+    if(/^\/services\//.test(href)||/^https?:\/\/www?\.lawbull\.in\/services\//.test(href)){
+      if(!hasSession()){event.preventDefault();event.stopImmediatePropagation();openPrompt(href,true);}
+    }
+  },true);
+  document.addEventListener('submit',function(event){
+    const form=event.target;
+    if(!form || !form.matches('#app form.form, #ckform'))return;
+    if(!hasSession()){
+      event.preventDefault();event.stopImmediatePropagation();
+      openPrompt(currentHash(),true);
+    }
+  },true);
+  window.addEventListener('hashchange',function(){
+    const h=currentHash();
+    if(isProtectedHash(h)&&!hasSession()){
+      const fallback=lastAllowedHash||'#/';
+      history.replaceState(null,'',location.pathname+location.search+fallback);
+      openPrompt(h,true);
+      return;
+    }
+    if(!isProtectedHash(h))lastAllowedHash=h;
+    if(hasSession())closeModal();
+  },true);
+  window.addEventListener('lb-auth-session-updated',function(){if(hasSession())closeModal();});
+  function initialPrompt(){
+    if(hasSession())return;
+    if(isProtectedHash(currentHash())){openPrompt(currentHash(),true);return;}
+    let dismissed=false;try{dismissed=sessionStorage.getItem(KEY)==='1';}catch(e){}
+    if(!dismissed)openPrompt('',false);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initialPrompt,{once:true});else initialPrompt();
+  const style=document.createElement('style');
+  style.textContent=`
+  #lb-service-auth-modal{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box}
+  #lb-service-auth-modal[hidden]{display:none}
+  .lb-gate-backdrop{position:absolute;inset:0;background:rgba(15,23,42,.62);backdrop-filter:blur(3px)}
+  .lb-gate-panel{position:relative;width:min(980px,100%);max-height:min(92vh,900px);overflow:auto;background:#fff;border:1px solid #e5e7eb;border-radius:14px;box-shadow:0 24px 80px rgba(0,0,0,.25);padding:26px}
+  .lb-gate-close{position:sticky;float:right;top:0;margin:-10px -10px 8px 12px;width:38px;height:38px;border:1px solid #d1d5db;border-radius:50%;background:#fff;color:#111827;font-size:26px;line-height:1;cursor:pointer;z-index:2}
+  .lb-gate-heading{max-width:680px;padding-right:36px}.lb-gate-kicker{font-size:11px;letter-spacing:.14em;font-weight:700;color:#0b3b66}
+  .lb-gate-heading h2{margin:8px 0;font-size:clamp(23px,3vw,32px);color:#111827}
+  .lb-gate-heading p,.lb-gate-note{color:#4b5563;line-height:1.6}
+  .lb-gate-login .auth-page{padding:18px 0 0!important}.lb-gate-login .auth-wrap{max-width:none!important;grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+  .lb-gate-login .auth-welcome{display:none!important}.lb-gate-login .auth-card{box-shadow:none!important;border:1px solid #e5e7eb!important}
+  body.lb-gate-open{overflow:hidden}
+  @media(max-width:640px){.lb-gate-panel{padding:18px;border-radius:10px}.lb-gate-heading{padding-right:24px}}
+  `;
+  document.head.appendChild(style);
+})();
+</script>
 </body></html>
 
 
