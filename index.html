@@ -2023,10 +2023,11 @@ function setupAuthForms(){
     const v=idInput.value.trim();
     emailExtra.hidden=true;
     if(!v){mode='';route.textContent=phoneEnabled===false?'We will email you a verification code.':'We will send a verification code to whichever you enter.';return;}
-    if(v.includes('@')){mode='email';emailExtra.hidden=false;route.textContent='We will email you a verification code.';return;}
+    if(v.includes('@')){mode='email';emailExtra.hidden=false;if(linkMore)linkMore.hidden=phoneEnabled===false;route.textContent='We will email you a verification code.';return;}
     if(/^[+\d\s().-]+$/.test(v)){
       mode='phone';
       if(phoneEnabled===false){route.textContent='Mobile sign-in is not available yet. Please enter your email address.';return;}
+      emailExtra.hidden=false;if(linkMore)linkMore.hidden=true;
       const p=lbNormalizePhone(v);
       route.textContent=p?'We will text a verification code to '+p+'.':'Enter a 10-digit Indian mobile number, or include the country code.';
       return;
@@ -2064,7 +2065,7 @@ function setupAuthForms(){
     const m=String((error&&error.message)||'').toLowerCase();
     if(ctx==='phone-send'&&phoneEnabled===false) return 'Mobile sign-in is not available yet. Please enter your email address.';
     if(ctx==='phone-send'&&(m.includes('signup')||m.includes('not found')||m.includes('no user')))
-      return 'This mobile number is not linked to a LawBull account yet. Enter your email address instead; after signing in you can add this number for next time.';
+      return 'Mobile sign-in is not available right now. Please enter your email address.';
     if(m.includes('provider')||(m.includes('sms')&&(m.includes('disabled')||m.includes('unsupported')||m.includes('not'))))
       return 'Mobile codes are not available right now. Please sign in with your email address.';
     if(m.includes('rate limit')||m.includes('security purposes')||m.includes('too many'))
@@ -2075,7 +2076,7 @@ function setupAuthForms(){
   }
   function sendCode(){
     if(mode==='email') return lbSupabase.auth.signInWithOtp({email:target,options:{shouldCreateUser:true,emailRedirectTo:location.origin+'/',data:{full_name:name.value.trim()||undefined,lawbull_account_type:'customer'}}});
-    return lbSupabase.auth.signInWithOtp({phone:target,options:{shouldCreateUser:false}});
+    return lbSupabase.auth.signInWithOtp({phone:target,options:{shouldCreateUser:true,data:{full_name:name.value.trim()||undefined,lawbull_account_type:'customer'}}});
   }
   async function finishLogin(){
     markSteps(3);
@@ -2290,7 +2291,7 @@ async function loadDashboard(){
   const cases=caseResult.data||[];
   const createCase=isStaff?`<h3 style="margin:22px 0 12px;color:var(--hd)">Add a client service record</h3><form class="form" id="lb-case-create" data-auth><input required type="email" name="customer_email" placeholder="Customer account email"><input required name="title" placeholder="Case or service title"><input name="service" placeholder="Service"><select name="status"><option value="received">Received</option><option value="in_progress">In progress</option><option value="waiting_on_client">Waiting on client</option><option value="completed">Completed</option></select><textarea name="next_step" placeholder="Next step visible to the customer"></textarea><button class="btn-primary" type="submit">Create service record</button><div class="confirm" id="lb-case-create-message" role="status"></div></form>`:'';
   const metrics=isStaff?`<div class="lightcards" style="margin-bottom:24px"><div class="lcard"><h4>Page views</h4><div class="sub">Last 30 days · not unique visitors</div><b>${views.length}</b></div><div class="lcard"><h4>Enquiries</h4><div class="sub">Stored submissions</div><b>${enquiries.length}</b></div><div class="lcard"><h4>Service records</h4><div class="sub">Client progress</div><b>${cases.length}</b></div><div class="lcard"><h4>Orders</h4><div class="sub">Payments not enabled</div><b>${orders.length}</b></div></div>`:'';
-  status.textContent=`Signed in as ${profile.email} (${profile.role}).`;
+  status.textContent=`Signed in as ${profile.email||(user.phone?'+'+String(user.phone).replace(/^\+/,''):'your account')} (${profile.role}).`;
   const crmLink=(isStaff||profile.role==='sales')?`<p style="margin-bottom:20px"><a class="btn-primary" href="crm/">Open CRM: pipeline, quotations, invoicing, campaigns</a></p>`:'';
   content.innerHTML=`${crmLink}${metrics}${isStaff?`<section style="padding:18px 0"><h2 style="margin-bottom:12px">Website visits</h2>${viewTable}</section><section style="padding:18px 0"><h2 style="margin-bottom:12px">Enquiries</h2>${enquiryTable}</section>`:''}
     <section style="padding:18px 0"><h2 style="margin-bottom:12px">Service progress</h2><div style="overflow:auto"><table style="width:100%;text-align:left;border-collapse:collapse"><thead><tr><th>Service</th><th>Type</th><th>${isStaff?'Progress':'Status'}</th>${isStaff?'':'<th>Next step</th>'}<th>Updated</th></tr></thead><tbody>${caseRows(cases,isStaff)}</tbody></table></div>${createCase}</section>
