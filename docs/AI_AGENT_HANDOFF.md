@@ -5,7 +5,7 @@ This file is the shared operating brief for Claude Code, Codex, GitHub Copilot, 
 ## Production architecture and current state
 
 - Public website: https://www.lawbull.in (static website repository: `anuragrai1109/lawbull.in`).
-- Public-site alias status: `www.lawbull.in` and apex `lawbull.in` currently map to deployment `dpl_CiYiBYUrJbTBAsW4CiArUjMmPRde` (main commit `cc26f7c`, GA4 consent implementation). Latest mainline production deployment `dpl_EUjtcPqQR9s2mb3C9CGPAwKQhk5a` (commit `bf1077b`) is READY but has no custom-domain alias. It includes PR #35 statutory/tax content that still needs CA/advocate review; do not promote it to the public domain before that review.
+- Public-site alias status: `www.lawbull.in` and apex `lawbull.in` currently map to deployment `dpl_CiYiBYUrJbTBAsW4CiArUjMmPRde` (main commit `cc26f7c`, GA4 consent implementation). Latest mainline production deployment `dpl_DCh3dGjZnMiyLFqKV645FgA3SWb1` (commit `a0d4ea8`) is READY but has no custom-domain alias. It includes PR #35 statutory/tax content that still needs CA/advocate review; do not promote it to the public domain before that review.
 - Staff CRM/ERP frontend: https://erp.lawbull.in (repository: `anuragrai1109/lawbull-financials`).
 - ERP API: https://api-erp.lawbull.in.
 - Active production Supabase project: `tsyqqzakgpnpjjtaeajq` (project name: LawBull; region ap-south-1). The live ERP API is connected to this project.
@@ -81,3 +81,10 @@ This file is the shared operating brief for Claude Code, Codex, GitHub Copilot, 
 - The latest mainline public-site deployment is READY but not mapped to `www.lawbull.in`; the custom domain still serves the older PR #42 deployment. This is intentional until statutory/tax content in PR #35/#43 receives CA/advocate review.
 - PR #47 has a READY Vercel preview. It loads the actual Vercel Speed Insights SDK and preserves consent-gated GA4; do not promote it until a browser network test confirms the script request and a `/vitals` POST without query/hash data.
 - Vercel deployment quota is no longer blocking: fresh production deployments for the ERP frontend/backend and public site have succeeded. No exact remaining quota balance was retrieved.
+
+
+## SEO audit snapshot — 8 Dec 2026
+
+- Live crawl: 33/33 URLs returned HTTP 200 and are indexable. PR #49 resolves the 10 title-length findings, 3 description-length findings and the single homepage footer heading-order finding from the crawl.
+- Search Console final sample (30 Nov–6 Dec) returned three dates with 0 clicks and 0 impressions; the 28-day page report had no rows. GA4 (property 567783701) returned no organic sessions or key-event rows for 1–6 Dec.
+- GA4 Admin health is OK, Measurement ID `G-PP43L664V9`, enhanced measurement enabled; active key events: `purchase`, `close_convert_lead`, `qualify_lead`. `generate_lead` is not a key event. Property timezone is `America/Los_Angeles` and currency `USD`; owner review is required before changing these settings for India reporting.
