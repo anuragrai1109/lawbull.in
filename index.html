@@ -654,7 +654,8 @@ html{scroll-padding-top:112px}
 <!-- Google Analytics 4: consent-gated, see /assets/analytics.js -->
 <script src="/assets/analytics.js" defer></script>
 <!-- Vercel Speed Insights: performance monitoring -->
-<script src="/assets/speed-insights.js" defer></script>
+<script>window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); }; window.si('beforeSend', function (event) { if (event && event.url) { try { var url = new URL(event.url, location.origin); event.url = url.origin + url.pathname; } catch (error) {} } return event; });</script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
 </head>
 <body>
 <nav class="nav"><div class="nav-row">
