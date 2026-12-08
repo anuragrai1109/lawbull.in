@@ -1309,6 +1309,7 @@ window.wzSubmit = async function(){
   try{
     const {error}=await lbSupabase.from('enquiries').insert({user_id:lbAuthSession?.user?.id||null,form_type:('wizard_'+WZ.seg).slice(0,80),payload,session_id:sessionId});
     if(error) throw error;
+    await recordWebsiteEvent('form_submit','wizard_'+WZ.seg);
     if(window.lbGaEvent) window.lbGaEvent('generate_lead',{form_id:('wizard_'+WZ.seg).slice(0,80),service_area:String(WZ.seg).slice(0,80)});
     WZ.sentTo=phone;WZ.done=true;wzRender();
   }catch(error){
@@ -2230,6 +2231,7 @@ function setupEnquiryForms(){
         if(confirm){confirm.textContent='We could not save your request. Please try again shortly.';confirm.style.color='#ff8aaa';}
         return;
       }
+      await recordWebsiteEvent('form_submit',form.id||route);
       if(window.lbGaEvent) window.lbGaEvent('generate_lead', {form_id:(form.id||'service_enquiry').slice(0,80),service_area:route.slice(0,80)});
       form.reset();
       if(confirm){confirm.textContent='Your request was sent securely. The LawBull team will follow up.';confirm.style.color='var(--brasslight)';}
@@ -2343,6 +2345,23 @@ function setupDashboardActions(){
   }));
 }
 
+async function recordWebsiteEvent(eventName, formId){
+  try{
+    const key='lawbull_bi_session';
+    let sessionId=sessionStorage.getItem(key);
+    if(!sessionId){sessionId=crypto.randomUUID();sessionStorage.setItem(key,sessionId);}
+    const row={
+      session_id:sessionId,
+      event_name:eventName,
+      page_path:(location.pathname+location.hash).slice(0,200),
+      page_title:document.title.slice(0,200)
+    };
+    if(formId) row.form_id=String(formId).slice(0,80);
+    const {error}=await lbSupabase.from('website_events').insert(row);
+    if(error) console.warn('LawBull BI event:',error.message);
+  }catch(e){console.warn('LawBull BI event skipped:',e.message);}
+}
+
 async function recordPageView(route){
   // Never record sign-in / password-reset callback URLs: they carry access tokens.
   if(/(access_token|refresh_token|type=recovery|[?&#]code=|error_description)/i.test(route)) return;
@@ -2384,14 +2403,8 @@ document.addEventListener('click',event=>{
   }catch(e){}
 });
 
-document.addEventListener('submit',event=>{
-  if(!event.target.matches('form'))return;
-  try{
-    let sessionId=sessionStorage.getItem('lawbull_bi_session');
-    if(!sessionId){sessionId=crypto.randomUUID();sessionStorage.setItem('lawbull_bi_session',sessionId);}
-    lbSupabase.from('website_events').insert({session_id:sessionId,event_name:'form_submit',page_path:(location.pathname+location.hash).slice(0,200),page_title:document.title.slice(0,200)}).then(()=>{});
-  }catch(e){}
-},true);
+// Successful enquiry submissions are recorded by their own handlers after the database confirms the save.
+ // Login, OTP, password-reset and other non-enquiry forms must never count as lead conversions.
 
 function render(){
   const hash = location.hash.replace(/^#\/?/,'');
@@ -2526,6 +2539,7 @@ window.ckDone = async function(form){
   try{
     const {error}=await lbSupabase.from('enquiries').insert({user_id:lbAuthSession?.user?.id||null,form_type:('order_'+(id||'request')).slice(0,80),payload,session_id:sessionId});
     if(error) throw error;
+    await recordWebsiteEvent('form_submit','order_'+(id||'request'));
     if(window.lbGaEvent) window.lbGaEvent('generate_lead',{form_id:'order_request',service_area:String(id||'').slice(0,80)});
     form.reset();
     say('Request sent. The LawBull team will contact you on '+phone+' to confirm the scope and the final fee'+(sv?' for '+sv.name:'')+'. No payment has been taken.',false);
