@@ -46,8 +46,8 @@ async function boot(){
  const cutoff30=new Date(Date.now()-30*86400000);
  const websiteLeads30=L.filter(x=>x.from_website&&new Date(x.created_at)>=cutoff30);
  const successfulForms30=W.filter(x=>x.event_name==='form_submit'&&!/login|reset-password|signup|sign-up/i.test(x.page_path||''));
- const visitorEnquiryRate=visitors.size?((E.length/visitors.size)*100).toFixed(2)+'%':'0.00%';
  const visitors=new Set(V.map(x=>x.session_id).filter(Boolean)), visitorsToday=new Set(viewsToday.map(x=>x.session_id).filter(Boolean));
+ const visitorEnquiryRate=visitors.size?((E.length/visitors.size)*100).toFixed(2)+'%':'0.00%';
  const firstTouch={};[...W].sort((a,b)=>new Date(a.created_at)-new Date(b.created_at)).forEach(x=>{if(x.event_name!=='page_view'||!x.session_id||firstTouch[x.session_id])return;firstTouch[x.session_id]=x.utm_source?(x.utm_source+(x.utm_medium?'/'+x.utm_medium:'')):(x.referrer_host&&!/lawbull\.in$/.test(x.referrer_host)?x.referrer_host:'Direct / unknown')});
  const visitSrc={};Object.values(firstTouch).forEach(s=>visitSrc[s]=(visitSrc[s]||0)+1);
  const visitSourceHtml=Object.entries(visitSrc).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([s,n])=>item(s,n+' visitors')).join('')||'<p class="muted">No visits recorded in the last 30 days.</p>';
