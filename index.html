@@ -1860,6 +1860,7 @@ function setupAuthNav(){
 function updateAuthNav(session){
   lbAuthSession = session;
   window.lbAuthSession = session;
+  window.dispatchEvent(new Event('lb-auth-session-updated'));
   const link = document.getElementById('lb-auth-link');
   if(!link) return;
   link.href = session ? '#/dashboard' : '#/login';
@@ -2089,7 +2090,7 @@ function setupAuthForms(){
     if(window.lbGaEvent) window.lbGaEvent('login',{method:mode==='email'?'email_otp':'sms_otp'});
     window.lbLoginInProgress=false;
     const returnTo=sessionStorage.getItem('lb_auth_return_to');
-    if(returnTo){sessionStorage.removeItem('lb_auth_return_to');location.hash=returnTo;}
+    if(returnTo){sessionStorage.removeItem('lb_auth_return_to');if(/^\/services\//.test(returnTo))location.assign(returnTo);else location.hash=returnTo;}
     else location.hash='#/dashboard';
   }
 
@@ -3547,7 +3548,7 @@ footer{max-width:none !important;padding-left:clamp(16px,4vw,64px) !important;pa
   'use strict';
   const KEY='lb_auth_prompt_dismissed';
   const RETURN_KEY='lb_auth_return_to';
-  const SERVICE_ROOTS=new Set(['services','consult','checkout','vehicle','challan','advisory','global','foreign','exim','more','software','drafting','registration','tax','notices','affidavit','egov','india','financials','join']);
+  const SERVICE_ROOTS=new Set(['services','consult','consultation','checkout','vehicle','challan','advisory','global','foreign','exim','more','software','drafting','registration','tax','notices','affidavit','egov','india','financials','join','ai']);
   let modal=null, modalFormReady=false, lastAllowedHash='';
   const hasSession=()=>!!(window.lbAuthSession&&window.lbAuthSession.user);
   function routeFromHash(value){
@@ -3556,12 +3557,12 @@ footer{max-width:none !important;padding-left:clamp(16px,4vw,64px) !important;pa
   }
   function isProtectedHash(value){
     const p=routeFromHash(value); if(!p.length)return false;
-    return SERVICE_ROOTS.has(p[0]) || !!(window.SEG&&window.SEG[p[0]]);
+    return SERVICE_ROOTS.has(p[0]) || (typeof SEG!=='undefined' && !!SEG[p[0]]);
   }
   function currentHash(){return location.hash||'#/';}
   function openPrompt(returnTo,showLogin){
     if(returnTo) try{sessionStorage.setItem(RETURN_KEY,returnTo);}catch(e){}
-    if(modal){modal.hidden=false;modal.setAttribute('aria-hidden','false');return;}
+    if(modal){modal.hidden=false;modal.setAttribute('aria-hidden','false');if(showLogin){const signIn=modal.querySelector('.lb-gate-signin');if(signIn)signIn.click();}return;}
     modal=document.createElement('div');
     modal.id='lb-service-auth-modal';
     modal.setAttribute('role','dialog');
@@ -3607,8 +3608,9 @@ footer{max-width:none !important;padding-left:clamp(16px,4vw,64px) !important;pa
     const a=event.target.closest&&event.target.closest('a[href]');
     if(!a)return;
     const href=a.getAttribute('href')||'';
-    if(href.startsWith('#/') && isProtectedHash(href)){
-      if(!requireAuth(href)){event.preventDefault();event.stopImmediatePropagation();}
+    const hashHref=href.startsWith('/#/')?href.slice(1):href;
+    if(hashHref.startsWith('#/') && isProtectedHash(hashHref)){
+      if(!requireAuth(hashHref)){event.preventDefault();event.stopImmediatePropagation();}
       return;
     }
     if(/^\/services\//.test(href)||/^https?:\/\/www?\.lawbull\.in\/services\//.test(href)){
