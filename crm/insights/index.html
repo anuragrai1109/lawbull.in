@@ -45,7 +45,7 @@ async function boot(){
  const callsToday=C.filter(x=>isToday(x.started_at)), viewsToday=V.filter(x=>isToday(x.viewed_at)), leadsToday=L.filter(x=>isToday(x.created_at)), enquiriesToday=E.filter(x=>isToday(x.created_at));
  const cutoff30=new Date(Date.now()-30*86400000);
  const websiteLeads30=L.filter(x=>x.from_website&&new Date(x.created_at)>=cutoff30);
- const successfulForms30=W.filter(x=>x.event_name==='form_submit'&&!/login|reset-password|signup|sign-up/i.test(x.page_path||''));
+ const successfulForms30=W.filter(x=>x.event_name==='form_submit'&&!/login|reset-password/i.test(x.page_path||''));
  const visitors=new Set(V.map(x=>x.session_id).filter(Boolean)), visitorsToday=new Set(viewsToday.map(x=>x.session_id).filter(Boolean));
  const visitorEnquiryRate=visitors.size?((E.length/visitors.size)*100).toFixed(2)+'%':'0.00%';
  const firstTouch={};[...W].sort((a,b)=>new Date(a.created_at)-new Date(b.created_at)).forEach(x=>{if(x.event_name!=='page_view'||!x.session_id||firstTouch[x.session_id])return;firstTouch[x.session_id]=x.utm_source?(x.utm_source+(x.utm_medium?'/'+x.utm_medium:'')):(x.referrer_host&&!/lawbull\.in$/.test(x.referrer_host)?x.referrer_host:'Direct / unknown')});
