@@ -887,7 +887,7 @@ function softwarePage(){
   <input placeholder="Number of users / branches">
   <textarea placeholder="Describe the financial work the software should handle">${pre}</textarea>
   <p class="form-consent" style="font-size:12px;opacity:.8;margin:2px 0 6px">By submitting, you agree to the LawBull <a href="/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a> and <a href="/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>.</p><button class="btn-primary" type="submit">Request a scoping call</button>
-  <div class="confirm">Request noted. This is a prototype; nothing was sent.</div></form></section>`;
+  <div class="confirm"></div></form></section>`;
 }
 
 /* ===== Join us ===== */
@@ -922,7 +922,7 @@ function joinPage(kind){
   <input required placeholder="City & state"><input placeholder="Profession / firm / current business">
   <textarea placeholder="Tell us about your experience and why you want to join"></textarea>
   <p class="form-consent" style="font-size:12px;opacity:.8;margin:2px 0 6px">By submitting, you agree to the LawBull <a href="/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a> and <a href="/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>.</p><button class="btn-primary" type="submit">Submit application</button>
-  <div class="confirm">Application noted. This is a prototype; nothing was sent.</div></form></section>`;
+  <div class="confirm"></div></form></section>`;
 }
 function taxExtra(){
   return `<section style="padding-top:0">${swBar()}</section>
@@ -989,7 +989,7 @@ function advisoryPage(){
   <input placeholder="Company name & type"><input placeholder="Area (e.g. GST, contracts, funding)">
   <textarea placeholder="Describe the issue or the decision you need advice on"></textarea>
   <p class="form-consent" style="font-size:12px;opacity:.8;margin:2px 0 6px">By submitting, you agree to the LawBull <a href="/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a> and <a href="/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>.</p><button class="btn-primary" type="submit">Request advisory session</button>
-  <div class="confirm">Request noted. This is a prototype; nothing was sent.</div></form></section>`;
+  <div class="confirm"></div></form></section>`;
 }
 
 /* ===================== LawBull Automation Engine ===================== */
@@ -998,7 +998,7 @@ const fillT = v => s => String(s).replace(/\{(\w+)\}/g,(m,k)=>{const x=v[k]; ret
 const todayStr = () => new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
 const T='t',N='n',D='d',A='a';
 const TIMES=["10:00 AM","11:00 AM","12:00 PM","2:00 PM","4:00 PM","6:00 PM"];
-const SIGNOFF = "\n\n—\nDraft produced by the LawBull prototype for illustration only. Have it reviewed by a qualified professional before signing or sending, and complete stamping, notarisation or registration as your state requires.";
+const SIGNOFF = "\n\n—\nDraft prepared with LawBull's guided builder. Have it reviewed by a qualified professional before signing or sending, and complete stamping, notarisation or registration as your state requires.";
 
 function composeDoc(d,v){
   const f=fillT(v);
@@ -1281,8 +1281,41 @@ window.wzCopy = function(){
   catch(e){selAll(el);if(b){b.textContent='Press Ctrl/Cmd+C to copy';b.style.display='inline';}}
 };
 function selAll(el){try{const r=document.createRange();r.selectNodeContents(el);const s=window.getSelection();s.removeAllRanges();s.addRange(r);}catch(e){}}
-window.wzSubmit = function(){
-  WZ.fileNo='LB-'+new Date().getFullYear()+'-'+Math.random().toString(36).slice(2,7).toUpperCase();WZ.done=true;wzRender();
+window.wzSubmit = async function(){
+  const g=id=>document.getElementById(id);
+  const say=(t,err)=>{const el=g('wz-msg');if(el){el.textContent=t;el.style.display='block';el.style.color=err?'#b42318':'#067647';}};
+  const name=(g('wzc-name')&&g('wzc-name').value||'').trim();
+  const phone=lbNormalizePhone(g('wzc-phone')&&g('wzc-phone').value);
+  const email=(g('wzc-email')&&g('wzc-email').value||'').trim();
+  if(!name){say('Enter your full name.',true);return;}
+  if(!phone){say('Enter a valid mobile number: 10 digits, or include the country code.',true);return;}
+  if(email&&!lbIsEmail(email)){say('Check the email address.',true);return;}
+  if(!(g('wzc-consent')&&g('wzc-consent').checked)){say('Please tick the box so we can store your details and respond.',true);return;}
+  const c=WF[WZ.seg],it=wzItem();
+  const m=c.methods&&WZ.method?c.methods.find(x=>x[0]===WZ.method):null;
+  const adds=c.addons?c.addons.filter(a=>WZ.add[a[0]]).map(a=>a[1]):[];
+  // Contact details stay in named keys; the matter details go into one text field so CRM
+  // phone/email detection cannot pick up an amount or a date from the brief by mistake.
+  const payload={'Full name':name.slice(0,200),'Mobile number':phone,'Service':it.name.slice(0,200),
+    'Details':it.fields.map(f=>f[1]+': '+(WZ.v[f[0]]||'—')).join('\n').slice(0,6000)};
+  if(email) payload['Email address']=email.slice(0,200);
+  if(m) payload['Method']=String(m[1]).slice(0,200);
+  if(adds.length) payload['Add-ons']=adds.join(', ').slice(0,500);
+  try{const attr=JSON.parse(sessionStorage.getItem('lawbull_attr')||'{}');Object.keys(attr).forEach(k=>{if(attr[k]&&!payload[k])payload[k]=String(attr[k]).slice(0,300);});}catch(e){}
+  let sessionId=null;
+  try{sessionId=sessionStorage.getItem('lawbull_bi_session');if(!sessionId){sessionId=crypto.randomUUID();sessionStorage.setItem('lawbull_bi_session',sessionId);}}catch(e){}
+  const btn=g('wz-send');if(btn)btn.disabled=true;
+  say('Sending securely…',false);
+  try{
+    const {error}=await lbSupabase.from('enquiries').insert({user_id:lbAuthSession?.user?.id||null,form_type:('wizard_'+WZ.seg).slice(0,80),payload,session_id:sessionId});
+    if(error) throw error;
+    if(window.lbGaEvent) window.lbGaEvent('generate_lead',{form_id:('wizard_'+WZ.seg).slice(0,80),service_area:String(WZ.seg).slice(0,80)});
+    WZ.sentTo=phone;WZ.done=true;wzRender();
+  }catch(error){
+    console.error('LawBull wizard request failed:',error&&error.message);
+    say('We could not send your request. Please try again, or message us on WhatsApp at +91 91516 70445.',true);
+    if(btn)btn.disabled=false;
+  }
 };
 function fieldHtml(f){
   const [k,l,t]=f;const val=esc(WZ.v[k]||'');const req=/_o$/.test(k)?'':' <i>*</i>';
@@ -1317,7 +1350,7 @@ function wzRender(){
     if(WZ.step===2){
       body=`<h4 class="wzh">${it.name}</h4>${it.catalog?'<p class="hint">This one is prepared by a lawyer. Share the brief and we will take it from here.</p>':''}<div class="fgrid2">${it.fields.map(fieldHtml).join('')}</div><div class="err" id="wz-err"></div>`;
     } else if(WZ.step===3){
-      body=`<h4 class="wzh">How should it be done?</h4><div class="opts">${c.methods.map(m=>`<label class="opt"><input type="radio" name="wzm" ${WZ.method===m[0]?'checked':''} onchange="wzMethod('${m[0]}')"><div><b>${m[1]}</b><span>${m[2]}</span></div></label>`).join('')}</div>${c.addons?`<h5 class="wzgrp">Add-ons</h5><div class="chkrow">${c.addons.map(a=>`<label class="chk"><input type="checkbox" ${WZ.add[a[0]]?'checked':''} onchange="wzAdd('${a[0]}',this.checked)"> ${a[1]}</label>`).join('')}</div>`:''}<p class="hint">The fee for your choices is confirmed before you pay. Fees are not live in this prototype.</p>`;
+      body=`<h4 class="wzh">How should it be done?</h4><div class="opts">${c.methods.map(m=>`<label class="opt"><input type="radio" name="wzm" ${WZ.method===m[0]?'checked':''} onchange="wzMethod('${m[0]}')"><div><b>${m[1]}</b><span>${m[2]}</span></div></label>`).join('')}</div>${c.addons?`<h5 class="wzgrp">Add-ons</h5><div class="chkrow">${c.addons.map(a=>`<label class="chk"><input type="checkbox" ${WZ.add[a[0]]?'checked':''} onchange="wzAdd('${a[0]}',this.checked)"> ${a[1]}</label>`).join('')}</div>`:''}<p class="hint">The fee for your choices is confirmed with you before any payment.</p>`;
     } else if(WZ.step===4){
       let out='';
       if(it.gen){out=`<pre id="wz-out" class="draftdoc">${esc(it.gen(WZ.v))}</pre>`;}
@@ -1328,9 +1361,15 @@ function wzRender(){
     } else {
       const m=c.methods&&WZ.method?c.methods.find(x=>x[0]===WZ.method):null;const adds=c.addons?c.addons.filter(a=>WZ.add[a[0]]).map(a=>a[1]):[];
       if(!WZ.done){
-        body=`<h4 class="wzh">Confirm your request</h4><dl class="sum"><dt>Service</dt><dd>${it.name}</dd>${m?`<dt>Method</dt><dd>${m[1]}</dd>`:''}${adds.length?`<dt>Add-ons</dt><dd>${adds.join(', ')}</dd>`:''}</dl><p class="hint">Fee is confirmed before payment. This is a prototype: nothing is sent or charged.</p><button class="btn-primary" onclick="wzSubmit()">Place request (demo)</button>`;
+        const me=lbAuthSession&&lbAuthSession.user?lbAuthSession.user:null;
+        body=`<h4 class="wzh">Confirm your request</h4><dl class="sum"><dt>Service</dt><dd>${it.name}</dd>${m?`<dt>Method</dt><dd>${m[1]}</dd>`:''}${adds.length?`<dt>Add-ons</dt><dd>${adds.join(', ')}</dd>`:''}</dl>
+        <div class="fgrid2 wzcontact"><div class="fld"><label for="wzc-name">Full name <i>*</i></label><input id="wzc-name" autocomplete="name" maxlength="200" value="${esc((me&&me.user_metadata&&me.user_metadata.full_name)||'')}"></div>
+        <div class="fld"><label for="wzc-phone">Mobile number <i>*</i></label><input id="wzc-phone" type="tel" autocomplete="tel" placeholder="98765 43210" value="${esc((me&&me.phone)?'+'+String(me.phone).replace(/^\+/,''):'')}"></div>
+        <div class="fld wide"><label for="wzc-email">Email address</label><input id="wzc-email" type="email" autocomplete="email" value="${esc((me&&me.email)||'')}"></div>
+        <label class="chk wide" style="grid-column:1/-1"><input type="checkbox" id="wzc-consent"> I agree to LawBull storing these details, and the pages I viewed on this visit, to respond to my request.</label></div>
+        <p class="hint">Nothing is charged now. The LawBull team will confirm the scope and the final fee with you before any payment.</p><button class="btn-primary" id="wz-send" onclick="wzSubmit()">Send request</button><div class="confirm" id="wz-msg" role="status" aria-live="polite"></div>`;
       } else {
-        body=`<div class="okbox"><h4>Request placed — File No. ${WZ.fileNo}</h4><p>This is a demo. Here is how a real request would move:</p>${trackerFor(WZ.seg,WZ.method)}<button class="btn-ghost btn-sm" onclick="wzInit('${WZ.seg}')">Start another</button></div>`;
+        body=`<div class="okbox"><h4>Request sent</h4><p>Thank you. The LawBull team will contact you on ${esc(WZ.sentTo||'the number you gave')} to confirm the scope and fee. Here is how your request will move:</p>${trackerFor(WZ.seg,WZ.method)}<button class="btn-ghost btn-sm" onclick="wzInit('${WZ.seg}')">Start another</button></div>`;
       }
     }
   }
@@ -1793,13 +1832,6 @@ window.quickStart = function(inputId, label){
   if(!val){ if(out){out.style.display='block';out.textContent=el&&el.tagName==='SELECT'?'Choose your state first.':'Fill this in first.';} if(el) el.focus(); return; }
   location.hash = '#/consult/'+encodeURIComponent(label+' '+val);
 };
-window.mockTool = function(inputId, outId, verb){
-  const el = document.getElementById(inputId);
-  const out = document.getElementById(outId);
-  const val = el ? (el.value || el.options ? (el.value || (el.selectedOptions&&el.selectedOptions[0]&&el.selectedOptions[0].text)) : el.value) : '';
-  out.style.display='block';
-  out.textContent = val ? `${verb} ${val} — demo only, no live data.` : `Enter a value above to try this demo.`;
-};
 
 const LB_SUPABASE_URL = 'https://tsyqqzakgpnpjjtaeajq.supabase.co';
 const LB_SUPABASE_KEY = 'sb_publishable_4Ah7E-vJCgjqK5Te2GAouw_8IlthCVB';
@@ -2237,7 +2269,7 @@ async function loadDashboard(){
   const enquiries=enquiryResult.data||[];
   const enquiryTable=enquiries.length?`<div style="overflow:auto"><table style="width:100%;text-align:left;border-collapse:collapse"><thead><tr><th>Received</th><th>Type</th><th>Details</th><th>Status</th></tr></thead><tbody>${enquiries.map(item=>`<tr><td>${esc(formatDate(item.created_at))}</td><td>${esc(item.form_type)}</td><td>${esc(Object.entries(item.payload||{}).map(([key,value])=>`${key}: ${value}`).join(' · '))}</td><td>${esc(item.status)}</td></tr>`).join('')}</tbody></table></div>`:'<p>No enquiries yet.</p>';
   const orders=orderResult.data||[];
-  const orderTable=orders.length?`<div style="overflow:auto"><table style="width:100%;text-align:left;border-collapse:collapse"><thead><tr><th>Created</th><th>Service</th><th>Amount</th><th>Payment</th></tr></thead><tbody>${orders.map(item=>`<tr><td>${esc(formatDate(item.created_at))}</td><td>${esc(item.service)}</td><td>${esc(item.amount==null?'—':'₹'+item.amount)}</td><td>${esc(item.payment_status)}</td></tr>`).join('')}</tbody></table></div>`:'<p>No live orders. Checkout is still a demo and does not accept or record payments.</p>';
+  const orderTable=orders.length?`<div style="overflow:auto"><table style="width:100%;text-align:left;border-collapse:collapse"><thead><tr><th>Created</th><th>Service</th><th>Amount</th><th>Payment</th></tr></thead><tbody>${orders.map(item=>`<tr><td>${esc(formatDate(item.created_at))}</td><td>${esc(item.service)}</td><td>${esc(item.amount==null?'—':'₹'+item.amount)}</td><td>${esc(item.payment_status)}</td></tr>`).join('')}</tbody></table></div>`:'<p>No orders yet. Service requests you send appear under your enquiries, and payment is arranged only after the fee is confirmed with you.</p>';
   const cases=caseResult.data||[];
   const createCase=isStaff?`<h3 style="margin:22px 0 12px;color:var(--hd)">Add a client service record</h3><form class="form" id="lb-case-create" data-auth><input required type="email" name="customer_email" placeholder="Customer account email"><input required name="title" placeholder="Case or service title"><input name="service" placeholder="Service"><select name="status"><option value="received">Received</option><option value="in_progress">In progress</option><option value="waiting_on_client">Waiting on client</option><option value="completed">Completed</option></select><textarea name="next_step" placeholder="Next step visible to the customer"></textarea><button class="btn-primary" type="submit">Create service record</button><div class="confirm" id="lb-case-create-message" role="status"></div></form>`:'';
   const metrics=isStaff?`<div class="lightcards" style="margin-bottom:24px"><div class="lcard"><h4>Page views</h4><div class="sub">Last 30 days · not unique visitors</div><b>${views.length}</b></div><div class="lcard"><h4>Enquiries</h4><div class="sub">Stored submissions</div><b>${enquiries.length}</b></div><div class="lcard"><h4>Service records</h4><div class="sub">Client progress</div><b>${cases.length}</b></div><div class="lcard"><h4>Orders</h4><div class="sub">Payments not enabled</div><b>${orders.length}</b></div></div>`:'';
@@ -2433,26 +2465,50 @@ const priceOf = s => rupee(s.price)+' ('+s.unit+')';
 const PAGES = ["/drafting","/notices","/affidavit","/consultation","/registration","/tax","/advisory","/software","/egov","/challan","/join","/consult","/blog","/about"];
 function servById(id){return SERV.find(s=>s.id===id);}
 
-/* ---------- checkout (demo) ---------- */
+/* ---------- order request (no payment is taken on the website) ---------- */
 function checkoutPage(id){
   const s=servById(id);
-  if(!s) return `<section><div class="sec-head"><h1>Choose a service to pay for</h1><p>Pick one below, or ask the assistant.</p></div><div class="wzcards">${SERV.slice(0,12).map(x=>`<a class="wzcard" href="#/checkout/${x.id}"><b>${x.name}</b><span>${priceOf(x)}</span></a>`).join('')}</div></section>`;
-  return `<section style="padding-top:30px"><div class="sec-head"><h1>Checkout</h1><p>Review your order and confirm.</p></div>
+  if(!s) return `<section><div class="sec-head"><h1>Choose a service</h1><p>Pick one below, or ask the assistant.</p></div><div class="wzcards">${SERV.slice(0,12).map(x=>`<a class="wzcard" href="#/checkout/${x.id}"><b>${x.name}</b><span>${priceOf(x)}</span></a>`).join('')}</div></section>`;
+  return `<section style="padding-top:30px"><div class="sec-head"><h1>Request this service</h1><p>Send your details and the LawBull team will confirm the scope and final fee before any payment.</p></div>
   <div class="ckgrid"><div class="ckcard"><h4>Your details</h4>
    <form class="form" id="ckform"><input required placeholder="Full name"><input required type="tel" placeholder="Mobile number"><input type="email" placeholder="Email address">
    <textarea placeholder="Anything we should know about your requirement (optional)"></textarea>
-   <h5 class="wzgrp" style="margin:6px 0 0">Payment method</h5>
-   <div class="chkrow"><label class="chk"><input type="radio" name="pm" checked> UPI</label><label class="chk"><input type="radio" name="pm"> Card</label><label class="chk"><input type="radio" name="pm"> Net banking</label></div>
-   <button class="btn-primary" type="submit">Pay ${rupee(s.price)} (demo)</button>
+   <label class="chk" style="grid-column:1/-1;font-size:12px;line-height:1.5"><input type="checkbox" required data-ck-consent> I agree to LawBull storing these details, and the pages I viewed on this visit, to respond to my request.</label>
+   <button class="btn-primary" type="submit">Send request</button>
    <div class="confirm" id="ckok"></div></form></div>
   <div class="ckcard sumcard"><h4>Order summary</h4><div class="ckline"><b>${esc(s.name)}</b><span>${rupee(s.price)}</span></div><p class="hint">${esc(s.unit)}</p>${(VEH.plate&&/^veh-|egov-challan/.test(s.id))?'<p class="hint">Vehicle: <b>'+esc(fmtPlate(VEH.plate))+'</b></p>':''}<p class="hint">${esc(s.desc)}</p>
    <div class="ckline tot"><span>Total (indicative)</span><b>${rupee(s.price)}</b></div>
-   <p class="hint">Prototype pricing. Government fees, stamp duty and taxes are extra where they apply, and the final fee is confirmed before any payment. No payment is taken on this page, and no card or UPI details are collected.</p>
+   <p class="hint">Indicative price. Government fees, stamp duty and taxes are extra where they apply, and the final fee is confirmed with you before any payment. No payment is taken on this page.</p>
    <a class="btn-ghost btn-sm" href="#${s.route}">Back to the service</a></div></div></section>`;
 }
-window.ckDone = function(form){
-  const s=(location.hash.match(/checkout\/([\w-]+)/)||[])[1];const sv=servById(s);const box=document.getElementById('ckok');
-  if(box){box.textContent='Order noted — Order ID LB-'+Math.random().toString(36).slice(2,8).toUpperCase()+(sv?' for '+sv.name:'')+'. This is a demo: nothing was charged or sent. A specialist would contact you next.';box.style.display='block';}
+window.ckDone = async function(form){
+  const id=(location.hash.match(/checkout\/([\w-]+)/)||[])[1];const sv=servById(id);const box=document.getElementById('ckok');
+  const say=(t,err)=>{if(box){box.textContent=t;box.style.display='block';box.style.color=err?'#b42318':'#067647';}};
+  const [nameEl,phoneEl,emailEl]=form.querySelectorAll('input');const notes=form.querySelector('textarea');
+  const name=(nameEl.value||'').trim(),phone=lbNormalizePhone(phoneEl.value),email=(emailEl.value||'').trim();
+  if(!name){say('Enter your full name.',true);return;}
+  if(!phone){say('Enter a valid mobile number: 10 digits, or include the country code.',true);return;}
+  if(email&&!lbIsEmail(email)){say('Check the email address.',true);return;}
+  const payload={'Full name':name.slice(0,200),'Mobile number':phone,'Service':sv?sv.name.slice(0,200):'Service request'};
+  if(email) payload['Email address']=email.slice(0,200);
+  if(sv) payload['Indicative price']=rupee(sv.price);
+  if(notes&&notes.value.trim()) payload['Details']=notes.value.trim().slice(0,2000);
+  if(VEH.plate&&sv&&/^veh-|egov-challan/.test(sv.id)) payload['Vehicle']=fmtPlate(VEH.plate);
+  try{const attr=JSON.parse(sessionStorage.getItem('lawbull_attr')||'{}');Object.keys(attr).forEach(k=>{if(attr[k]&&!payload[k])payload[k]=String(attr[k]).slice(0,300);});}catch(e){}
+  let sessionId=null;
+  try{sessionId=sessionStorage.getItem('lawbull_bi_session');if(!sessionId){sessionId=crypto.randomUUID();sessionStorage.setItem('lawbull_bi_session',sessionId);}}catch(e){}
+  const btn=form.querySelector('button[type="submit"]');if(btn)btn.disabled=true;
+  say('Sending securely…',false);
+  try{
+    const {error}=await lbSupabase.from('enquiries').insert({user_id:lbAuthSession?.user?.id||null,form_type:('order_'+(id||'request')).slice(0,80),payload,session_id:sessionId});
+    if(error) throw error;
+    if(window.lbGaEvent) window.lbGaEvent('generate_lead',{form_id:'order_request',service_area:String(id||'').slice(0,80)});
+    form.reset();
+    say('Request sent. The LawBull team will contact you on '+phone+' to confirm the scope and the final fee'+(sv?' for '+sv.name:'')+'. No payment has been taken.',false);
+  }catch(error){
+    console.error('LawBull order request failed:',error&&error.message);
+    say('We could not send your request. Please try again, or message us on WhatsApp at +91 91516 70445.',true);
+  }finally{if(btn)btn.disabled=false;}
 };
 
 /* ---------- local fallback answerer ---------- */
@@ -2463,13 +2519,13 @@ function matchServ(q){
 }
 function localAnswer(q){
   const t=q.toLowerCase().trim();
-  if(/^(hi|hello|hey|namaste|hii|good (morning|afternoon|evening))\b/.test(t)) return {text:"Hello! I can explain our legal, tax and compliance services, tell you what they cost, and take you to payment when you are ready. What do you need help with?",actions:[]};
+  if(/^(hi|hello|hey|namaste|hii|good (morning|afternoon|evening))\b/.test(t)) return {text:"Hello! I can explain our legal, tax and compliance services, tell you what they usually cost, and help you send a request when you are ready. What do you need help with?",actions:[]};
   const sw=NOCHECKOUT.find(n=>n.kw.some(k=>t.indexOf(k)>=0));
   const m=matchServ(q);
   if(m.length){
     const top=m[0];
     const lines=m.map(s=>'• '+s.name+': '+priceOf(s)+'. '+s.desc).join('\n');
-    return {text:(m.length>1?'Here is what fits:\n':'Here is the service that fits:\n')+lines+'\n\nPrices are indicative, and the final fee is confirmed at checkout. Want to proceed?',actions:m.map(s=>({type:'pay',id:s.id})).concat([{type:'page',path:top.route}])};
+    return {text:(m.length>1?'Here is what fits:\n':'Here is the service that fits:\n')+lines+'\n\nPrices are indicative, and the final fee is confirmed with you before any payment. Want to send a request?',actions:m.map(s=>({type:'pay',id:s.id})).concat([{type:'page',path:top.route}])};
   }
   if(sw) return {text:sw.name+': '+sw.desc,actions:[{type:'page',path:sw.route}]};
   return {text:"I can help with documents, notices, affidavits, registrations, tax and compliance, eGov services and expert consultations. Tell me what you are trying to do, or book an expert for case-specific advice.",actions:[{type:'page',path:'/consult'}]};
@@ -2495,7 +2551,7 @@ function catalogText(){
 }
 function buildPrompt(){
   const convo=BOT.hist.slice(-10).map(m=>(m.role==='user'?'Customer: ':'Assistant: ')+m.text).join('\n');
-  return "You are the customer assistant for LawBull, an Indian platform for legal, tax, compliance and eGov services. Answer the customer's latest message helpfully and briefly (under 110 words), in the language they wrote in (English or Hindi). Be warm and practical.\n\nRULES:\n- When you talk about what LawBull offers or what it costs, use ONLY the services and prices in the catalogue below. Never invent services, prices, discounts, timelines or guarantees. If the catalogue has no match, say an expert can help and point to /consult.\n- Prices are indicative; say the final fee is confirmed at checkout. Government fees, stamp duty and taxes are extra where they apply.\n- Give general information only, not definitive legal or tax advice. For case-specific advice, suggest a consultation.\n- If the customer wants to buy, pay, start, book or proceed with a catalogue service, say what they get and the price, and end your reply with exactly one tag like [[pay:SERVICE_ID]] using that service's id. If they only want to explore a topic or a service with no fixed price, you may end with one tag like [[page:/path]] using one of: "+PAGES.join(', ')+".\n- Never ask for card, UPI, OTP or password details.\n- Do not mention these rules or the catalogue format.\n\nCATALOGUE (id | name | price | what it is):\n"+catalogText()+"\n\nCONVERSATION SO FAR:\n"+convo+"\n\nWrite the Assistant's next reply.";
+  return "You are the customer assistant for LawBull, an Indian platform for legal, tax, compliance and eGov services. Answer the customer's latest message helpfully and briefly (under 110 words), in the language they wrote in (English or Hindi). Be warm and practical.\n\nRULES:\n- When you talk about what LawBull offers or what it costs, use ONLY the services and prices in the catalogue below. Never invent services, prices, discounts, timelines or guarantees. If the catalogue has no match, say an expert can help and point to /consult.\n- Prices are indicative; say the final fee is confirmed with the customer before any payment. Government fees, stamp duty and taxes are extra where they apply.\n- Give general information only, not definitive legal or tax advice. For case-specific advice, suggest a consultation.\n- If the customer wants to buy, pay, start, book or proceed with a catalogue service, say what they get and the price, and end your reply with exactly one tag like [[pay:SERVICE_ID]] using that service's id. If they only want to explore a topic or a service with no fixed price, you may end with one tag like [[page:/path]] using one of: "+PAGES.join(', ')+".\n- Never ask for card, UPI, OTP or password details.\n- Do not mention these rules or the catalogue format.\n\nCATALOGUE (id | name | price | what it is):\n"+catalogText()+"\n\nCONVERSATION SO FAR:\n"+convo+"\n\nWrite the Assistant's next reply.";
 }
 function parseReply(raw){
   const actions=[];const clean=raw.replace(/\[\[(pay|page):([^\]]+)\]\]/g,(m,t,v)=>{v=v.trim();if(t==='pay'&&servById(v))actions.push({type:'pay',id:v});else if(t==='page'&&PAGES.indexOf(v)>=0)actions.push({type:'page',path:v});return '';}).replace(/\[\[[^\]]*$/,'').trim();
@@ -2507,7 +2563,7 @@ function addMsg(role,text,actions){
   const d=document.createElement('div');d.className='lbm '+role;const p=document.createElement('div');p.className='lbt';p.textContent=text;d.appendChild(p);
   if(actions&&actions.length){const a=document.createElement('div');a.className='lba';actions.forEach(x=>{
     const b=document.createElement('a');
-    if(x.type==='pay'){const s=servById(x.id);if(!s)return;b.className='lbpay';b.href='#/checkout/'+s.id;b.textContent='Pay '+rupee(s.price)+' · '+s.name;}
+    if(x.type==='pay'){const s=servById(x.id);if(!s)return;b.className='lbpay';b.href='#/checkout/'+s.id;b.textContent='Request '+s.name+' · from '+rupee(s.price);}
     else {b.className='lbgo';b.href='#'+x.path;b.textContent='Open '+x.path.replace('/','').replace(/^\w/,c=>c.toUpperCase());}
     b.addEventListener('click',()=>{toggleBot(false)});a.appendChild(b);});d.appendChild(a);}
   box.appendChild(d);box.scrollTop=box.scrollHeight;return p;
@@ -2558,7 +2614,7 @@ function mountBot(){
    <div id="lb-chips"></div>
    <div class="lbf"><input id="lb-in" placeholder="Ask about any service or price…" autocomplete="off"><button id="lb-send" aria-label="Send">➤</button></div>
    <a class="lbwa" href="https://wa.me/${WA_NUMBER}" target="_blank" rel="noopener" onclick="var a=document.getElementById('lb-wa');if(!openWhatsApp(event))return false;this.href=a.href;return true;">Continue this chat on WhatsApp &rarr;</a>
-   <div class="lbn">AI replies are general information, not legal advice. Prices are indicative prototype prices.</div>
+   <div class="lbn">AI replies are general information, not legal advice. Prices are indicative; the final fee is confirmed before any payment.</div>
   </div>`;
   document.body.appendChild(w);
   botEl('lb-launch').addEventListener('click',()=>toggleBot(true));
@@ -2663,7 +2719,7 @@ function vehicleHome(){
    <div class="v-heroform">${plateInput(id)}<button class="v-btn" onclick="goVehicle('${id}')">Open dashboard &rarr;</button></div></div>
    <h2 class="v-h2">Everything for your vehicle</h2>${vSvcGrid()}
    <h2 class="v-h2">How it works</h2><div class="v-steps">${[["Enter the number","Open the dashboard for your registration."],["See what is due","Challans, document expiries and reminders."],["Pick a service","Pay, contest, renew or transfer."],["We handle it","Paperwork, portals and follow-up."],["Receipt and records","Everything kept in one place."]].map((s,i)=>`<div><b>${i+1}</b><h4>${s[0]}</h4><p>${s[1]}</p></div>`).join('')}</div>
-   <p class="v-note">Live challan lookup needs a connected data source and is not switched on in this prototype. The dashboard shows a clearly labelled sample so you can see how it will work.</p></div>`;
+   <p class="v-note">Live challan lookup is not available on LawBull yet. Check your challans on the official Parivahan e-challan portal; the dashboard below shows a clearly labelled sample so you can see how LawBull organises them.</p></div>`;
 }
 function vehiclePage(plate){
   if(!plate) return `<section style="padding-top:30px">${vehicleHome()}</section>`;
@@ -2678,7 +2734,7 @@ function vehRender(keepScroll){
   const pend=ch.filter(c=>c.st==='Pending');const court=ch.filter(c=>c.st==='Court-linked');const paid=ch.filter(c=>c.st==='Paid');
   const pendAmt=pend.concat(court).reduce((a,c)=>a+c.amt,0);
   let body='';
-  const sampleBar=VEH.sample?`<div class="v-banner warn"><b>SAMPLE DATA</b> — these challans are made-up examples and do not belong to ${esc(fmtPlate(VEH.plate))}. <button class="v-link" onclick="vehSample(false)">Hide sample</button></div>`:`<div class="v-banner"><b>Live lookup not connected.</b> This prototype cannot fetch real challans for ${esc(fmtPlate(VEH.plate))}. <button class="v-link" onclick="vehSample(true)">Preview with sample data</button></div>`;
+  const sampleBar=VEH.sample?`<div class="v-banner warn"><b>SAMPLE DATA</b> — these challans are made-up examples and do not belong to ${esc(fmtPlate(VEH.plate))}. <button class="v-link" onclick="vehSample(false)">Hide sample</button></div>`:`<div class="v-banner"><b>Live lookup not available yet.</b> LawBull cannot fetch real challans for ${esc(fmtPlate(VEH.plate))}. <button class="v-link" onclick="vehSample(true)">Preview with sample data</button></div>`;
   if(VEH.tab==='overview'){
     body=`${sampleBar}<div class="v-stats"><div class="v-stat"><span>Challans found</span><b>${VEH.sample?ch.length:'—'}</b></div><div class="v-stat"><span>Amount outstanding</span><b>${VEH.sample?money(pendAmt):'—'}</b></div><div class="v-stat"><span>Court-linked</span><b>${VEH.sample?court.length:'—'}</b></div><div class="v-stat"><span>Settled</span><b>${VEH.sample?paid.length:'—'}</b></div></div>
     <div class="v-two"><div class="v-card"><h4>Quick actions</h4><div class="v-qa"><a href="#/checkout/egov-challan">🚦 Pay a challan</a><a href="#/checkout/veh-contest">⚖️ Contest a challan</a><a href="#/checkout/veh-rc-transfer">🔁 RC transfer</a><a href="#/checkout/veh-insurance">🛡️ Renew insurance</a></div></div>
@@ -2698,7 +2754,7 @@ function vehRender(keepScroll){
   } else if(VEH.tab==='services'){
     body=vSvcGrid();
   } else {
-    body=`<div class="v-two"><div class="v-card"><h4>Common questions</h4><details><summary>Can you check my challans?</summary><p>Once a data source is connected, yes. In this prototype the lookup is not live, so the dashboard shows a labelled sample.</p></details><details><summary>Can I contest a challan?</summary><p>Yes, where you have grounds. A lawyer reviews your proof and tells you whether to contest or settle.</p></details><details><summary>What if the challan is in court?</summary><p>Court-linked challans are settled through the court, including virtual court or Lok Adalat where available. We guide you through it.</p></details><details><summary>Are government fees included?</summary><p>No. Fines, taxes and government fees are extra, and our fee is confirmed before you pay.</p></details></div>
+    body=`<div class="v-two"><div class="v-card"><h4>Common questions</h4><details><summary>Can you check my challans?</summary><p>Not yet. Live lookup is not available on LawBull, so the dashboard shows a labelled sample. Check your challans on the official Parivahan e-challan portal, then send us the details if you need help.</p></details><details><summary>Can I contest a challan?</summary><p>Yes, where you have grounds. A lawyer reviews your proof and tells you whether to contest or settle.</p></details><details><summary>What if the challan is in court?</summary><p>Court-linked challans are settled through the court, including virtual court or Lok Adalat where available. We guide you through it.</p></details><details><summary>Are government fees included?</summary><p>No. Fines, taxes and government fees are extra, and our fee is confirmed before you pay.</p></details></div>
     <div class="v-card"><h4>Talk to someone</h4><p class="v-dim">For a challan, licence or notice problem, a short call with a lawyer is often the quickest route.</p><div class="v-qa"><a href="#/checkout/veh-consult">👨‍⚖️ Traffic offence consultation</a><a href="#/consult">✉️ Send us a message</a></div></div></div>`;
   }
   el.innerHTML=`<div class="v-top"><div class="v-plateview"><span class="v-ind"><i></i>IND</span><b>${esc(fmtPlate(VEH.plate))}</b></div><div class="v-topr"><span class="v-dim">Vehicle dashboard</span><a class="v-link" href="#/vehicle">Change vehicle</a></div></div>
@@ -2784,7 +2840,7 @@ function pageIntro(tag,title,lead,cta1,cta2){
 }
 function reqForm(opts,label){
   return `<section style="padding-top:0"><div class="sec-head"><h2 style="font-size:24px">${label}</h2><p>Scope and fees are shared after a short call.</p></div>
-  <form class="form"><input required placeholder="Full name"><input required placeholder="Company name"><input required placeholder="Email address" type="email"><input placeholder="Country / city"><select required aria-label="Service"><option value="">What do you need?</option>${opts.map(o=>`<option>${o}</option>`).join('')}</select><input placeholder="Preferred call time and time zone"><textarea placeholder="Tell us about your business and what you need"></textarea><p class="form-consent" style="font-size:12px;opacity:.8;margin:2px 0 6px">By submitting, you agree to the LawBull <a href="/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a> and <a href="/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>.</p><button class="btn-primary" type="submit">Request a scoping call</button><div class="confirm">Request noted. This is a prototype; nothing was sent.</div></form></section>`;
+  <form class="form"><input required placeholder="Full name"><input required placeholder="Company name"><input required placeholder="Email address" type="email"><input placeholder="Country / city"><select required aria-label="Service"><option value="">What do you need?</option>${opts.map(o=>`<option>${o}</option>`).join('')}</select><input placeholder="Preferred call time and time zone"><textarea placeholder="Tell us about your business and what you need"></textarea><p class="form-consent" style="font-size:12px;opacity:.8;margin:2px 0 6px">By submitting, you agree to the LawBull <a href="/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a> and <a href="/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>.</p><button class="btn-primary" type="submit">Request a scoping call</button><div class="confirm"></div></form></section>`;
 }
 function modelsHtml(){
   const m=[["Per project","A defined scope with a fixed deliverable, such as an entity set-up or a transfer pricing study."],["Monthly retainer","Ongoing accounting, payroll and compliance on a steady monthly scope."],["Dedicated team","A named team that works as an extension of your finance or legal function."],["White-label for firms","Back-office work for foreign accounting and law firms, delivered under your name."]];
