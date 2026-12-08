@@ -666,7 +666,7 @@ html{scroll-padding-top:112px}
 <div class="tabbar"><div class="tabbar-in">
   <button type="button" class="tabnav prev" aria-hidden="true" tabindex="-1">&#8249;</button>
   <div class="tabs" id="tabs">
-    <a href="#/drafting">Drafting</a><a href="#/consultation">Consultation</a><a href="#/registration">Registration</a>
+    <a href="#/" class="homeTab" aria-label="Go to LawBull home page">Home</a><a href="#/drafting">Drafting</a><a href="#/consultation">Consultation</a><a href="#/registration">Registration</a>
     <a href="#/tax">Tax &amp; Compliance</a><a href="#/notices">Notices</a><a href="#/affidavit">Affidavit</a>
     <a href="#/egov">eGov</a><a href="#/vehicle">Vehicle &amp; Challan</a><a href="#/global" class="globTab">LawBull Global</a><a href="#/advisory">Advisory</a><a href="#/software">Finance Software</a><a href="#/ai">LawBull AI</a><a href="#/services">All services</a><a href="#/tools">Calculators</a><a href="#/blog">Blog</a><a href="#/about">About</a><a href="#/join" class="joinTab">Join Us</a>
   </div>
@@ -1654,19 +1654,7 @@ function home(){
   <section style="padding-top:0">${swBar()}</section>
   <section style="padding-top:0">${quickCards()}</section>
   <section style="padding-top:0"><div class="sec-head"><h2 style="font-size:24px">Top services</h2><p>The requests we get most often</p></div><div class="svcgrid">${svc}</div></section>
-  <section class="service-directory" aria-labelledby="service-directory-title" style="padding-top:0">
-    <div class="sec-head"><h2 id="service-directory-title" style="font-size:24px">Browse all services</h2><p>Explore LawBull's legal, tax, finance and compliance service information.</p></div>
-    <div class="svcgrid">
-      <a class="svctile" href="/services/legal-document-drafting/"><span class="badge">Legal</span><h4>Legal document drafting</h4><span class="note">Agreements, contracts, rent documents and business drafts</span></a>
-      <a class="svctile" href="/services/legal-notice-drafting/"><span class="badge">Legal</span><h4>Legal notice drafting</h4><span class="note">Notice preparation, replies and dispute correspondence</span></a>
-      <a class="svctile" href="/services/business-registration/"><span class="badge">Business</span><h4>Business registration</h4><span class="note">Company, LLP and startup compliance information</span></a>
-      <a class="svctile" href="/services/tax-compliance/"><span class="badge">Tax</span><h4>Income tax and GST</h4><span class="note">Tax return, GST and compliance support</span></a>
-      <a class="svctile" href="/services/financial-advisory/"><span class="badge">Finance</span><h4>Financial advisory</h4><span class="note">Business finance planning and reporting support</span></a>
-      <a class="svctile" href="/services/vehicle-challan-assistance/"><span class="badge">Vehicle</span><h4>Traffic e-Challan assistance</h4><span class="note">Challan status, payment records and assistance routes</span></a>
-      <a class="svctile" href="/services/e-stamp-agreement/"><span class="badge">Documents</span><h4>E-stamping and agreements</h4><span class="note">Agreement preparation and e-stamp guidance</span></a>
-      <a class="svctile" href="/services/finance-software/"><span class="badge">Software</span><h4>Finance software</h4><span class="note">Invoicing, expenses and business workflows</span></a>
-    </div>
-  </section>
+
   <section style="padding-top:0" aria-labelledby="how-lawbull-works"><div class="sec-head"><h2 id="how-lawbull-works">How an enquiry works</h2><p>Know what happens before you commit.</p></div><div class="cases"><div class="case"><h3>1. Choose a service</h3><p>Review the service information and select the area that matches your requirement.</p></div><div class="case"><h3>2. Share the details</h3><p>Send an enquiry with the basic facts and documents needed to understand the request.</p></div><div class="case"><h3>3. Confirm before proceeding</h3><p>Confirm the professional, scope, fees, deliverables and expected timeline before engagement.</p></div></div></section><section style="padding-top:0"><div class="promoband">${promos}</div></section>
   
   <section style="padding-top:0"><div class="sec-head"><h2>Our products.</h2><p></p></div><div class="prodgrid">${products}</div></section>
@@ -1684,7 +1672,20 @@ function home(){
   <section style="padding-top:0"><div class="sec-head"><h2 style="font-size:24px">Frequently asked</h2><p></p></div><div class="faq">${faqs}</div></section>
   <section style="padding-top:0"><div class="sec-head"><h2>Open a file with LawBull.</h2><p></p></div>
   <p style="max-width:520px;margin-bottom:18px">Tell us what you need. The LawBull team will review your enquiry and contact you about service scope, availability and next steps.</p>
-  <a class="btn-primary" href="#/consult">Request a consultation</a></section>`;
+  <a class="btn-primary" href="#/consult">Request a consultation</a></section>
+  <section class="service-directory" aria-labelledby="service-directory-title" style="padding-top:0">
+    <div class="sec-head"><h2 id="service-directory-title" style="font-size:24px">Browse all services</h2><p>Explore LawBull's legal, tax, finance and compliance service information.</p></div>
+    <div class="svcgrid">
+      <a class="svctile" href="/services/legal-document-drafting/"><span class="badge">Legal</span><h4>Legal document drafting</h4><span class="note">Agreements, contracts, rent documents and business drafts</span></a>
+      <a class="svctile" href="/services/legal-notice-drafting/"><span class="badge">Legal</span><h4>Legal notice drafting</h4><span class="note">Notice preparation, replies and dispute correspondence</span></a>
+      <a class="svctile" href="/services/business-registration/"><span class="badge">Business</span><h4>Business registration</h4><span class="note">Company, LLP and startup compliance information</span></a>
+      <a class="svctile" href="/services/tax-compliance/"><span class="badge">Tax</span><h4>Income tax and GST</h4><span class="note">Tax return, GST and compliance support</span></a>
+      <a class="svctile" href="/services/financial-advisory/"><span class="badge">Finance</span><h4>Financial advisory</h4><span class="note">Business finance planning and reporting support</span></a>
+      <a class="svctile" href="/services/vehicle-challan-assistance/"><span class="badge">Vehicle</span><h4>Traffic e-Challan assistance</h4><span class="note">Challan status, payment records and assistance routes</span></a>
+      <a class="svctile" href="/services/e-stamp-agreement/"><span class="badge">Documents</span><h4>E-stamping and agreements</h4><span class="note">Agreement preparation and e-stamp guidance</span></a>
+      <a class="svctile" href="/services/finance-software/"><span class="badge">Software</span><h4>Finance software</h4><span class="note">Invoicing, expenses and business workflows</span></a>
+    </div>
+  </section>`;
 }
 
 function segPage(id){
