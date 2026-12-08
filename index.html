@@ -23,9 +23,6 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"LawBull Financials","legalName":"LAWBULL PRIVATE LIMITED","url":"https://www.lawbull.in/","logo":"https://www.lawbull.in/assets/brand/logo-square.png","description":"India-focused intermediary platform for legal, finance, tax, compliance and e-government service discovery, connecting users with independent professionals and AI-assisted tools.","areaServed":{"@type":"Country","name":"India"},"sameAs":[],"foundingDate":"2026-06-29","email":"lawbull1109@gmail.com","identifier":[{"@type":"PropertyValue","propertyID":"CIN","value":"U70200UP2026PTC249470"},{"@type":"PropertyValue","propertyID":"GSTIN","value":"09AAGCL9570M1ZP"}],"address":{"@type":"PostalAddress","addressLocality":"Noida","addressRegion":"Uttar Pradesh","addressCountry":"IN"},"contactPoint":{"@type":"ContactPoint","contactType":"customer service","email":"lawbull1109@gmail.com","areaServed":"IN","availableLanguage":["en","hi"],"telephone":"+91-9151670445","hoursAvailable":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"10:00","closes":"19:00"}},"founder":{"@type":"Person","name":"Anurag Rai"},"telephone":"+91-9151670445","taxID":"09AAGCL9570M1ZP"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"LawBull Financials","url":"https://www.lawbull.in/","inLanguage":"en-IN"}</script>
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png"><link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#14141a">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{
   --ink:#140a2e;--ink2:#1e1145;--ink3:#281759;--paper:#f4eeff;--seal:#ff2e93;--sealbright:#ff5cad;
@@ -1574,15 +1571,7 @@ const BLOG = [
 ];
 const app = document.getElementById('app');
 
-function seal(){return `<div class="seal-wrap"><svg class="seal" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
-<circle cx="120" cy="120" r="110" fill="none" stroke="#ff2e93" stroke-width="3"/>
-<circle cx="120" cy="120" r="96" fill="none" stroke="#ff2e93" stroke-width="1.4"/>
-<path id="tp" fill="none" d="M 120 24 A 96 96 0 1 1 119.9 24"/>
-<text font-family="IBM Plex Sans" font-size="11.5" fill="#e0147f" letter-spacing="3"><textPath href="#tp" startOffset="2%">LAWBULL FINANCIALS &#8226; LEGAL &#8226; FINANCE &#8226; COMPLIANCE &#8226;</textPath></text>
-<line x1="55" y1="120" x2="185" y2="120" stroke="#ff2e93" stroke-width="1"/>
-<text x="120" y="112" text-anchor="middle" font-family="Fraunces" font-size="28" fill="#e0147f" font-weight="600">VERIFIED</text>
-<text x="120" y="140" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#ff2e93" letter-spacing="2">EST. 2019 &#183; PAN INDIA</text>
-</svg></div>`}
+function seal(){return `<div class="seal-wrap"><div class="factcard"><div class="fc-h">LawBull at a glance</div><dl><div><dt>Company</dt><dd>LAWBULL PRIVATE LIMITED</dd></div><div><dt>CIN</dt><dd>U70200UP2026PTC249470</dd></div><div><dt>GSTIN</dt><dd>09AAGCL9570M1ZP</dd></div><div><dt>Registered office</dt><dd>Noida, Uttar Pradesh</dd></div><div><dt>Hours</dt><dd>Monday to Saturday, 10 AM to 7 PM</dd></div></dl><p class="fc-n">Regulated work is carried out and signed by independent chartered accountants, company secretaries and advocates.</p><a class="fc-l" href="/about/">About LawBull &rarr;</a></div></div>`}
 
 function blogCard(b){return `<a class="bcard" href="#/blog/${b.slug}"><span class="cat">${b.cat}</span><h3>${b.title}</h3><p>${b.excerpt}</p><span class="meta">${b.date} &middot; By ${b.author||'LawBull Editorial'}</span></a>`}
 
@@ -1641,7 +1630,7 @@ function home(){
     <ul>${p.feats.map(f=>`<li>${f}</li>`).join('')}</ul><a class="btn-primary" href="#/${p.href}">${p.cta}</a></div>`).join('');
   return `
   <header class="hero">
-    <div><span class="file-no">File No. LB-2026 &middot; Open Matter</span>
+    <div><span class="file-no">Legal &middot; Tax &middot; Compliance &middot; Finance</span>
     <h1>Every matter,<br>handled like it's <em>on the record.</em></h1>
     <p class="lead">Legal, financial, compliance and eGov services for individuals and businesses across India — one file, one team, tracked from first call to closed matter.</p>
     <div class="actions"><a class="btn-primary" href="#/consult">Talk to an expert</a><a class="btn-ghost" href="#/blog">Read the blog</a></div></div>
@@ -3092,6 +3081,81 @@ initializeAuth().catch(error=>console.error('LawBull authentication initializati
 </script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
+
+<style id="lb-minimal">
+/* Minimal theme (Dec 2026): Arial everywhere, full-width layout, one navy accent. Loaded last so it wins. */
+:root{--serif:Arial,Helvetica,sans-serif !important;--sans:Arial,Helvetica,sans-serif !important;
+--ink:#ffffff !important;--ink2:#ffffff !important;--ink3:#f6f7f9 !important;--paper:#ffffff !important;
+--seal:#0b3b66 !important;--sealbright:#082c4d !important;--brass:#0b3b66 !important;--brasslight:#0b3b66 !important;
+--hd:#111827 !important;--line-dark:#e5e7eb !important;--line-light:#d1d5db !important;--ink-soft:#4b5563 !important;--paper-soft:#6b7280 !important;color-scheme:light}
+body,body *{font-family:Arial,Helvetica,sans-serif !important}
+body{background:#fff !important;color:#111827 !important}
+h1,h2,h3,h4{font-weight:700 !important;letter-spacing:-.01em}
+h1 em,h2 em{font-style:normal !important;color:#0b3b66 !important}
+/* Full-width layout */
+.wrap,.nav-row,.nav .nav-row,.tabbar-in{max-width:none !important;padding-left:clamp(16px,4vw,64px) !important;padding-right:clamp(16px,4vw,64px) !important}
+footer{max-width:none !important;padding-left:clamp(16px,4vw,64px) !important;padding-right:clamp(16px,4vw,64px) !important;background:#f6f7f9 !important;border-top:1px solid #e5e7eb !important}
+.tabbar-in::before{left:clamp(16px,4vw,64px) !important}.tabbar-in::after{right:clamp(16px,4vw,64px) !important}
+@media(min-width:901px){.hero{grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr) !important;gap:clamp(24px,5vw,96px) !important}}
+@media(max-width:900px){.seal-wrap{justify-content:flex-start !important}.factcard{max-width:none}.factcard dl div{grid-template-columns:110px 1fr}}
+.hero h1{font-size:clamp(34px,4.2vw,60px) !important;line-height:1.08 !important}
+.lead{max-width:720px !important;font-size:17px !important;color:#374151 !important}
+/* Header */
+.nav{background:#fff !important;border-bottom:1px solid #e5e7eb !important;box-shadow:none !important}
+.nav .book,.book{border:1px solid #0b3b66 !important;color:#0b3b66 !important;background:#fff !important;border-radius:6px !important}
+.nav .book:hover,.book:hover{background:#0b3b66 !important;color:#fff !important}
+.modesw{background:#f3f4f6 !important;border-radius:6px !important}
+.modesw a{color:#374151 !important;border-radius:4px !important}
+.modesw a.on,.modesw a[data-m="global"].on{background:#0b3b66 !important;color:#fff !important}
+.nav .tabs a.on::after,.nav .tabs a.globTab.on::after{background:#0b3b66 !important}
+.nav .tabs a:hover::after{background:#d1d5db !important}
+.nav .tabs a.globTab{color:#0b3b66 !important}
+.nav .tabs a.joinTab{background:#0b3b66 !important;border-radius:6px !important}
+.nav .tabs a.joinTab:hover{background:#082c4d !important}
+/* Buttons and labels */
+.btn-primary{background:#0b3b66 !important;border-color:#0b3b66 !important;color:#fff !important;border-radius:6px !important;box-shadow:none !important}
+.btn-primary:hover{background:#082c4d !important}
+.btn-ghost{border:1px solid #d1d5db !important;color:#111827 !important;background:#fff !important;border-radius:6px !important}
+.btn-ghost:hover{border-color:#0b3b66 !important;color:#0b3b66 !important}
+.file-no{border:0 !important;padding:0 !important;background:none !important;color:#0b3b66 !important;font-size:12px !important;font-weight:700 !important;letter-spacing:.08em !important;text-transform:uppercase !important}
+/* Cards, tiles and pills */
+.svctile,.prod,.bcard,.value,.reglist a,.chat,.dircard,.calc,.swcard,.catpill,.promo{background:#fff !important;border:1px solid #e5e7eb !important;border-radius:8px !important;box-shadow:none !important}
+.svctile:hover,.bcard:hover,.reglist a:hover,.dircard:hover,.catpill:hover,.promo:hover{transform:none !important;box-shadow:none !important;border-color:#0b3b66 !important}
+.promo h4,.promo p,.promo a{color:#111827 !important}
+.svctile .badge,.dircard a,.cat,.prod .ptag{color:#0b3b66 !important;border-color:#e5e7eb !important}
+.dirnav a{background:#fff !important;border:1px solid #d1d5db !important;color:#374151 !important;border-radius:6px !important}
+/* Promo banners: flat, quiet panels */
+.fbar,.ebar,.swbar,.joinband{background:#f6f7f9 !important;border:1px solid #e5e7eb !important;border-radius:8px !important;box-shadow:none !important;color:#111827 !important}
+.fbar h3,.ebar h3,.swbar h3,.joinband h3{color:#111827 !important}
+.fbar p,.ebar p,.swbar p,.joinband p{color:#4b5563 !important}
+.fbtag,.swtag{background:#e8eef5 !important;color:#0b3b66 !important;border:0 !important;border-radius:4px !important}
+.fbchips a,.swchips a{background:#fff !important;border:1px solid #d1d5db !important;color:#374151 !important;border-radius:6px !important}
+.fbchips a:hover,.swchips a:hover{border-color:#0b3b66 !important;color:#0b3b66 !important}
+.fbbtn,.ebar .fbbtn{background:#0b3b66 !important;color:#fff !important;border-radius:6px !important;box-shadow:none !important;filter:none !important}
+.fbform select,.swq{border:1px solid #d1d5db !important;border-radius:6px !important;background:#fff !important;color:#111827 !important}
+.fblink{color:#0b3b66 !important}
+/* Company facts card (replaces the decorative seal) */
+.seal-wrap{justify-content:flex-end !important}
+.factcard{width:100%;max-width:460px;background:#f6f7f9;border:1px solid #e5e7eb;border-radius:8px;padding:24px 26px;color:#111827}
+.factcard .fc-h{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#0b3b66;margin-bottom:12px}
+.factcard dl{margin:0;display:grid;gap:10px}
+.factcard dl div{display:grid;grid-template-columns:130px 1fr;gap:12px;border-bottom:1px solid #e5e7eb;padding-bottom:10px}
+.factcard dt{color:#6b7280;font-size:13px}
+.factcard dd{margin:0;font-size:14px;font-weight:700;color:#111827;word-break:break-word}
+.factcard .fc-n{font-size:13.5px;color:#4b5563;margin:14px 0 10px;line-height:1.6}
+.factcard .fc-l{font-size:14px;font-weight:700;color:#0b3b66}
+/* Remaining accent uses from the earlier light theme */
+.hero h1 em,.counters b{color:#0b3b66 !important;-webkit-text-fill-color:#0b3b66 !important}
+.chipbar .sbtn,.lcard button,.how b,.step b,.desk p b,.advtabs button.on{background:#0b3b66 !important;color:#fff !important}
+.lcard{border:1px solid #e5e7eb !important;border-left:1px solid #e5e7eb !important;border-radius:8px !important;box-shadow:none !important}
+.stage,.jcard,.advcard{border-top-color:#0b3b66 !important}
+.swcard{border-left-color:#0b3b66 !important}
+.tabs a:hover,.tabs a.on{border-color:#0b3b66 !important}
+.tabnav:hover{border-color:#0b3b66 !important}
+:focus-visible{outline:2px solid #0b3b66 !important;outline-offset:3px}
+/* Floating assistant button */
+#lb-launch{background:#0b3b66 !important;box-shadow:0 4px 14px rgba(0,0,0,.15) !important;animation:none !important}
+</style>
 </body></html>
 
 
