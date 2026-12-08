@@ -1,90 +1,69 @@
-# LawBull AI agent handoff — 8 December 2026
+# LawBull AI agent handoff — 8 December 2026 (verified refresh)
 
-This file is the shared operating brief for Claude Code, Codex, GitHub Copilot, ChatGPT-assisted coding, and other repository agents. Read it at the start of each session and refresh it from GitHub before acting. GitHub is the source of truth; this file is a working status snapshot, not permission to bypass repository governance.
+This is the shared operating brief for Claude Code, Codex, GitHub Copilot, ChatGPT-assisted coding and other repository agents. Read it at the start of each session and refresh GitHub, Vercel and Supabase before acting. GitHub issue #22 is the master ERP tracker. This file is a status snapshot, not permission to bypass owner approval.
 
-## Production architecture and current state
+## Verified production state
 
-- Public website: https://www.lawbull.in (static website repository: `anuragrai1109/lawbull.in`).
-- Public-site alias status: `www.lawbull.in` and apex `lawbull.in` currently map to deployment `dpl_CiYiBYUrJbTBAsW4CiArUjMmPRde` (main commit `cc26f7c`, GA4 consent implementation). Latest mainline production deployment `dpl_DCh3dGjZnMiyLFqKV645FgA3SWb1` (commit `a0d4ea8`) is READY but has no custom-domain alias. It includes PR #35 statutory/tax content that still needs CA/advocate review; do not promote it to the public domain before that review.
-- Staff CRM/ERP frontend: https://erp.lawbull.in (repository: `anuragrai1109/lawbull-financials`).
-- ERP API: https://api-erp.lawbull.in.
-- Active production Supabase project: `tsyqqzakgpnpjjtaeajq` (project name: LawBull; region ap-south-1). The live ERP API is connected to this project.
-- Separate project `trmyghyompbjppcsjnsh` (LawBull ERP) is NOT the target for new work. **Do not restore, delete, migrate or redirect the separate Supabase project `trmyghyompbjppcsjnsh`. If an unintended restore completes, pause it promptly to return it to INACTIVE; never connect it to production.** An earlier restore request was interrupted; check its actual state and keep it inactive. Never change production connection strings to point to it.
-- Latest verified ERP frontend and backend production deployments are READY on main commit `20f037bed129c98373c233024d20d3230c8ed9e5`. Frontend deployment `dpl_89WrJPQ7hwKkPbpCcM1DYeAwfoqS`; backend deployment `dpl_8dg582CLVTN8nctvoPdVmwWv6LDj`.
-- Vercel deployment quota was previously blocking deployments. It now appears available: both frontend and backend have fresh READY production deployments. Do not claim a quota number; verify with an actual deployment when required.
-- Custom domains `erp.lawbull.in` and `api-erp.lawbull.in` are currently aliased to mainline production, but Vercel domain records still contain Git branch pin `feature/lawbull-erp19-supabase-build`. This is a known configuration hazard. Do not push to that obsolete branch. Clear the domain Git Branch setting in Vercel Dashboard (Project → Settings → Domains) and confirm it is production/unpinned.
+### Public website
+- URL: https://www.lawbull.in
+- Latest production deployment: READY, main commit `660aaa0899c6f7a019b9a8d6cd6976a88f771612` (PR #55).
+- Alias `www.lawbull.in` is attached to the latest READY deployment.
+- Homepage PR #53 merged at 08:27 UTC on 8 Dec; merge commit `9b9a21fe55e1b9a2b778fbaff90484fb527d2516`. It adds a visible Home navigation link and moves the existing “Browse all services” directory to the end of the homepage. Latest main production deployment is later than this merge.
+- SEO crawl evidence: 33/33 checked URLs returned HTTP 200 and were indexable. Use current GA4/GSC evidence only; do not invent traffic, rankings, enquiries or conversions.
+- Analytics source includes GA4 `G-PP43L664V9` and GTM `GTM-NLFX6K4H` with consent gating. GTM publication, real consented `generate_lead`/`sign_up` delivery, key-event configuration and current Search Console reporting remain verification tasks.
 
-## Work already completed — do not duplicate
+### ERP / CRM
+- Staff workspace: https://erp.lawbull.in/
+- API: https://api-erp.lawbull.in/
+- Latest ERP frontend production deployment: `dpl_2YyncDJxPvVWseAYdaiiZ6D1wu2V`, READY on `main`, commit `ebaed133e6ef6c008974ccab9a03bfac9b69ad2d`; alias `erp.lawbull.in` is attached.
+- Latest ERP backend production deployment: `dpl_6qsCMBNZbmoJ7ANyjGgFqwde1bCo`, READY on `main`, same commit; alias `api-erp.lawbull.in` is attached.
+- Backend health previously returned HTTP 200 with database connected; unauthenticated protected API routes returned 401. Vercel runtime error/fatal log query for the latest 60-minute window returned no entries. This is not a substitute for authenticated browser/API QA.
+- Active production Supabase project: `tsyqqzakgpnpjjtaeajq` (LawBull, ap-south-1). Separate project `trmyghyompbjppcsjnsh` (LawBull ERP) is intentionally INACTIVE. Never restore, delete, migrate, redirect or connect production to it.
+- Live snapshot recorded in tracker: 2 CRM leads, 1 quotation, 0 invoices, 0 payments and 0 employee records. Do not create fake production data.
+- RLS is enabled on all 62 ERP tables and all 16 public tables in the active project.
+- ERP implementation inventory: 20/50 modules implemented; 30 remain planned. Do not label the product complete.
 
-- ERP CRM growth automation PR #37 merged; migration applied to active production Supabase; lead notification/outbox and follow-up cron objects verified. Hook smoke test returned HTTP 200. Email delivery remains blocked by missing provider configuration.
-- ERP Management Control Centre PR #38 merged; migration applied; management access is read-only. Do not assign staff to management until HR/payroll visibility is reviewed.
-- ERP RLS is enabled on all 62/62 `erp` tables and 16/16 `public` tables in active project `tsyqq...`. Continue testing policy behavior, not just RLS flags.
-- Old ERP PR #29 and website PR #6 were closed as superseded. Do not revive stale feature branches or merge code that predates main.
-- Website analytics base implementation is on main (GA4 `G-PP43L664V9`, GTM `GTM-NLFX6K4H`); do not reintroduce duplicate/obsolete inline GA loaders.
-- Homepage redirect sends the public homepage to the original staff ERP while preserving customer hash-login routes.
+## Supabase security changes and remaining findings
 
-## Priority queue — work in this order
+- On 8 Dec, revoked `TRUNCATE`, `REFERENCES`, `TRIGGER`, and `MAINTAIN` from `anon` and `authenticated` on all existing public tables. Post-change verification returned zero such grants across all 16 public tables.
+- Migrations recorded: `20261208090212_revoke_non_runtime_public_table_privileges` and `20261208090213_revoke_non_runtime_public_table_default_privileges`.
+- PostgreSQL default privileges for objects created by role `postgres` in schema `public` were tightened. The `supabase_admin` default ACL still includes broad grants to `anon`/`authenticated`; current DB role cannot change that ACL. Review with a DBA/authorized role before future public tables are created by `supabase_admin`.
+- Security Advisor still reports: leaked-password protection disabled; four authenticated-callable SECURITY DEFINER helpers (`erp_storage_allowed`, `is_lawbull_owner`, `is_lawbull_sales`, `is_lawbull_staff`); 16 public tables visible in GraphQL to authenticated users; and multiple permissive RLS policies.
+- The four helper functions are used by current RLS/storage rules and have `auth.uid()` checks. Do not revoke EXECUTE, switch to SECURITY INVOKER, or move them without dependency analysis and tests.
+- GraphQL visibility is not proof of unrestricted row access: RLS is enabled. Review each table's need for authenticated SELECT/GraphQL exposure, then test owner/staff/sales/customer and cross-organization access before changing grants.
+- Multiple permissive policies may be intentional for combined role/permission pathways. Do not remove or consolidate without proving behavior.
+- Leaked-password protection requires an authorized Supabase Auth configuration change; the current connected Supabase tools do not expose the Auth dashboard setting.
 
-### P0 — production reliability and CRM
-1. Run real authenticated owner sign-in and verify `/api/v1/me`, organization membership, CRM leads, permissions and owner dashboard in a browser. Do not use an account/password unless explicitly supplied for this test; never log credentials.
-2. Complete customer login/password recovery and ensure website enquiry/customer signup creates exactly one CRM lead. Distinguish staff ERP authentication from public customer authentication.
-3. Run end-to-end website enquiry → lead → assignment → follow-up → quote → invoice → payment-record QA, including duplicate submission, retries and role boundaries. Do not create fake production records; use approved test tenant/data or staging.
-4. Run two-organization tenant-isolation tests and role tests for owner/admin/management/staff/sales/customer, including storage, views, RPCs and realtime channels.
-5. Document backup/restore and rollback procedures; run a non-production restore drill before claiming recoverability.
-6. Clear the Vercel domain Git branch pins and verify the two custom domains remain on production mainline.
+## P0 release blockers
 
-### P1 — integrations and feature completeness
-1. Configure a verified transactional email provider (`RESEND_API_KEY` or approved alternative and verified `MAIL_FROM`) before enabling queued email delivery.
-2. Select and configure SMS/WhatsApp provider and India DLT-compliant sender/templates before enabling mobile OTP or messaging.
-3. Integrate payment gateway, e-Stamp/e-Sign, challan and calling vendor only after business selects providers and supplies sandbox/production credentials.
-4. Build remaining ERP modules in dependency order. Current API inventory reports 20 implemented modules of 50; 30 are planned. Do not mark planned modules complete based only on navigation/UI stubs.
-5. Management role currently inherits auditor read permissions including HR/payroll; review and narrow sensitive-data access before assigning users.
+1. Clear the persistent Vercel Git Branch override `feature/lawbull-erp19-supabase-build` from both `erp.lawbull.in` and `api-erp.lawbull.in` in each Vercel project's Settings → Domains. Alias assignment is verified, but the domain records still retain the obsolete branch override.
+2. Enable Supabase Auth leaked-password protection in the project dashboard.
+3. Complete authenticated owner/API verification for `/api/v1/me`, organization membership, permissions and management dashboard; test role boundaries for owner/admin/management/staff/sales/customer.
+4. Complete an approved test-tenant end-to-end workflow: website enquiry → dedupe → lead assignment → follow-up/activity → quote → invoice → payment reconciliation. Do not insert test data into production.
+5. Complete two-organization tenant-isolation tests for SELECT/INSERT/UPDATE/DELETE, storage, views, RPCs and realtime.
+6. Run fresh authenticated 500-free runtime verification, backup/restore drill, rollback rehearsal, and desktop/mobile QA.
+7. Review the `supabase_admin` default ACL with an authorized DBA before creating new exposed public tables.
 
-### P1 — website SEO, conversion and trust
-1. Review open website PRs #35 and #43 for legal/tax accuracy. They require CA/advocate review and confirmation of Terms of Service/company particulars; do not merge statutory claims without that review.
-2. PR #37 contains useful trust/copy cleanup but overlaps the newer analytics implementation. Rebase/split it and preserve the mainline consent-gated analytics/event implementation; do not merge its obsolete GA loader.
-3. PR #34 customer email/mobile OTP is blocked on production email template and SMS provider/DLT setup; do not enable mobile OTP prematurely.
-4. PR #9 calling integration requires selected calling vendor and webhook secret. Its old Vercel 402 note is stale; quota now appears available.
-5. PR #44 Speed Insights is a bot-generated draft. Validate implementation against current Vercel docs and the static-site project before merging; do not assume a hand-written queue script is the supported integration.
-6. Use GA4/GSC evidence only. Current Search Console sample (3–7 Dec 2026) had zero clicks/impressions; do not invent traffic, ranking, leads or conversion results. Verify consent, events, key-event setup and tag publication.
+## P1 feature and integration work
 
-## Integration and environment constraints
+- API inventory currently reports 20/50 modules; build the remaining 30 in dependency order and update the tracker with test evidence.
+- Email provider is not configured; queued email delivery must not be described as sent.
+- SMS/WhatsApp, payment gateway, e-Stamp/e-Sign, challan and calling vendors/credentials are not approved/configured. Do not enable live integrations before business approval and provider setup.
+- Management role inherits auditor permissions that may expose HR/payroll data. Review and narrow before assigning management users.
+- Odoo integration remains deferred; do not introduce an Odoo dependency without explicit approval.
 
-- No email provider is configured; one quotation email was observed waiting in the outbox. Do not claim messages were sent.
-- SMS/WhatsApp, payment, e-Stamp/e-Sign, challan and calling provider credentials are not configured/approved.
-- Odoo integration remains deferred; do not add Odoo dependency without an explicit change request.
-- GA4/GSC are connected for reporting, but GTM tag configuration/publication and a real consented enquiry/signup validation remain outstanding.
-- Leaked-password protection remains disabled in Supabase Auth and needs an owner-approved dashboard change.
-- Never expose service-role keys, JWT secrets, webhook secrets, customer PII, or production credentials in code, PRs, logs, issues, agent prompts, or chat.
+## Analytics and SEO
 
-## Agent workflow and reporting rules
+- Preserve consent-gated analytics. Avoid duplicate inline GA loaders and duplicate page_view events.
+- Confirm GTM container publication and the Google tag/GA4 event mapping before claiming tracking is live. Validate a real consented enquiry and signup without using fake customer data.
+- `generate_lead` key-event setup and Search Console reporting remain outstanding in the last verified snapshot. Check GA4 Admin/Realtime and GSC directly; do not invent metrics.
+- Legal/tax/statutory service copy and company particulars require CA/advocate and owner review before publication.
 
-- Follow `CONTRIBUTING.md`, `docs/DEVELOPMENT_ACCESS.md`, and the repo's existing governance. Use a dedicated branch and PR; never write directly to `main`.
-- Anurag (@anuragrai1109) remains the final reviewer/production approver. Do not bypass required human review, legal review, billing consent, or provider selection.
-- Before coding, inspect current main, open PRs, CI status, migrations and recent commits. Coordinate agents by assigning non-overlapping files/tasks and use separate branches.
-- Run relevant tests/builds and include exact commands/results. Separate verified facts, assumptions, and blockers.
-- Never mark an issue complete until its acceptance criteria are demonstrated in a real test. Update the GitHub tracker and this handoff after each material change.
-- Do not make destructive database/schema/domain changes without a migration/rollback plan and explicit approval.
-- If a previous agent has already completed an item, verify it and report it rather than duplicating the work.
+## Agent workflow and safety
 
-## Current deployment/verification commands
-
-- Frontend: `https://erp.lawbull.in/`
-- API health: `https://api-erp.lawbull.in/health`
-- Module inventory: `https://api-erp.lawbull.in/api/v1/modules`
-- Unauthenticated management endpoint should return 401: `/api/v1/admin/management-overview`.
-- Unauthenticated CRM team endpoint should return 401: `/api/v1/crm/team`.
-
-
-## Public website release gate — updated 8 Dec 2026
-
-- The latest mainline public-site deployment is READY but not mapped to `www.lawbull.in`; the custom domain still serves the older PR #42 deployment. This is intentional until statutory/tax content in PR #35/#43 receives CA/advocate review.
-- PR #47 has a READY Vercel preview. It loads the actual Vercel Speed Insights SDK and preserves consent-gated GA4; do not promote it until a browser network test confirms the script request and a `/vitals` POST without query/hash data.
-- Vercel deployment quota is no longer blocking: fresh production deployments for the ERP frontend/backend and public site have succeeded. No exact remaining quota balance was retrieved.
-
-
-## SEO audit snapshot — 8 Dec 2026
-
-- Live crawl: 33/33 URLs returned HTTP 200 and are indexable. PR #49 resolves the 10 title-length findings, 3 description-length findings and the single homepage footer heading-order finding from the crawl.
-- Search Console final sample (30 Nov–6 Dec) returned three dates with 0 clicks and 0 impressions; the 28-day page report had no rows. GA4 (property 567783701) returned no organic sessions or key-event rows for 1–6 Dec.
-- GA4 Admin health is OK, Measurement ID `G-PP43L664V9`, enhanced measurement enabled; active key events: `purchase`, `close_convert_lead`, `qualify_lead`. `generate_lead` is not a key event. Property timezone is `America/Los_Angeles` and currency `USD`; owner review is required before changing these settings for India reporting.
+- Follow `CONTRIBUTING.md`, `docs/DEVELOPMENT_ACCESS.md`, and repository governance. Use dedicated branches and PRs; never write directly to main.
+- Anurag (@anuragrai1109) is final reviewer/production approver. Do not merge PRs, deploy production, change billing, or alter Auth/security/domain/database architecture without explicit approval.
+- Coordinate Claude Code, Codex, Copilot and ChatGPT-assisted work using separate branches and non-overlapping files. Refresh this handoff and issue #22 after material changes.
+- Never expose service-role keys, JWT secrets, webhook secrets, customer PII or production credentials in code, PRs, logs, issues, prompts or chat.
+- Run relevant tests/builds and report exact commands/results. Separate verified facts, assumptions and blockers. Never claim end-to-end completion without evidence.
+- Do not make destructive schema/data changes without a migration and rollback plan. Never restore or switch to the inactive Supabase ERP project.
