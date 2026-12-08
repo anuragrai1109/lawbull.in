@@ -1,9 +1,10 @@
 create table if not exists public.profiles (
   id uuid primary key references auth.users(id) on delete cascade,
-  email text not null,
+  email text, -- null for customers who signed up with only a mobile number
   role text not null default 'customer' check (role in ('owner', 'staff', 'customer')),
   created_at timestamptz not null default now()
 );
+alter table public.profiles alter column email drop not null; -- ERP migration 0042
 
 create table if not exists public.enquiries (
   id uuid primary key default gen_random_uuid(),
