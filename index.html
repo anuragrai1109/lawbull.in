@@ -2078,7 +2078,7 @@ function setupAuthForms(){
     return (error&&error.message)||'Something went wrong. Please try again.';
   }
   function sendCode(){
-    if(mode==='email') return lbSupabase.auth.signInWithOtp({email:target,options:{shouldCreateUser:true,emailRedirectTo:location.origin+'/',data:{full_name:name.value.trim()||undefined,lawbull_account_type:'customer'}}});
+    if(mode==='email') return lbSupabase.auth.signInWithOtp({email:target,options:{shouldCreateUser:true,data:{full_name:name.value.trim()||undefined,lawbull_account_type:'customer'}}});
     return lbSupabase.auth.signInWithOtp({phone:target,options:{shouldCreateUser:true,data:{full_name:name.value.trim()||undefined,lawbull_account_type:'customer'}}});
   }
   async function finishLogin(){
