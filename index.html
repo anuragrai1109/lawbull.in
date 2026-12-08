@@ -2356,7 +2356,6 @@ async function recordWebsiteEvent(eventName, formId){
       page_path:(location.pathname+location.hash).slice(0,200),
       page_title:document.title.slice(0,200)
     };
-    if(formId) row.form_id=String(formId).slice(0,80);
     const {error}=await lbSupabase.from('website_events').insert(row);
     if(error) console.warn('LawBull BI event:',error.message);
   }catch(e){console.warn('LawBull BI event skipped:',e.message);}
