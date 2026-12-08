@@ -9,9 +9,17 @@
   const url=new URL(location.href);
   const base={
     session_id:sid,
-    page_path:(location.pathname+location.hash).slice(0,200),
+    // Static pages: the path only. In-page anchors (#faq, #lb-foot) are the same page, not a new one.
+    page_path:location.pathname.slice(0,200),
     page_title:document.title.slice(0,200)
   };
+  // First touch of this visit (same record the homepage keeps), so an enquiry made later on the
+  // homepage still carries the campaign and landing page the visitor arrived with.
+  try{if(!sessionStorage.getItem('lawbull_attr')){const a={};
+    ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','fbclid'].forEach(k=>{const v=url.searchParams.get(k);if(v)a[k]=v.slice(0,200);});
+    a['Landing page']=location.pathname.slice(0,200);
+    if(document.referrer&&!document.referrer.startsWith(location.origin))a['Referrer']=document.referrer.slice(0,300);
+    sessionStorage.setItem('lawbull_attr',JSON.stringify(a));}}catch(e){}
   const send=(event_name,extra={})=>{
     fetch(endpoint,{method:'POST',mode:'cors',keepalive:true,headers:{
       apikey:anon,Authorization:'Bearer '+anon,'Content-Type':'application/json',Prefer:'return=minimal'
