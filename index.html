@@ -23,9 +23,6 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"LawBull Financials","legalName":"LAWBULL PRIVATE LIMITED","url":"https://www.lawbull.in/","logo":"https://www.lawbull.in/assets/brand/logo-square.png","description":"India-focused intermediary platform for legal, finance, tax, compliance and e-government service discovery, connecting users with independent professionals and AI-assisted tools.","areaServed":{"@type":"Country","name":"India"},"sameAs":[],"foundingDate":"2026-06-29","email":"lawbull1109@gmail.com","identifier":[{"@type":"PropertyValue","propertyID":"CIN","value":"U70200UP2026PTC249470"},{"@type":"PropertyValue","propertyID":"GSTIN","value":"09AAGCL9570M1ZP"}],"address":{"@type":"PostalAddress","addressLocality":"Noida","addressRegion":"Uttar Pradesh","addressCountry":"IN"},"contactPoint":{"@type":"ContactPoint","contactType":"customer service","email":"lawbull1109@gmail.com","areaServed":"IN","availableLanguage":["en","hi"],"telephone":"+91-9151670445","hoursAvailable":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"10:00","closes":"19:00"}},"founder":{"@type":"Person","name":"Anurag Rai"},"telephone":"+91-9151670445","taxID":"09AAGCL9570M1ZP"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"LawBull Financials","url":"https://www.lawbull.in/","inLanguage":"en-IN"}</script>
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png"><link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#14141a">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#140a2e;--ink2:#1e1145;--ink3:#281759;--paper:#f4eeff;--seal:#ff2e93;--sealbright:#ff5cad;
@@ -285,7 +282,7 @@ body{color:#2a1f55;background:radial-gradient(900px 500px at 92% -8%,#ffd6ea 0%,
 @media(max-width:850px){.swbar{grid-template-columns:1fr;padding:22px}}
 .stages{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .stage{background:#fff;border:1px solid #e3d9ff;border-top:5px solid var(--sc);border-radius:14px;padding:22px;box-shadow:0 6px 18px #7c3aed12}
-.stage .sn{font-family:var(--serif);font-size:13px;color:var(--sc);font-weight:700;letter-spacing:1px}
+.stage .sn{font-family:var(--serif);font-size:13px;color:var(--sc);font-weight:700;letter-spacing:1px}@supports (color:color-mix(in srgb,red 50%,#000)){.sn{color:color-mix(in srgb,var(--sc) 64%,#000)}}
 .stage h3{font-size:21px;color:var(--hd);margin:4px 0 4px}
 .stage .sd{font-size:12.5px;margin:0 0 12px}
 .stage ul{list-style:none;margin:0;padding:0}
@@ -639,7 +636,8 @@ html{scroll-padding-top:112px}
 .tabnav:hover{color:#1f2937;border-color:#8a6a43}
 .tabnav.prev{left:calc(6% - 38px)}
 .tabnav.next{right:calc(6% - 38px)}
-@media (hover:hover) and (pointer:fine){.tabbar-in.can-left .tabnav.prev,.tabbar-in.can-right .tabnav.next{display:flex}}
+@media (hover:hover) and (pointer:fine){.tabbar-in.can-left .tabnav.prev,.tabbar-in.can-right .tabnav.next{display:flex}
+@media(max-width:600px){.tabnav{display:none!important}.form{grid-template-columns:minmax(0,1fr)}.form>*{min-width:0;max-width:100%;box-sizing:border-box}}}
 @media(max-width:600px){
   .nav .nav-row{gap:10px;padding:10px 4%}
   .nav .brand span{display:none}
@@ -656,7 +654,8 @@ html{scroll-padding-top:112px}
 <!-- Google Analytics 4: consent-gated, see /assets/analytics.js -->
 <script src="/assets/analytics.js" defer></script>
 <!-- Vercel Speed Insights: performance monitoring -->
-<script src="/assets/speed-insights.js" defer></script>
+<script>window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); }; window.si('beforeSend', function (event) { if (event && event.url) { try { var url = new URL(event.url, location.origin); event.url = url.origin + url.pathname; } catch (error) {} } return event; });</script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
 </head>
 <body>
 <nav class="nav"><div class="nav-row">
@@ -717,10 +716,10 @@ html{scroll-padding-top:112px}
 <footer>
   <div class="fgrid">
     <div><img src="/assets/brand/logo.png" alt="LawBull" width="150" height="98" loading="lazy" style="width:150px;height:auto;margin-bottom:12px;display:block">
-      <p style="font-size:12.5px;max-width:260px">One file number for legal, financial, compliance and vehicle matters — with LawBull AI on the first response and licensed professionals on every review.</p></div>
-    <div><h3>Company</h3><a href="#/about">About LawBull</a><a href="#/join/vendor">Join as Vendor</a><a href="#/join/franchise">Franchise Partner</a><a href="#/consult">Contact us</a><a href="#/blog">Blog</a><a href="/#/login">Client login</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms-of-service/">Terms of Service</a><a href="/refund-policy/">Refund Policy</a></div>
-    <div><h3>Services</h3><a href="#/challan">Pay Challan</a><a href="#/notices">Send Notice</a><a href="#/drafting">Draft a Document</a><a href="#/consultation">Consultation</a><a href="#/advisory">Finance &amp; Legal Advisory</a><a href="#/global">LawBull Global</a><a href="#/foreign">Foreign Companies</a><a href="#/exim">Import-Export</a><a href="#/more">More Services</a></div>
-    <div><h3>Resources</h3><a href="#/services">All services</a><a href="#/tools">Calculators &amp; lookups</a><a href="#/registration">Business Registration</a><a href="#/tax">Tax &amp; Compliance</a><a href="#/software">Finance Software</a><a href="#/affidavit">Affidavit &amp; Petition</a><a href="#/egov">eGov Services</a></div>
+      <p style="font-size:12.5px;max-width:260px">India-focused service enquiries for legal, financial, tax, compliance and vehicle matters. LawBull is an intermediary platform, not a law firm; independent professionals provide regulated advice where required.</p></div>
+    <div><h5>Company</h5><a href="#/about">About LawBull</a><a href="#/join/vendor">Join as Vendor</a><a href="#/join/franchise">Franchise Partner</a><a href="#/consult">Contact us</a><a href="#/blog">Blog</a><a href="/#/login">Client login</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms-of-service/">Terms of Service</a><a href="/refund-policy/">Refund Policy</a></div>
+    <div><h5>Services</h5><a href="/services/legal-document-drafting/">Legal document drafting</a><a href="/services/legal-notice-drafting/">Legal notice drafting</a><a href="/services/business-registration/">Business registration</a><a href="/services/tax-compliance/">Income tax &amp; GST compliance</a><a href="/services/financial-advisory/">Financial advisory</a><a href="/services/e-stamp-agreement/">E-stamp agreements</a><a href="/services/vehicle-challan-assistance/">Vehicle challan assistance</a><a href="/services/finance-software/">Finance software</a><a href="#/global">LawBull Global</a><a href="#/more">More Services</a></div>
+    <div><h5>Resources</h5><a href="#/services">All services</a><a href="#/tools">Calculators &amp; lookups</a><a href="#/registration">Business Registration</a><a href="#/tax">Tax &amp; Compliance</a><a href="#/software">Finance Software</a><a href="#/affidavit">Affidavit &amp; Petition</a><a href="#/egov">eGov Services</a></div>
   </div>
   <div class="fbottom"><span>© 2026 LawBull Financials — An intermediary connecting users with independent professionals and AI-assisted tools. Not a law firm.</span><span>Legal · Finance · Compliance</span></div>
   <div class="fbottom" style="font-size:12px;opacity:.85"><span>LawBull Financials is a brand of LAWBULL PRIVATE LIMITED · CIN U70200UP2026PTC249470 · GSTIN 09AAGCL9570M1ZP · <a href="mailto:lawbull1109@gmail.com">lawbull1109@gmail.com</a> · <a href="tel:+919151670445">+91 91516 70445</a> · Mon–Sat, 10 AM–7 PM</span></div>
@@ -731,7 +730,7 @@ html{scroll-padding-top:112px}
 <script>
 const SEG = {
   drafting:{tab:'#2979ff',title:"Legal Document Drafting",tag:"Drafting",
-    lead:"Rent agreements, NDAs, wills and business contracts, drafted by professionals and delivered as documents you can actually sign.",
+    lead:"Support with drafting requests for agreements, NDAs, wills and business contracts. Scope, review and execution requirements are confirmed for each matter.",
     offers:[["Agreements & contracts","NDAs, service agreements, partnership and vendor contracts drafted for your specific terms."],
       ["Rent & property drafts","Residential and commercial rent agreements, ready for e-stamp and e-sign."],
       ["Wills & succession","Plain-language wills and succession documents that hold up when they're needed."]],
@@ -745,35 +744,35 @@ const SEG = {
     faq:[["How fast can I get on a call?","Most consultations can be booked for the same day, subject to availability."],
       ["What happens after the call?","You get a written summary of what was discussed and any next steps."]]},
   registration:{tab:'#ff2e93',title:"Business Registration",tag:"Registration",
-    lead:"Company, GST, MSME, trademark and startup registrations — one intake, tracked through to the certificate.",
+    lead:"Company, GST, MSME, trademark and startup registration support. Requirements and timelines depend on the structure, documents and government processing.",
     offers:[["Company registration","Private limited, LLP or OPC incorporation with the right structure for how you'll operate."],
       ["GST & MSME registration","Registration handled with the documentation prepared correctly the first time."],
       ["Trademark & IP filing","Clearance search, filing and follow-through to registration."]],
     faq:[["How long does company registration take?","Typically 10–15 working days once documents are in order."],
       ["Do you handle registration for non-residents?","Yes, with the additional documentation that structure requires."]]},
   tax:{tab:'#ffb800',title:"Tax & Compliance",tag:"Tax & Compliance",
-    lead:"ITR filing, GST returns, ROC compliance and labour law filings, tracked on a calendar instead of chased at the deadline.",
+    lead:"ITR filing, GST returns, ROC compliance and labour-law filing support, with requirements confirmed for the relevant entity and period.",
     offers:[["Income tax filing","ITR filing for individuals and businesses, with deductions actually reviewed, not just entered."],
       ["GST & ROC compliance","Recurring filings tracked so nothing is missed across the financial year."],
       ["Labour & payroll compliance","PF, ESI and labour law filings kept current for growing teams."]],
     faq:[["What if I've already missed a filing deadline?","We assess the penalty exposure first, then file and set up a calendar so it doesn't repeat."],
       ["Can you review last year's filings for errors?","Yes, a compliance review can catch issues before they become notices."]]},
   notices:{tab:'#2979ff',title:"Legal Notices",tag:"Notices",
-    lead:"Cheque bounce, money recovery and consumer notices, drafted and sent by a professional — and replies handled with the same care.",
+    lead:"Assistance with cheque bounce, money recovery and consumer notice enquiries, with professional review where appropriate.",
     offers:[["Send a legal notice","A formal notice for money recovery, cheque bounce or a contractual breach."],
       ["Reply to a notice","A considered response instead of an emotional one, within the deadline you've been given."],
       ["Consumer complaints","Notices and complaints for defective goods or service failures."]],
     faq:[["How quickly can a notice be sent?","Straightforward notices can typically be drafted and dispatched within a day."],
       ["Does a legal notice guarantee payment?","No, but it formally puts the other party on record and is often the step that gets a response."]]},
   affidavit:{tab:'#ff2e93',title:"Affidavit & Petition",tag:"Affidavit & Petition",
-    lead:"Affidavits and petitions drafted to the format a court or authority will actually accept, notarised where required.",
+    lead:"Affidavit and petition drafting assistance, with format, stamp duty and attestation requirements checked for the relevant state and purpose.",
     offers:[["Affidavit drafting","Name change, address proof, income and other standard affidavits drafted correctly the first time."],
       ["Petition drafting","Petitions for consumer forums and other authorities, prepared with supporting documents in order."],
       ["Notarisation support","Guidance on notarisation and attestation requirements by state."]],
     faq:[["Can an affidavit be rejected for formatting?","Yes — stamp paper value, notarisation and wording requirements vary by state and purpose."],
       ["Do you handle urgent affidavits?","Same-day drafting is available for standard affidavit types."]]},
   egov:{tab:'#ffb800',title:"eGov Services",tag:"eGov",
-    lead:"e-Stamp, e-Sign and other government-linked filings, handled without navigating the portal yourself.",
+    lead:"Guidance and assistance with e-stamp, e-sign and government-linked filings, subject to state, document and portal availability.",
     offers:[["e-Stamp paper","State-wise e-stamp purchase for agreements and legal documents."],
       ["e-Sign documents","Legally valid digital signatures on any document you upload."],
       ["Government filings","Filings that route through state or central portals, tracked until confirmed."]],
@@ -979,7 +978,7 @@ function advisorySection(full){
 }
 function advisoryPage(){
   return `<section style="padding-top:30px">${advisorySection(true)}</section>
-  <section style="padding-top:0"><div class="sec-head"><h2 style="font-size:24px">Book an advisory session</h2><p>A specialist responds within one business day.</p></div>
+  <section style="padding-top:0"><div class="sec-head"><h2 style="font-size:24px">Book an advisory session</h2><p>The team will review your enquiry and contact you about availability and next steps.</p></div>
   <form class="form"><select required aria-label="Service"><option value="">Advisory type</option><option>Finance advisory</option><option>Legal advisory</option><option>Both finance and legal</option></select>
   <input required placeholder="Full name"><input required type="tel" placeholder="Mobile number"><input type="email" placeholder="Email address">
   <input placeholder="Company name & type"><input placeholder="Area (e.g. GST, contracts, funding)">
@@ -1155,7 +1154,7 @@ function consultItem(id,name,desc,topics){return {id:id,group:"Choose your exper
   fields:[["name","Your name",T],["phone","Mobile number",T],["topic","Topic",topics],["brief","Describe your situation briefly",A],["lang","Language",["English","Hindi"]],["date","Preferred date",D],["slot","Preferred time",TIMES],["mode","Mode",["Phone call","Video call"]]],
   html:v=>`<div class="brief"><h4>Case brief for the ${esc(name.replace('Talk to a ','').replace('Talk to an ','').replace('Talk to ',''))}</h4><dl><dt>Client</dt><dd>${esc(v.name)} &middot; ${esc(v.phone)}</dd><dt>Topic</dt><dd>${esc(v.topic)}</dd><dt>Situation</dt><dd>${esc(v.brief)}</dd><dt>Slot</dt><dd>${esc(v.date)} at ${esc(v.slot)} &middot; ${esc(v.mode)} &middot; ${esc(v.lang)}</dd></dl><p class="hint">After the session you receive a written summary of what was discussed and the next steps.</p></div>`};}
 WF.consultation = {
- title:"Book a consultation", sub:"Pick the expert, share a short brief and choose a slot. The expert reads your brief before the call.",
+ title:"Request a consultation", sub:"Pick the expert, share a short brief and choose a slot. The expert reads your brief before the call.",
  groups:["Choose your expert"],methods:null,addons:null,
  items:[
   consultItem("c-law","Talk to a lawyer","Civil, family, criminal, consumer, labour and property matters.",["Civil dispute","Family matter","Property","Consumer","Employment","Criminal","Other"]),
@@ -1287,7 +1286,7 @@ function fieldHtml(f){
     return `<div class="fld wide"><label>${l}</label><div class="chkrow">${t.slice(4).split(',').map(p=>{const [a,b]=p.split('|');return `<label class="chk"><input type="checkbox" ${cur.indexOf(a)>=0?'checked':''} onchange="wzChk('${k}','${a}',this.checked)"> ${b}</label>`}).join('')}</div></div>`;
   }
   if(Array.isArray(t)){
-    return `<div class="fld"><label>${l}${req}</label><select onchange="wzSet('${k}',this.value)"><option value="">Select</option>${t.map(o=>`<option ${WZ.v[k]===o?'selected':''}>${esc(o)}</option>`).join('')}</select></div>`;
+    return `<div class="fld"><label>${l}${req}</label><select aria-label="${esc(l)}" onchange="wzSet('${k}',this.value)"><option value="">Select</option>${t.map(o=>`<option ${WZ.v[k]===o?'selected':''}>${esc(o)}</option>`).join('')}</select></div>`;
   }
   if(t===A) return `<div class="fld wide"><label>${l}${req}</label><textarea oninput="wzSet('${k}',this.value)">${val}</textarea></div>`;
   const type=t===N?'number':(t===D?'date':'text');
@@ -1394,46 +1393,46 @@ SEG.egov.flow=[["Choose the service","e-Stamp, e-Sign, certificates and more."],
 SEG.challan.flow=[["Enter the vehicle details","Number and, if you have it, the challan number."],["We check the status","Online or court-linked."],["You pay or contest","With proof where you contest."],["We handle follow-up","Receipt or order shared."]];
 
 const EXPERTS = [
- {role:'Lawyer',name:'Talk to a Lawyer',exp:'25+ yrs experience · 500+ consultations',price:'₹499 / 20 min',spec:['Civil','Family','Criminal','Consumer','Labour']},
- {role:'Chartered Accountant',name:'Talk to a CA',exp:'7+ yrs experience · 100+ consultations',price:'₹50 / min',spec:['Taxation','GST','Audit','ITR','Advisory']},
- {role:'Company Secretary',name:'Talk to a CS',exp:'11+ yrs experience · 100+ consultations',price:'₹50 / min',spec:['Business Setup','Annual Filings','ROC','MCA']},
- {role:'IP Specialist',name:'Talk to an IP Lawyer',exp:'34+ yrs experience · 100+ consultations',price:'₹139 / 10 min',spec:['Trademark','Copyright','Patent']}
+ {role:'Lawyer',name:'Talk to a Lawyer',exp:'Civil, family, criminal, consumer, labour and property matters',price:'Fee confirmed before booking',spec:['Civil','Family','Criminal','Consumer','Labour']},
+ {role:'Chartered Accountant',name:'Talk to a CA',exp:'Taxation, GST, audit, ITR and business advisory',price:'Fee confirmed before booking',spec:['Taxation','GST','Audit','ITR','Advisory']},
+ {role:'Company Secretary',name:'Talk to a CS',exp:'Business setup, annual filings, ROC and MCA',price:'Fee confirmed before booking',spec:['Business Setup','Annual Filings','ROC','MCA']},
+ {role:'IP Specialist',name:'Talk to an IP Lawyer',exp:'Trademark, copyright and intellectual property',price:'Fee confirmed before booking',spec:['Trademark','Copyright','Patent']}
 ];
 const REGS = ["Company Registration","Trademark Registration","Startup India Registration","GST Registration","MSME Registration","ISO Certification"];
 ["Digital Signature (DSC)","FSSAI / Food Licence","Import Export Code (IEC)","Trade Licence","Shop & Establishment","Halal Certification","Director KYC & DIN","Company / LLP Closure"].forEach(x=>REGS.push(x));
-const COUNTERS = [["12,400+","Legal matters indexed"],["1,800+","Laws & acts recognised"],["9,600+","Agreements drafted"],["5,200+","Consultations delivered"],["21,000+","Users served across India"]];
+const COUNTERS = [];
 const FAQS = [
- ["How do I start a consultation with LawBull?","Share your requirement through the consultation form with your name, issue and preferred time — a specialist responds within one business day."],
- ["What kinds of matters does LawBull cover?","Property disputes, civil and criminal matters, business compliance, tax, contracts and vehicle challans, with a specialist for each area."],
- ["Do I need an account to use LawBull?","No account is required for a single request, but creating one lets you track matters and documents over time."],
- ["Is my information kept confidential?","Yes — consultations and documents are handled with the same confidentiality as any professional engagement."],
- ["Can I return to the same expert for a follow-up?","Yes, returning clients can request the same lawyer or specialist to keep continuity on a matter."],
- ["Are LawBull's professionals verified?","Every lawyer, CA and CS on the platform has their credentials and registration verified before they take a consultation."]
+ ["How do I contact LawBull?","Choose a service and submit an enquiry. The team will review it and contact you about scope, professional availability, fees and next steps."],
+ ["What kinds of matters does LawBull cover?","Property disputes, civil and criminal matters, business compliance, tax, contracts and vehicle challans. The exact scope depends on the service and professional engagement."],
+ ["Do I need an account to use LawBull?","No account is required to submit a general enquiry. Creating an account can help you view account-linked service records where available."],
+ ["How is my information handled?","Please review our Privacy Policy for details about the information we collect, how enquiries are processed and how to contact us about privacy requests."],
+ ["Can I request the same professional again?","You can tell us your preference. Continuity depends on the professional’s availability and the engagement agreed for the matter."],
+ ["How are professionals selected?","Where a service requires an independent professional, relevant qualifications and engagement details should be confirmed before the professional is appointed."]
 ];
 const CATS = ["NDA","Service Agreement","Rent Agreement","Business Agreement","Succession Planning","Will","Personal & Family","Divorce Consultation","Property & Assets","Employment Issues","Consumer Law","Licenses & Registration","Company Registration","IP Services","Business Conversion","Labour Compliance","Accounting & Tax","Send a Notice","Reply to a Notice","Affidavit Online"];
 const TOPSVC = [
- {tag:'Notices',title:'Send a Legal Notice',note:'Drafted and dispatched by tomorrow',price:'Trusted by 1,000+ users',href:'notices'},
- {tag:'Tax',title:'File Your ITR',note:'Start now, no last-minute rush',price:'Deductions reviewed, not just entered',href:'tax'},
- {tag:'eGov',title:'Buy an e-Stamp',note:'Delivered by tomorrow, any state',price:'Pan-India coverage',href:'egov'},
- {tag:'Registration',title:'Register a Pvt Ltd Company',note:'Incorporated in 10–15 days',price:'from ₹6,999',href:'registration'},
- {tag:'eGov',title:'e-Sign Any Document',note:'Legally valid, ready by tomorrow',price:'Trusted by 1,000+ users',href:'egov'},
- {tag:'Registration',title:'GST Registration',note:'GSTIN in about 5 working days',price:'from ₹2,999',href:'registration'},
- {tag:'Drafting',title:'Draft a Rent Agreement',note:'Delivered by tomorrow',price:'from ₹499',href:'drafting'},
- {tag:'Consultation',title:'Talk to a Lawyer',note:'Get on a call within 30 minutes',price:'₹499 / 20 min',href:'consultation'},
- {tag:'Challan',title:'Pay Your Challan',note:'Check and settle it in minutes',price:'Secure online payment',href:'challan'}
+ {tag:'Notices',title:'Legal notice assistance',note:'Preparation and dispatch depend on the matter',price:'Request a consultation',href:'notices'},
+ {tag:'Tax',title:'Income tax return support',note:'Requirements depend on income and filing status',price:'Confirm scope and fee',href:'tax'},
+ {tag:'eGov',title:'E-stamp assistance',note:'Availability and duty depend on state and document',price:'Confirm state availability',href:'egov'},
+ {tag:'Registration',title:'Private limited company',note:'Timeline depends on documents and government processing',price:'Request a quote',href:'registration'},
+ {tag:'eGov',title:'E-sign guidance',note:'Eligibility and provider availability vary',price:'Confirm requirements',href:'egov'},
+ {tag:'Registration',title:'GST registration',note:'Subject to eligibility and verification',price:'Request a quote',href:'registration'},
+ {tag:'Drafting',title:'Rent agreement drafting',note:'Scope and execution requirements vary',price:'Request a quote',href:'drafting'},
+ {tag:'Consultation',title:'Professional consultation',note:'Appointment subject to availability',price:'Fee confirmed before booking',href:'consultation'},
+ {tag:'Challan',title:'Traffic e-challan assistance',note:'Payment and resolution routes depend on challan status',price:'Check eligibility first',href:'challan'}
 ];
 const PROMOS = [
- {c1:'#7c3aed',c2:'#2a0f6b',title:'Consumer Notice, drafted & sent in 48 hours',sub:'For defective goods or service failures',href:'notices'},
- {c1:'#ff2e93',c2:'#8a0f5a',title:'Company registration in 7–10 days',sub:'One-stop incorporation partner',href:'registration'},
- {c1:'#00b8d9',c2:'#0a3d7a',title:'Agreements drafted by senior lawyers',sub:'Reviewed line by line before you sign',href:'drafting'}
+ {c1:'#7c3aed',c2:'#2a0f6b',title:'Responding to a consumer dispute?',sub:'Organise the facts and documents before seeking professional advice',href:'notices'},
+ {c1:'#ff2e93',c2:'#8a0f5a',title:'Planning to register a company?',sub:'Understand the documents, steps and compliance obligations',href:'registration'},
+ {c1:'#00b8d9',c2:'#0a3d7a',title:'Need an agreement prepared?',sub:'Share the terms and confirm review scope before execution',href:'drafting'}
 ];
 const PRODUCTS = [
- {name:'LawBull AI',tag:'24/7, no waiting',desc:'Instant answers to legal, tax and compliance questions, with a human expert reviewing anything that gets filed or signed.',feats:['24/7 legal Q&A','Case strength check','Document checklists','Escalation to a specialist'],cta:'Ask LawBull AI',href:'ai'},
- {name:'Legal Notices',tag:'Delivered in 15 minutes',desc:'Court-ready notices for cheque bounce and money recovery, drafted by a professional and dispatched the same day.',feats:['Cheque bounce notices','Demand & recovery notices','Notice drafting & review','Reply to a notice received'],cta:'Send a Notice',href:'notices'}
+ {name:'LawBull AI',tag:'AI-assisted information',desc:'Explore general legal, tax and compliance information and organise questions for review. AI output is informational and is not a substitute for advice from a qualified professional.',feats:['General legal and tax information','Document checklists','Question preparation','Escalation to a professional where available'],cta:'Explore LawBull AI',href:'ai'},
+ {name:'Legal Notices',tag:'Notice preparation assistance',desc:'Organise facts and supporting documents for a legal notice or reply. Scope, professional review, dispatch method and timing are confirmed before engagement.',feats:['Cheque bounce notice enquiries','Demand and recovery notice enquiries','Notice drafting requests','Reply-to-notice assistance'],cta:'Request notice assistance',href:'notices'}
 ];
 const STARTNOW = [
- {tag:'Lawyer-drafted agreements',title:'Draft any document',desc:'Get any legal draft prepared within 24–48 hours by an experienced lawyer.',feats:['Starts at ₹499','e-Stamp & e-Sign available','Customised to your terms'],cta:'Draft a document',href:'drafting'},
- {tag:'Expert document review',title:'Document review & consultation',desc:'Have an agreement or notice reviewed by a professional before you sign or send it.',feats:['Starting at ₹25 per page','e-Stamp & e-Sign included','Legally binding, court-accepted'],cta:'Get a document reviewed',href:'consultation'}
+ {tag:'Document preparation',title:'Request a legal draft',desc:'Share the document type and agreed terms. The team will confirm scope, professional availability and expected timeline before work begins.',feats:['Agree scope before engagement','State-specific stamp duty may apply','Execution requirements explained'],cta:'Request a draft',href:'drafting'},
+ {tag:'Document review',title:'Request a document review',desc:'Ask for an agreement or notice to be reviewed. The appropriate reviewer, fee and deliverables are confirmed before engagement.',feats:['Agree review scope in advance','Check reviewer credentials before engagement','Next steps explained'],cta:'Request a review',href:'consultation'}
 ];
 const BLOG = [
  {slug:'gst-notice-reply',author:'Anurag Rai',desk:'Finance',cat:'tax',title:"How to respond to a GST notice without panicking",date:'12 Sep 2026',
@@ -1578,15 +1577,7 @@ const BLOG = [
 ];
 const app = document.getElementById('app');
 
-function seal(){return `<div class="seal-wrap"><svg class="seal" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
-<circle cx="120" cy="120" r="110" fill="none" stroke="#ff2e93" stroke-width="3"/>
-<circle cx="120" cy="120" r="96" fill="none" stroke="#ff2e93" stroke-width="1.4"/>
-<path id="tp" fill="none" d="M 120 24 A 96 96 0 1 1 119.9 24"/>
-<text font-family="IBM Plex Sans" font-size="11.5" fill="#e0147f" letter-spacing="3"><textPath href="#tp" startOffset="2%">LAWBULL FINANCIALS &#8226; LEGAL &#8226; FINANCE &#8226; COMPLIANCE &#8226;</textPath></text>
-<line x1="55" y1="120" x2="185" y2="120" stroke="#ff2e93" stroke-width="1"/>
-<text x="120" y="112" text-anchor="middle" font-family="Fraunces" font-size="28" fill="#e0147f" font-weight="600">VERIFIED</text>
-<text x="120" y="140" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#ff2e93" letter-spacing="2">EST. 2019 &#183; PAN INDIA</text>
-</svg></div>`}
+function seal(){return `<div class="seal-wrap"><div class="factcard"><div class="fc-h">LawBull at a glance</div><dl><div><dt>Company</dt><dd>LAWBULL PRIVATE LIMITED</dd></div><div><dt>CIN</dt><dd>U70200UP2026PTC249470</dd></div><div><dt>GSTIN</dt><dd>09AAGCL9570M1ZP</dd></div><div><dt>Registered office</dt><dd>Noida, Uttar Pradesh</dd></div><div><dt>Hours</dt><dd>Monday to Saturday, 10 AM to 7 PM</dd></div></dl><p class="fc-n">Regulated work is carried out and signed by independent chartered accountants, company secretaries and advocates.</p><a class="fc-l" href="/about/">About LawBull &rarr;</a></div></div>`}
 
 function blogCard(b){return `<a class="bcard" href="#/blog/${b.slug}"><span class="cat">${b.cat}</span><h3>${b.title}</h3><p>${b.excerpt}</p><span class="meta">${b.date} &middot; By ${b.author||'LawBull Editorial'}</span></a>`}
 
@@ -1621,7 +1612,7 @@ function quickCards(){
     <button onclick="quickStart('t-file','E-sign document')">Sign Document</button>
     <div class="out" id="t-file-out"></div></div>
   <div class="lcard" style="--lc:#ff9f1c"><span class="lic">🧾</span><h4>Buy e-Stamp Online</h4><div class="sub">Fast, secure &amp; legally valid</div>
-    <select id="t-state"><option value="">Select state</option><option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option><option>Bihar</option><option>Chhattisgarh</option><option>Goa</option><option>Gujarat</option><option>Haryana</option><option>Himachal Pradesh</option><option>Jharkhand</option><option>Karnataka</option><option>Kerala</option><option>Madhya Pradesh</option><option>Maharashtra</option><option>Manipur</option><option>Meghalaya</option><option>Mizoram</option><option>Nagaland</option><option>Odisha</option><option>Punjab</option><option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option><option>Telangana</option><option>Tripura</option><option>Uttar Pradesh</option><option>Uttarakhand</option><option>West Bengal</option><option>Andaman and Nicobar Islands</option><option>Chandigarh</option><option>Dadra and Nagar Haveli and Daman and Diu</option><option>Delhi</option><option>Jammu and Kashmir</option><option>Ladakh</option><option>Lakshadweep</option><option>Puducherry</option></select>
+    <select id="t-state" aria-label="State for e-stamp paper"><option value="">Select state</option><option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option><option>Bihar</option><option>Chhattisgarh</option><option>Goa</option><option>Gujarat</option><option>Haryana</option><option>Himachal Pradesh</option><option>Jharkhand</option><option>Karnataka</option><option>Kerala</option><option>Madhya Pradesh</option><option>Maharashtra</option><option>Manipur</option><option>Meghalaya</option><option>Mizoram</option><option>Nagaland</option><option>Odisha</option><option>Punjab</option><option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option><option>Telangana</option><option>Tripura</option><option>Uttar Pradesh</option><option>Uttarakhand</option><option>West Bengal</option><option>Andaman and Nicobar Islands</option><option>Chandigarh</option><option>Dadra and Nagar Haveli and Daman and Diu</option><option>Delhi</option><option>Jammu and Kashmir</option><option>Ladakh</option><option>Lakshadweep</option><option>Puducherry</option></select>
     <button onclick="quickStart('t-state','e-Stamp paper for')">Buy Stamp Paper Now</button>
     <div class="out" id="t-state-out"></div></div>
   </div>`;
@@ -1645,10 +1636,10 @@ function home(){
     <ul>${p.feats.map(f=>`<li>${f}</li>`).join('')}</ul><a class="btn-primary" href="#/${p.href}">${p.cta}</a></div>`).join('');
   return `
   <header class="hero">
-    <div><span class="file-no">File No. LB-2026 &middot; Open Matter</span>
+    <div><span class="file-no">Legal &middot; Tax &middot; Compliance &middot; Finance</span>
     <h1>Every matter,<br>handled like it's <em>on the record.</em></h1>
-    <p class="lead">Legal, financial, compliance and eGov services for individuals and businesses across India — one file, one team, tracked from first call to closed matter.</p>
-    <div class="actions"><a class="btn-primary" href="#/consult">Talk to an expert</a><a class="btn-ghost" href="#/blog">Read the blog</a></div></div>
+    <p class="lead">Legal, financial, compliance and eGov service information for individuals, founders and businesses across India. Share your requirement and LawBull will help identify the relevant next step.</p>
+    <div class="actions"><a class="btn-primary" href="#/consult">Request a consultation</a><a class="btn-ghost" href="#/services">Explore services</a></div></div>
     ${seal()}
   </header>
   <section style="padding-top:8px;padding-bottom:20px"><div class="catscroll">${cats}</div></section>
@@ -1670,8 +1661,8 @@ function home(){
       <a class="svctile" href="/services/finance-software/"><span class="badge">Software</span><h4>Finance software</h4><span class="note">Invoicing, expenses and business workflows</span></a>
     </div>
   </section>
-  <section style="padding-top:0"><div class="promoband">${promos}</div></section>
-  <div class="counters">${counters}</div>
+  <section style="padding-top:0" aria-labelledby="how-lawbull-works"><div class="sec-head"><h2 id="how-lawbull-works">How an enquiry works</h2><p>Know what happens before you commit.</p></div><div class="cases"><div class="case"><h3>1. Choose a service</h3><p>Review the service information and select the area that matches your requirement.</p></div><div class="case"><h3>2. Share the details</h3><p>Send an enquiry with the basic facts and documents needed to understand the request.</p></div><div class="case"><h3>3. Confirm before proceeding</h3><p>Confirm the professional, scope, fees, deliverables and expected timeline before engagement.</p></div></div></section><section style="padding-top:0"><div class="promoband">${promos}</div></section>
+  
   <section style="padding-top:0"><div class="sec-head"><h2>Our products.</h2><p></p></div><div class="prodgrid">${products}</div></section>
   <section style="padding-top:0"><div class="sec-head"><h2 style="font-size:24px">Get started now</h2><p></p></div><div class="prodgrid">${startnow}</div></section>
   <section style="padding-top:0"><div class="sec-head"><h2>Tax &amp; compliance, start to brand.</h2><p><a class="btn-ghost btn-sm" href="#/tax">Explore all</a></p></div>${stagesGrid()}</section>
@@ -1680,14 +1671,14 @@ function home(){
   <section style="padding-top:0"><div class="sec-head"><h2>Services, organised by matter.</h2><p>Open any practice for offerings and FAQs.</p></div><div class="cases">${cases}</div></section>
   <section style="padding-top:0"><div class="sec-head"><h2 style="font-size:24px">Business registration</h2><p></p></div><div class="reglist">${regs}</div></section>
   <section style="padding-top:0"><div class="certs">
-    <div><b>256-bit</b> encryption on all documents</div><div><b>Verified</b> professionals only</div><div><b>PAN India</b> service coverage</div><div><b>24/7</b> LawBull AI first response</div>
+    <div><b>Agree scope and fees</b> before work begins</div><div><b>Check credentials</b> before booking a professional</div><div><b>India-focused</b> service information</div><div><b>Account-linked records</b> in the customer dashboard</div>
   </div></section>
   <section style="padding-top:0">${joinTeaser()}</section>
   <section style="padding-top:0"><div class="sec-head"><h2>From the blog.</h2><p><a class="btn-ghost btn-sm" href="#/blog">All posts</a></p></div><div class="bloggrid">${latest}</div></section>
   <section style="padding-top:0"><div class="sec-head"><h2 style="font-size:24px">Frequently asked</h2><p></p></div><div class="faq">${faqs}</div></section>
   <section style="padding-top:0"><div class="sec-head"><h2>Open a file with LawBull.</h2><p></p></div>
-  <p style="max-width:520px;margin-bottom:18px">Tell us what's going on and a specialist responds within one business day.</p>
-  <a class="btn-primary" href="#/consult">Book a consultation</a></section>`;
+  <p style="max-width:520px;margin-bottom:18px">Tell us what you need. The LawBull team will review your enquiry and contact you about service scope, availability and next steps.</p>
+  <a class="btn-primary" href="#/consult">Request a consultation</a></section>`;
 }
 
 function segPage(id){
@@ -1754,14 +1745,14 @@ function about(){
 }
 
 function consult(){
-  return `<section><div class="sec-head"><h1>Open a file with LawBull.</h1><p>A specialist responds within one business day.</p></div>
+  return `<section><div class="sec-head"><h1>Request a consultation.</h1><p>This form sends an enquiry, not a confirmed appointment. We will contact you to confirm availability, scope and fees.</p></div>
   <form class="form" id="cform">
     <input required placeholder="Full name"><input required type="tel" placeholder="Mobile number">
     <input type="email" placeholder="Email address">
     <select required aria-label="Service"><option value="">Select service</option><option>Drafting</option><option>Consultation</option>
     <option>Business Registration</option><option>Tax & Compliance</option><option>Finance Advisory</option><option>Legal Advisory</option><option>Finance Software</option><option>Notices</option><option>Affidavit & Petition</option><option>eGov</option><option>Vehicle Challan</option></select>
     <textarea placeholder="Briefly describe your requirement"></textarea>
-    <p class="form-consent" style="font-size:12px;opacity:.8;margin:2px 0 6px">By submitting, you agree to the LawBull <a href="/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a> and <a href="/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>.</p><button class="btn-primary" type="submit">Request consultation</button>
+    <p class="form-consent" style="font-size:12px;opacity:.8;margin:2px 0 6px">By submitting, you agree to the LawBull <a href="/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a> and <a href="/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>.</p><button class="btn-primary" type="submit">Send enquiry</button>
     <div class="confirm" id="confirm"></div>
   </form></section>`;
 }
@@ -2462,7 +2453,7 @@ function mountBot(){
   if(!document.body||botEl('lb-panel'))return;
   const w=document.createElement('div');w.id='lb-wrap';
   w.innerHTML=`<a id="lb-wa" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" onclick="return openWhatsApp(event)"><svg viewBox="0 0 32 32" width="26" height="26" fill="#fff"><path d="M16 3C9 3 3.3 8.6 3.3 15.5c0 2.4.7 4.6 1.9 6.5L3 29l7.2-2.1c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.6 12.7-12.5S23 3 16 3zm6.6 17.6c-.3.8-1.6 1.5-2.2 1.6-.6.1-1.3.1-2.1-.1-.5-.2-1.1-.4-1.9-.7-3.3-1.4-5.4-4.7-5.6-4.9-.2-.2-1.3-1.7-1.3-3.2s.8-2.3 1.1-2.6c.3-.3.6-.4.8-.4h.6c.2 0 .5-.1.7.5l1 2.3c.1.2.1.4 0 .6l-.4.6-.5.6c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.2 1c.3.2.5.2.6.4.1.2.1.9-.2 1.7z"/></svg></a>
-  <button id="lb-launch" aria-label="Chat with LawBull assistant"><span>💬</span><b>Ask LawBull</b></button>
+  <button id="lb-launch" aria-label="Ask LawBull: chat with the LawBull assistant"><span>💬</span><b>Ask LawBull</b></button>
   <div id="lb-panel" role="dialog" aria-label="LawBull assistant" style="display:none">
    <div class="lbh"><div><b>LawBull Assistant</b><i>Answers about services and pricing · AI-powered</i></div><button id="lb-x" aria-label="Close">×</button></div>
    <div id="lb-msgs"></div>
@@ -2688,7 +2679,7 @@ function foreignBar(){
   const id='fb'+Math.random().toString(36).slice(2,6);
   const chips=["India entry","FDI filings","Outsourced accounting","Transfer pricing","Withholding tax","Payroll & EOR","GCC set-up"].map(c=>`<a href="#/foreign">${c}</a>`).join('');
   return `<div class="fbar"><div class="fbtxt"><span class="fbtag">FOR FOREIGN COMPANIES</span><h3>Doing business in India? Legal and finance, handled for you.</h3><p>From entering India to monthly books, tax and repatriation — one team for subsidiaries, branches and overseas parents.</p><div class="fbchips">${chips}</div></div>
-  <div class="fbform"><select id="${id}"><option value="">Where is your company based?</option>${FCOUNTRIES.map(c=>`<option>${c}</option>`).join('')}</select><button class="fbbtn" onclick="goForeign('${id}')">Plan my India set-up &rarr;</button><a class="fblink" href="#/global">Explore LawBull Global &rarr;</a><a class="fblink" href="#/exim">Exporter or importer in India? &rarr;</a></div></div>`;
+  <div class="fbform"><select id="${id}" aria-label="Where is your company based?"><option value="">Where is your company based?</option>${FCOUNTRIES.map(c=>`<option>${c}</option>`).join('')}</select><button class="fbbtn" onclick="goForeign('${id}')">Plan my India set-up &rarr;</button><a class="fblink" href="#/global">Explore LawBull Global &rarr;</a><a class="fblink" href="#/exim">Exporter or importer in India? &rarr;</a></div></div>`;
 }
 function pageIntro(tag,title,lead,cta1,cta2){
   return `<div class="seg-hero" style="margin-bottom:8px"><div><span class="file-no">${tag}</span><h1 style="font-size:clamp(28px,4vw,44px);margin:14px 0 12px;color:var(--hd)">${title}</h1><p class="lead" style="max-width:560px">${lead}</p><div class="actions" style="margin-top:20px"><a class="btn-primary" href="${cta1[1]}">${cta1[0]}</a><a class="btn-ghost" href="${cta2[1]}">${cta2[0]}</a></div></div></div>`;
@@ -3197,10 +3188,83 @@ initializeAuth().catch(error=>console.error('LawBull authentication initializati
   showActive(); edges(); compact();
 })();
 </script>
-<script type="module">
-import { inject } from 'https://cdn.jsdelivr.net/npm/@vercel/analytics@1/dist/index.js';
-inject();
-</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+
+<style id="lb-minimal">
+/* Minimal theme (Dec 2026): Arial everywhere, full-width layout, one navy accent. Loaded last so it wins. */
+:root{--serif:Arial,Helvetica,sans-serif !important;--sans:Arial,Helvetica,sans-serif !important;
+--ink:#ffffff !important;--ink2:#ffffff !important;--ink3:#f6f7f9 !important;--paper:#ffffff !important;
+--seal:#0b3b66 !important;--sealbright:#082c4d !important;--brass:#0b3b66 !important;--brasslight:#0b3b66 !important;
+--hd:#111827 !important;--line-dark:#e5e7eb !important;--line-light:#d1d5db !important;--ink-soft:#4b5563 !important;--paper-soft:#6b7280 !important;color-scheme:light}
+body,body *{font-family:Arial,Helvetica,sans-serif !important}
+body{background:#fff !important;color:#111827 !important}
+h1,h2,h3,h4{font-weight:700 !important;letter-spacing:-.01em}
+h1 em,h2 em{font-style:normal !important;color:#0b3b66 !important}
+/* Full-width layout */
+.wrap,.nav-row,.nav .nav-row,.tabbar-in{max-width:none !important;padding-left:clamp(16px,4vw,64px) !important;padding-right:clamp(16px,4vw,64px) !important}
+footer{max-width:none !important;padding-left:clamp(16px,4vw,64px) !important;padding-right:clamp(16px,4vw,64px) !important;background:#f6f7f9 !important;border-top:1px solid #e5e7eb !important}
+.tabbar-in::before{left:clamp(16px,4vw,64px) !important}.tabbar-in::after{right:clamp(16px,4vw,64px) !important}
+@media(min-width:901px){.hero{grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr) !important;gap:clamp(24px,5vw,96px) !important}}
+@media(max-width:900px){.seal-wrap{justify-content:flex-start !important}.factcard{max-width:none}.factcard dl div{grid-template-columns:110px 1fr}}
+.hero h1{font-size:clamp(34px,4.2vw,60px) !important;line-height:1.08 !important}
+.lead{max-width:720px !important;font-size:17px !important;color:#374151 !important}
+/* Header */
+.nav{background:#fff !important;border-bottom:1px solid #e5e7eb !important;box-shadow:none !important}
+.nav .book,.book{border:1px solid #0b3b66 !important;color:#0b3b66 !important;background:#fff !important;border-radius:6px !important}
+.nav .book:hover,.book:hover{background:#0b3b66 !important;color:#fff !important}
+.modesw{background:#f3f4f6 !important;border-radius:6px !important}
+.modesw a{color:#374151 !important;border-radius:4px !important}
+.modesw a.on,.modesw a[data-m="global"].on{background:#0b3b66 !important;color:#fff !important}
+.nav .tabs a.on::after,.nav .tabs a.globTab.on::after{background:#0b3b66 !important}
+.nav .tabs a:hover::after{background:#d1d5db !important}
+.nav .tabs a.globTab{color:#0b3b66 !important}
+.nav .tabs a.joinTab{background:#0b3b66 !important;border-radius:6px !important}
+.nav .tabs a.joinTab:hover{background:#082c4d !important}
+/* Buttons and labels */
+.btn-primary{background:#0b3b66 !important;border-color:#0b3b66 !important;color:#fff !important;border-radius:6px !important;box-shadow:none !important}
+.btn-primary:hover{background:#082c4d !important}
+.btn-ghost{border:1px solid #d1d5db !important;color:#111827 !important;background:#fff !important;border-radius:6px !important}
+.btn-ghost:hover{border-color:#0b3b66 !important;color:#0b3b66 !important}
+.file-no{border:0 !important;padding:0 !important;background:none !important;color:#0b3b66 !important;font-size:12px !important;font-weight:700 !important;letter-spacing:.08em !important;text-transform:uppercase !important}
+/* Cards, tiles and pills */
+.svctile,.prod,.bcard,.value,.reglist a,.chat,.dircard,.calc,.swcard,.catpill,.promo{background:#fff !important;border:1px solid #e5e7eb !important;border-radius:8px !important;box-shadow:none !important}
+.svctile:hover,.bcard:hover,.reglist a:hover,.dircard:hover,.catpill:hover,.promo:hover{transform:none !important;box-shadow:none !important;border-color:#0b3b66 !important}
+.promo h4,.promo p,.promo a{color:#111827 !important}
+.svctile .badge,.dircard a,.cat,.prod .ptag{color:#0b3b66 !important;border-color:#e5e7eb !important}
+.dirnav a{background:#fff !important;border:1px solid #d1d5db !important;color:#374151 !important;border-radius:6px !important}
+/* Promo banners: flat, quiet panels */
+.fbar,.ebar,.swbar,.joinband{background:#f6f7f9 !important;border:1px solid #e5e7eb !important;border-radius:8px !important;box-shadow:none !important;color:#111827 !important}
+.fbar h3,.ebar h3,.swbar h3,.joinband h3{color:#111827 !important}
+.fbar p,.ebar p,.swbar p,.joinband p{color:#4b5563 !important}
+.fbtag,.swtag{background:#e8eef5 !important;color:#0b3b66 !important;border:0 !important;border-radius:4px !important}
+.fbchips a,.swchips a{background:#fff !important;border:1px solid #d1d5db !important;color:#374151 !important;border-radius:6px !important}
+.fbchips a:hover,.swchips a:hover{border-color:#0b3b66 !important;color:#0b3b66 !important}
+.fbbtn,.ebar .fbbtn{background:#0b3b66 !important;color:#fff !important;border-radius:6px !important;box-shadow:none !important;filter:none !important}
+.fbform select,.swq{border:1px solid #d1d5db !important;border-radius:6px !important;background:#fff !important;color:#111827 !important}
+.fblink{color:#0b3b66 !important}
+/* Company facts card (replaces the decorative seal) */
+.seal-wrap{justify-content:flex-end !important}
+.factcard{width:100%;max-width:460px;background:#f6f7f9;border:1px solid #e5e7eb;border-radius:8px;padding:24px 26px;color:#111827}
+.factcard .fc-h{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#0b3b66;margin-bottom:12px}
+.factcard dl{margin:0;display:grid;gap:10px}
+.factcard dl div{display:grid;grid-template-columns:130px 1fr;gap:12px;border-bottom:1px solid #e5e7eb;padding-bottom:10px}
+.factcard dt{color:#6b7280;font-size:13px}
+.factcard dd{margin:0;font-size:14px;font-weight:700;color:#111827;word-break:break-word}
+.factcard .fc-n{font-size:13.5px;color:#4b5563;margin:14px 0 10px;line-height:1.6}
+.factcard .fc-l{font-size:14px;font-weight:700;color:#0b3b66}
+/* Remaining accent uses from the earlier light theme */
+.hero h1 em,.counters b{color:#0b3b66 !important;-webkit-text-fill-color:#0b3b66 !important}
+.chipbar .sbtn,.lcard button,.how b,.step b,.desk p b,.advtabs button.on{background:#0b3b66 !important;color:#fff !important}
+.lcard{border:1px solid #e5e7eb !important;border-left:1px solid #e5e7eb !important;border-radius:8px !important;box-shadow:none !important}
+.stage,.jcard,.advcard{border-top-color:#0b3b66 !important}
+.swcard{border-left-color:#0b3b66 !important}
+.tabs a:hover,.tabs a.on{border-color:#0b3b66 !important}
+.tabnav:hover{border-color:#0b3b66 !important}
+:focus-visible{outline:2px solid #0b3b66 !important;outline-offset:3px}
+/* Floating assistant button */
+#lb-launch{background:#0b3b66 !important;box-shadow:0 4px 14px rgba(0,0,0,.15) !important;animation:none !important}
+</style>
 </body></html>
 
 
