@@ -1858,6 +1858,7 @@ function setupAuthNav(){
 
 function updateAuthNav(session){
   lbAuthSession = session;
+  window.lbAuthSession = session;
   const link = document.getElementById('lb-auth-link');
   if(!link) return;
   link.href = session ? '#/dashboard' : '#/login';
