@@ -666,7 +666,7 @@ html{scroll-padding-top:112px}
 <div class="tabbar"><div class="tabbar-in">
   <button type="button" class="tabnav prev" aria-hidden="true" tabindex="-1">&#8249;</button>
   <div class="tabs" id="tabs">
-    <a href="#/drafting">Drafting</a><a href="#/consultation">Consultation</a><a href="#/registration">Registration</a>
+    <a href="#/" class="homeTab"><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M10 2.5 2 9h2.2v8.5h4.6v-5h2.4v5h4.6V9H18z" fill="currentColor"/></svg>Home</a><a href="#/drafting">Drafting</a><a href="#/consultation">Consultation</a><a href="#/registration">Registration</a>
     <a href="#/tax">Tax &amp; Compliance</a><a href="#/notices">Notices</a><a href="#/affidavit">Affidavit</a>
     <a href="#/egov">eGov</a><a href="#/vehicle">Vehicle &amp; Challan</a><a href="#/global" class="globTab">LawBull Global</a><a href="#/advisory">Advisory</a><a href="#/software">Finance Software</a><a href="#/ai">LawBull AI</a><a href="#/services">All services</a><a href="#/tools">Calculators</a><a href="#/blog">Blog</a><a href="#/about">About</a><a href="#/join" class="joinTab">Join Us</a>
   </div>
@@ -967,7 +967,6 @@ const ADV = [
   ["Export & global","IEC; LUT & GST for exports; FEMA compliance; export incentive claims; overseas expansion guidance",'#00a97a'],
   ["Compliance technology","Compliance calendars; custom finance software; MIS dashboards; document and e-sign workflows",'#d6247f']]}
 ];
-const DESK = [["Anurag Rai","Finance desk"],["Hariom","Finance desk"],["Anubhav","Finance desk"],["Ramesh","Finance desk"],["Abhishek","Legal desk"],["Anand","Legal desk"],["Rakesh","Legal desk"]];
 window.advTab = function(i){
   document.querySelectorAll('.advtabs button').forEach((b,k)=>b.classList.toggle('on',k===i));
   document.querySelectorAll('.advpane').forEach((p,k)=>p.style.display=k===i?'grid':'none');
@@ -975,11 +974,11 @@ window.advTab = function(i){
 function advisorySection(full){
   const tabs = ADV.map((t,i)=>`<button class="${i===0?'on':''}" style="--tc:${t.c}" onclick="advTab(${i})">${t.label}</button>`).join('');
   const panes = ADV.map((t,i)=>`<div class="advpane" style="display:${i===0?'grid':'none'}">${t.groups.map(([h,d,c])=>`<div class="advcard" style="--ac:${c}"><h4>${h}</h4><div class="advitems">${d.split(';').map(x=>`<span>${x.trim()}</span>`).join('')}</div></div>`).join('')}</div>`).join('');
-  const desk = DESK.map(([n,r])=>`<div class="deskp"><b>${n.charAt(0)}</b><div><span>${n}</span><i>${r}</i></div></div>`).join('');
   return `<div class="advhead"><div><h2 style="margin:0">Finance &amp; legal advisory for companies.</h2><p style="margin:6px 0 0">Consultants for every stage and every function — pick an area, or tell us the problem and we'll route it.</p></div>
     <div class="advcta"><a class="btn-primary" href="#/consult">Consult a finance advisor</a><a class="btn-ghost" href="#/consult">Consult a legal advisor</a></div></div>
   <div class="advtabs">${tabs}</div>${panes}
-  <div class="deskrow"><span class="desklbl">Advisory desks</span>${desk}<a class="v-link" style="color:#7c3aed;margin-left:auto" href="#/more">More legal &amp; finance services &rarr;</a></div>
+  <div class="deskhead"><div><h3>Talk to an expert desk</h3><p>Independent chartered accountants, company secretaries, IP specialists and advocates. Scope and fees are confirmed with you before you book.</p></div><a class="v-link" href="#/more">More legal &amp; finance services &rarr;</a></div>
+  <div class="experts">${expertCards()}</div>
   ${full?`<div class="how"><div><b>1</b><h5>Tell us the issue</h5><p>Share the matter and your documents through one intake.</p></div><div><b>2</b><h5>Matched to a desk</h5><p>Routed to the finance or legal desk, or both together.</p></div><div><b>3</b><h5>Advice in writing</h5><p>A written summary of the advice and the next steps.</p></div><div><b>4</b><h5>We carry it through</h5><p>Filing, drafting or representation, tracked on one file.</p></div></div>`:''}`;
 }
 function advisoryPage(){
@@ -1399,11 +1398,21 @@ SEG.egov.flow=[["Choose the service","e-Stamp, e-Sign, certificates and more."],
 SEG.challan.flow=[["Enter the vehicle details","Number and, if you have it, the challan number."],["We check the status","Online or court-linked."],["You pay or contest","With proof where you contest."],["We handle follow-up","Receipt or order shared."]];
 
 const EXPERTS = [
- {role:'Lawyer',name:'Talk to a Lawyer',exp:'Civil, family, criminal, consumer, labour and property matters',price:'Fee confirmed before booking',spec:['Civil','Family','Criminal','Consumer','Labour']},
- {role:'Chartered Accountant',name:'Talk to a CA',exp:'Taxation, GST, audit, ITR and business advisory',price:'Fee confirmed before booking',spec:['Taxation','GST','Audit','ITR','Advisory']},
- {role:'Company Secretary',name:'Talk to a CS',exp:'Business setup, annual filings, ROC and MCA',price:'Fee confirmed before booking',spec:['Business Setup','Annual Filings','ROC','MCA']},
- {role:'IP Specialist',name:'Talk to an IP Lawyer',exp:'Trademark, copyright and intellectual property',price:'Fee confirmed before booking',spec:['Trademark','Copyright','Patent']}
+ {key:'ca',role:'Chartered Accountant desk',name:'Talk to a CA',exp:'Independent chartered accountants for income tax, GST, audit and business finance.',spec:['Income tax','GST','Accounting','Audit','ITR','TDS'],cta:'Consult a CA'},
+ {key:'cs',role:'Company Secretary desk',name:'Talk to a CS',exp:'Company secretaries for incorporation, ROC and MCA filings and board compliance.',spec:['Business setup','Annual filings','ROC & MCA','Director KYC','Closure'],cta:'Consult a CS'},
+ {key:'ip',role:'Trademark & IP desk',name:'Talk to an IP expert',exp:'Trademark and IP specialists for brand searches, filings, objections and oppositions.',spec:['Trademark','Copyright','Objections','Design','Patent'],cta:'Consult an IP expert'},
+ {key:'legal',role:'Legal desk',name:'Talk to a lawyer',exp:'Independent advocates for disputes, legal notices, family, property and consumer matters.',spec:['Civil','Family','Property','Consumer','Criminal','Labour'],cta:'Consult a lawyer'}
 ];
+function expertCards(){
+  return EXPERTS.map(e=>{
+    const shown=e.spec.slice(0,3), rest=e.spec.slice(3);
+    return `<div class="expert"><div class="ximg"><img src="/assets/desks/${e.key}.svg" alt="" width="400" height="260" loading="lazy"></div>
+    <span class="role">${e.role}</span><h4>${e.name}</h4><p class="exp">${e.exp}</p>
+    <div class="speclbl">Specialises in:</div><div class="spec">${shown.map(x=>`<span>${x}</span>`).join('')}${rest.length?`<span class="more" title="${rest.join(', ')}">+${rest.length}</span>`:''}</div>
+    <a class="xcta" href="#/consult/${encodeURIComponent(e.role)}"><span>${e.cta}</span><span aria-hidden="true">&rsaquo;</span></a>
+    <span class="xfee">Fee confirmed before booking</span></div>`;
+  }).join('');
+}
 const REGS = ["Company Registration","Trademark Registration","Startup India Registration","GST Registration","MSME Registration","ISO Certification"];
 ["Digital Signature (DSC)","FSSAI / Food Licence","Import Export Code (IEC)","Trade Licence","Shop & Establishment","Halal Certification","Director KYC & DIN","Company / LLP Closure"].forEach(x=>REGS.push(x));
 const COUNTERS = [];
@@ -1628,8 +1637,6 @@ function home(){
   const latest = BLOG.slice(0,3).map(blogCard).join('');
   const segShow = ['drafting','notices','registration','tax','affidavit','egov'];
   const cases = segShow.map(id=>{const s=SEG[id];return `<a class="case" style="--tab:${s.tab}" href="#/${id}"><h3>${s.title}</h3><p>${s.lead}</p></a>`}).join('');
-  const experts = EXPERTS.map(e=>`<div class="expert"><span class="role">${e.role}</span><h4>${e.name}</h4><div class="exp">${e.exp}</div>
-    <div class="spec">${e.spec.map(x=>`<span>${x}</span>`).join('')}</div><a class="btn-ghost btn-sm" href="#/consult">${e.price}</a></div>`).join('');
   const regs = REGS.map(r=>`<a href="#/registration">${r} <span>&rarr;</span></a>`).join('');
   const counters = COUNTERS.map((c,i)=>`<div><b class="cnum" data-val="${c[0]}">0</b><span>${c[1]}</span></div>`).join('');
   const faqs = FAQS.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
@@ -1654,6 +1661,23 @@ function home(){
   <section style="padding-top:0">${swBar()}</section>
   <section style="padding-top:0">${quickCards()}</section>
   <section style="padding-top:0"><div class="sec-head"><h2 style="font-size:24px">Top services</h2><p>The requests we get most often</p></div><div class="svcgrid">${svc}</div></section>
+  <section style="padding-top:0" aria-labelledby="how-lawbull-works"><div class="sec-head"><h2 id="how-lawbull-works">How an enquiry works</h2><p>Know what happens before you commit.</p></div><div class="cases"><div class="case"><h3>1. Choose a service</h3><p>Review the service information and select the area that matches your requirement.</p></div><div class="case"><h3>2. Share the details</h3><p>Send an enquiry with the basic facts and documents needed to understand the request.</p></div><div class="case"><h3>3. Confirm before proceeding</h3><p>Confirm the professional, scope, fees, deliverables and expected timeline before engagement.</p></div></div></section><section style="padding-top:0"><div class="promoband">${promos}</div></section>
+  
+  <section style="padding-top:0"><div class="sec-head"><h2>Our products.</h2><p></p></div><div class="prodgrid">${products}</div></section>
+  <section style="padding-top:0"><div class="sec-head"><h2 style="font-size:24px">Get started now</h2><p></p></div><div class="prodgrid">${startnow}</div></section>
+  <section style="padding-top:0"><div class="sec-head"><h2>Tax &amp; compliance, start to brand.</h2><p><a class="btn-ghost btn-sm" href="#/tax">Explore all</a></p></div>${stagesGrid()}</section>
+  <section style="padding-top:0">${advisorySection(false)}</section>
+  <section style="padding-top:0"><div class="sec-head"><h2>Services, organised by matter.</h2><p>Open any practice for offerings and FAQs.</p></div><div class="cases">${cases}</div></section>
+  <section style="padding-top:0"><div class="sec-head"><h2 style="font-size:24px">Business registration</h2><p></p></div><div class="reglist">${regs}</div></section>
+  <section style="padding-top:0"><div class="certs">
+    <div><b>Agree scope and fees</b> before work begins</div><div><b>Check credentials</b> before booking a professional</div><div><b>India-focused</b> service information</div><div><b>Account-linked records</b> in the customer dashboard</div>
+  </div></section>
+  <section style="padding-top:0">${joinTeaser()}</section>
+  <section style="padding-top:0"><div class="sec-head"><h2>From the blog.</h2><p><a class="btn-ghost btn-sm" href="#/blog">All posts</a></p></div><div class="bloggrid">${latest}</div></section>
+  <section style="padding-top:0"><div class="sec-head"><h2 style="font-size:24px">Frequently asked</h2><p></p></div><div class="faq">${faqs}</div></section>
+  <section style="padding-top:0"><div class="sec-head"><h2>Open a file with LawBull.</h2><p></p></div>
+  <p style="max-width:520px;margin-bottom:18px">Tell us what you need. The LawBull team will review your enquiry and contact you about service scope, availability and next steps.</p>
+  <a class="btn-primary" href="#/consult">Request a consultation</a></section>
   <section class="service-directory" aria-labelledby="service-directory-title" style="padding-top:0">
     <div class="sec-head"><h2 id="service-directory-title" style="font-size:24px">Browse all services</h2><p>Explore LawBull's legal, tax, finance and compliance service information.</p></div>
     <div class="svcgrid">
@@ -1666,25 +1690,13 @@ function home(){
       <a class="svctile" href="/services/e-stamp-agreement/"><span class="badge">Documents</span><h4>E-stamping and agreements</h4><span class="note">Agreement preparation and e-stamp guidance</span></a>
       <a class="svctile" href="/services/finance-software/"><span class="badge">Software</span><h4>Finance software</h4><span class="note">Invoicing, expenses and business workflows</span></a>
     </div>
-  </section>
-  <section style="padding-top:0" aria-labelledby="how-lawbull-works"><div class="sec-head"><h2 id="how-lawbull-works">How an enquiry works</h2><p>Know what happens before you commit.</p></div><div class="cases"><div class="case"><h3>1. Choose a service</h3><p>Review the service information and select the area that matches your requirement.</p></div><div class="case"><h3>2. Share the details</h3><p>Send an enquiry with the basic facts and documents needed to understand the request.</p></div><div class="case"><h3>3. Confirm before proceeding</h3><p>Confirm the professional, scope, fees, deliverables and expected timeline before engagement.</p></div></div></section><section style="padding-top:0"><div class="promoband">${promos}</div></section>
-  
-  <section style="padding-top:0"><div class="sec-head"><h2>Our products.</h2><p></p></div><div class="prodgrid">${products}</div></section>
-  <section style="padding-top:0"><div class="sec-head"><h2 style="font-size:24px">Get started now</h2><p></p></div><div class="prodgrid">${startnow}</div></section>
-  <section style="padding-top:0"><div class="sec-head"><h2>Tax &amp; compliance, start to brand.</h2><p><a class="btn-ghost btn-sm" href="#/tax">Explore all</a></p></div>${stagesGrid()}</section>
-  <section style="padding-top:0">${advisorySection(false)}</section>
-  <section style="padding-top:0"><div class="sec-head"><h2>Consult an expert.</h2><p>By the minute, not by the retainer.</p></div><div class="experts">${experts}</div></section>
-  <section style="padding-top:0"><div class="sec-head"><h2>Services, organised by matter.</h2><p>Open any practice for offerings and FAQs.</p></div><div class="cases">${cases}</div></section>
-  <section style="padding-top:0"><div class="sec-head"><h2 style="font-size:24px">Business registration</h2><p></p></div><div class="reglist">${regs}</div></section>
-  <section style="padding-top:0"><div class="certs">
-    <div><b>Agree scope and fees</b> before work begins</div><div><b>Check credentials</b> before booking a professional</div><div><b>India-focused</b> service information</div><div><b>Account-linked records</b> in the customer dashboard</div>
-  </div></section>
-  <section style="padding-top:0">${joinTeaser()}</section>
-  <section style="padding-top:0"><div class="sec-head"><h2>From the blog.</h2><p><a class="btn-ghost btn-sm" href="#/blog">All posts</a></p></div><div class="bloggrid">${latest}</div></section>
-  <section style="padding-top:0"><div class="sec-head"><h2 style="font-size:24px">Frequently asked</h2><p></p></div><div class="faq">${faqs}</div></section>
-  <section style="padding-top:0"><div class="sec-head"><h2>Open a file with LawBull.</h2><p></p></div>
-  <p style="max-width:520px;margin-bottom:18px">Tell us what you need. The LawBull team will review your enquiry and contact you about service scope, availability and next steps.</p>
-  <a class="btn-primary" href="#/consult">Request a consultation</a></section>`;
+  </section>`;
+}
+
+function segVisual(s){
+  const steps=(s.flow||[]).slice(0,4);
+  if(!steps.length) return '';
+  return `<div class="seal-wrap"><div class="factcard flowcard"><div class="fc-h">How it works</div><ol class="fc-steps">${steps.map(([t,d])=>`<li><b>${t}</b><span>${d}</span></li>`).join('')}</ol><p class="fc-note">Scope, fees and timelines are confirmed with you before any work starts.</p></div></div>`;
 }
 
 function segPage(id){
@@ -1692,7 +1704,7 @@ function segPage(id){
   const offers = s.offers.map(([t,d])=>`<div class="offer-row"><h4>${t}</h4><p>${d}</p></div>`).join('');
   const faq = s.faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
   const related = BLOG.filter(b=>b.cat===id).slice(0,3).map(blogCard).join('') || '<p>More posts coming soon.</p>';
-  let visual = seal();
+  let visual = segVisual(s);
   if(id==='challan') visual = `<div class="slip"><div class="head">e-Challan Status</div>
     <div class="row"><span>Notice No.</span><span>MH-04-CH-88213</span></div>
     <div class="row"><span>Section</span><span>Motor Vehicles Act</span></div>
@@ -1820,34 +1832,80 @@ async function initializeAuth(){
   lbSupabase.auth.onAuthStateChange((event,session)=>{
     updateAuthNav(session);
     if(event==='PASSWORD_RECOVERY') location.hash='#/reset-password';
-    if(event==='SIGNED_IN' && location.hash!=='#/dashboard' && location.hash!=='#/reset-password') location.hash='#/dashboard';
+    if(event==='SIGNED_IN' && !window.lbLoginInProgress && location.hash!=='#/dashboard' && location.hash!=='#/reset-password') location.hash='#/dashboard';
     if(event==='SIGNED_OUT' && (location.hash==='#/dashboard' || location.hash==='#/reset-password')) location.hash='#/login';
   });
 }
 
+function lbNormalizePhone(raw){
+  let v=String(raw||'').trim().replace(/[\s().-]/g,'');
+  if(/^00[1-9]\d{7,14}$/.test(v)) v='+'+v.slice(2);
+  if(/^0?[6-9]\d{9}$/.test(v)) return '+91'+v.replace(/^0/,'');
+  if(/^91[6-9]\d{9}$/.test(v)) return '+'+v;
+  if(/^\+[1-9]\d{7,14}$/.test(v)) return v;
+  return '';
+}
+function lbIsEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v||''));}
+
 function loginPage(){
-  return `<section><div class="sec-head"><h1>Sign in to LawBull.</h1><p>Verify with a six-digit code sent to your email or mobile. No password and no sign-in link.</p></div>
-    <div style="max-width:740px;background:var(--ink2);border:1px solid var(--line-dark);padding:24px;border-radius:4px">
-      <h2 style="font-size:22px;color:var(--hd);margin-bottom:14px">Welcome to your LawBull account</h2>
-      <form class="form" id="lb-login-form" data-auth>
-        <label for="lb-login-method">Verification method</label>
-        <select id="lb-login-method">
-          <option value="email">Email OTP</option>
-          <option value="phone">Mobile SMS OTP</option>
-        </select>
-        <input required type="email" id="lb-login-email" autocomplete="email" placeholder="Email address">
-        <input type="tel" id="lb-login-phone" autocomplete="tel" placeholder="Mobile number in international format, e.g. +919876543210" hidden>
-        <input type="text" id="lb-login-name" autocomplete="name" maxlength="200" placeholder="Full name (new customers, optional)">
-        <input type="tel" id="lb-link-phone" autocomplete="tel" placeholder="Optional: link a mobile number for future mobile OTP sign-in">
-        <input type="text" id="lb-login-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="Six-digit code" hidden>
-        <button class="btn-primary" type="submit" id="lb-login-submit">Send verification code</button>
-        <button class="btn-ghost" type="button" id="lb-login-resend" hidden>Resend code</button>
-        <button class="btn-ghost" type="button" id="lb-login-change" hidden>Change email or mobile</button>
-        <div class="confirm" id="lb-login-message" role="status" aria-live="polite" style="display:block"></div>
+  return `<section class="auth-page" aria-labelledby="auth-title"><div class="auth-wrap">
+    <aside class="auth-welcome">
+      <span class="auth-eyebrow" id="auth-greeting">Welcome</span>
+      <h1 id="auth-title">Welcome to LawBull.</h1>
+      <p class="auth-lead">Sign in to follow your enquiries, matters and payments in one place. There is no password to remember: we send a one-time code to your email or mobile.</p>
+      <h2 class="auth-sub">Once you are signed in</h2>
+      <ul class="auth-list">
+        <li><b>Your enquiries</b><span>Every request you have sent us, with its current status.</span></li>
+        <li><b>Service progress</b><span>Where each matter stands and what the next step is.</span></li>
+        <li><b>Orders and payments</b><span>Your orders and their payment status, together.</span></li>
+      </ul>
+      <div class="auth-trust">
+        <div><b>No password</b><span>A fresh code every time you sign in.</span></div>
+        <div><b>Single-use codes</b><span>Each code works once and expires after a short time.</span></div>
+        <div><b>Private records</b><span>Visible only to you and authorised LawBull staff.</span></div>
+      </div>
+    </aside>
+    <div class="auth-card">
+      <ol class="auth-steps" aria-label="Sign-in steps">
+        <li data-step="1" class="on"><span>1</span>Email or mobile</li>
+        <li data-step="2"><span>2</span>Verification code</li>
+        <li data-step="3"><span>3</span>Your dashboard</li>
+      </ol>
+      <form id="lb-login-form" data-auth novalidate>
+        <div id="lb-step-id" class="auth-step">
+          <h2 class="auth-h">Sign in or create an account</h2>
+          <label for="lb-login-id">Email address or mobile number</label>
+          <input id="lb-login-id" type="text" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="name@example.com or 98765 43210">
+          <p class="auth-hint" id="lb-login-route" aria-live="polite">We will send a verification code to whichever you enter.</p>
+          <div id="lb-email-extra" class="auth-step" hidden>
+            <label for="lb-login-name">Your name <span class="opt">(first time only, optional)</span></label>
+            <input id="lb-login-name" type="text" autocomplete="name" maxlength="200" placeholder="Full name">
+            <details class="auth-more"><summary>Also sign in with your mobile next time</summary>
+              <div class="auth-step">
+                <label for="lb-link-phone">Mobile number <span class="opt">(optional)</span></label>
+                <input id="lb-link-phone" type="tel" autocomplete="tel" placeholder="98765 43210">
+                <p class="auth-hint">After your email code, we will text this number a second code to link it to your account.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+        <div id="lb-step-code" class="auth-step" hidden>
+          <h2 class="auth-h" id="lb-code-title">Enter your verification code</h2>
+          <p class="auth-sent" id="lb-code-sent"></p>
+          <label for="lb-login-code">Verification code</label>
+          <input id="lb-login-code" class="auth-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="••••••">
+          <div class="auth-row">
+            <button class="btn-ghost" type="button" id="lb-login-resend">Resend code</button>
+            <button class="auth-link" type="button" id="lb-login-change">Use a different email or mobile</button>
+          </div>
+        </div>
+        <button class="btn-primary auth-submit" type="submit" id="lb-login-submit">Send verification code</button>
+        <div class="auth-msg" id="lb-login-message" role="status" aria-live="polite"></div>
       </form>
-      <p class="hint" style="margin-top:20px">New customers can create an account with Email OTP. You can verify and link a mobile number during sign-in, then use either email OTP or mobile SMS OTP next time. Mobile sign-in is available only for a number already linked to your verified account.</p>
-      <p class="hint" style="margin-top:8px">Mobile OTP requires an active SMS delivery provider. Standard SMS charges and carrier rules may apply.</p>
-    </div></section>`;
+      <p class="auth-fine">New to LawBull? Enter your email address to create an account. Mobile sign-in works for numbers already linked to an account; carrier SMS charges may apply. By continuing you agree to our <a href="/terms-of-service/">Terms of Service</a> and <a href="/privacy-policy/">Privacy Policy</a>.</p>
+      <div class="auth-alt"><b>Prefer to talk first?</b><span>Our team can help you sign in or answer questions before you start.</span><div class="auth-alt-btns"><a class="auth-wa" href="https://wa.me/919151670445?text=${encodeURIComponent('Hi LawBull, I need help signing in to my account.')}" target="_blank" rel="noopener">WhatsApp us</a><a class="btn-ghost" href="tel:+919151670445">Call +91 91516 70445</a></div><span>Monday to Saturday, 10 AM to 7 PM &middot; <a href="mailto:lawbull1109@gmail.com">lawbull1109@gmail.com</a></span></div>
+    </div>
+  </div></section>`;
 }
 
 function dashboardPage(){
@@ -1894,151 +1952,183 @@ function setAuthMessage(id,message,isError){
   const el=document.getElementById(id);
   if(!el) return;
   el.textContent=message;
-  el.style.color=isError?'#ff8aaa':'var(--brasslight)';
+  el.style.color=isError?'#b42318':'#067647';
   el.style.display='block';
 }
 
 function setupAuthForms(){
   const login=document.getElementById('lb-login-form');
-  if(login){
-    const method=document.getElementById('lb-login-method');
-    const email=document.getElementById('lb-login-email');
-    const phone=document.getElementById('lb-login-phone');
-    const name=document.getElementById('lb-login-name');
-    const linkPhone=document.getElementById('lb-link-phone');
-    const code=document.getElementById('lb-login-code');
-    const submit=document.getElementById('lb-login-submit');
-    const resend=document.getElementById('lb-login-resend');
-    const change=document.getElementById('lb-login-change');
-    let step='request';
-    let pendingEmail='';
-    let pendingPhone='';
-    let phoneToLink='';
+  if(!login) return;
+  const $=id=>document.getElementById(id);
+  const idInput=$('lb-login-id'), route=$('lb-login-route'), emailExtra=$('lb-email-extra');
+  const name=$('lb-login-name'), linkPhone=$('lb-link-phone');
+  const stepId=$('lb-step-id'), stepCode=$('lb-step-code'), codeTitle=$('lb-code-title'), codeSent=$('lb-code-sent');
+  const code=$('lb-login-code'), submit=$('lb-login-submit'), resend=$('lb-login-resend'), change=$('lb-login-change');
+  const greet=$('auth-greeting');
+  if(greet){const h=new Date().getHours();greet.textContent=h<12?'Good morning':h<17?'Good afternoon':'Good evening';}
+  let step='request';   // request | verify | phone-change
+  let mode='';          // email | phone
+  let target='';        // normalised email, or phone in +CC format
+  let phoneToLink='';
+  let cooldown=null;
 
-    function renderAuthStep(){
-      const byEmail=method.value==='email';
-      email.hidden=!byEmail;
-      email.required=byEmail;
-      phone.hidden=byEmail;
-      phone.required=!byEmail;
-      name.hidden=!byEmail;
-      linkPhone.hidden=!byEmail||step!=='request';
-      code.hidden=step==='request';
-      code.required=step!=='request';
-      method.disabled=step!=='request';
-      submit.textContent=step==='request'?'Send verification code':step==='phone-change'?'Verify mobile number':'Verify code and sign in';
-      resend.hidden=step==='request';
-      change.hidden=step==='request';
+  function detect(){
+    const v=idInput.value.trim();
+    emailExtra.hidden=true;
+    if(!v){mode='';route.textContent='We will send a verification code to whichever you enter.';return;}
+    if(v.includes('@')){mode='email';emailExtra.hidden=false;route.textContent='We will email you a verification code.';return;}
+    if(/^[+\d\s().-]+$/.test(v)){
+      mode='phone';
+      const p=lbNormalizePhone(v);
+      route.textContent=p?'We will text a verification code to '+p+'.':'Enter a 10-digit Indian mobile number, or include the country code.';
+      return;
     }
-    method.addEventListener('change',renderAuthStep);
-    renderAuthStep();
+    mode='';route.textContent='Enter a valid email address or mobile number.';
+  }
+  idInput.addEventListener('input',detect);
 
-    async function finishLogin(){
-      // Idempotently create/attach one CRM lead for customers; staff accounts are ignored.
-      const {error:leadSyncError}=await lbSupabase.rpc('ensure_customer_lead');
-      if(leadSyncError) console.error('LawBull CRM customer lead sync failed:',leadSyncError.message);
-      if(window.lbGaEvent) window.lbGaEvent('login', {method:method.value==='email'?'email_otp':'sms_otp'});
-      location.hash='#/dashboard';
-    }
-
-    login.addEventListener('submit',async event=>{
-      event.preventDefault();
-      const btn=submit;
-      btn.disabled=true;
-      setAuthMessage('lb-login-message','',false);
-      try{
-        if(step==='request'){
-          if(method.value==='email'){
-            pendingEmail=email.value.trim().toLowerCase();
-            phoneToLink=linkPhone.value.trim();
-            if(phoneToLink&&!/^\\+[1-9]\\d{7,14}$/.test(phoneToLink)){
-              setAuthMessage('lb-login-message','Enter the optional mobile number in international format, e.g. +919876543210.',true);return;
-            }
-            const fullName=name.value.trim();
-            const {error}=await lbSupabase.auth.signInWithOtp({
-              email:pendingEmail,
-              options:{shouldCreateUser:true,data:{full_name:fullName||undefined,lawbull_account_type:'customer'}}
-            });
-            if(error){setAuthMessage('lb-login-message',error.message,true);return;}
-            step='verify';
-            setAuthMessage('lb-login-message','A six-digit code has been sent to '+pendingEmail+'. Enter it below.',false);
-          }else{
-            pendingPhone=phone.value.trim();
-            if(!/^\\+[1-9]\\d{7,14}$/.test(pendingPhone)){
-              setAuthMessage('lb-login-message','Enter the mobile number in international format, e.g. +919876543210.',true);return;
-            }
-            const {error}=await lbSupabase.auth.signInWithOtp({
-              phone:pendingPhone,
-              options:{shouldCreateUser:false}
-            });
-            if(error){setAuthMessage('lb-login-message',error.message,true);return;}
-            step='verify';
-            setAuthMessage('lb-login-message','A six-digit SMS code has been sent to '+pendingPhone+'. Enter it below.',false);
-          }
-          renderAuthStep();
-          return;
-        }
-
-        const token=code.value.trim();
-        if(!/^\\d{6}$/.test(token)){
-          setAuthMessage('lb-login-message','Enter the six-digit verification code.',true);return;
-        }
-
-        if(step==='phone-change'){
-          const {error}=await lbSupabase.auth.verifyOtp({phone:phoneToLink,token,type:'phone_change'});
-          if(error){setAuthMessage('lb-login-message',error.message,true);return;}
-          await finishLogin();
-          return;
-        }
-
-        const result=method.value==='email'
-          ? await lbSupabase.auth.verifyOtp({email:pendingEmail,token,type:'email'})
-          : await lbSupabase.auth.verifyOtp({phone:pendingPhone,token,type:'sms'});
-        if(result.error){setAuthMessage('lb-login-message',result.error.message,true);return;}
-
-        if(method.value==='email'&&phoneToLink){
-          const currentPhone=result.data.user?.phone||'';
-          if(currentPhone!==phoneToLink){
-            const {error}=await lbSupabase.auth.updateUser({phone:phoneToLink});
-            if(error){setAuthMessage('lb-login-message','Email verified. Mobile linking could not be started: '+error.message,true);return;}
-            step='phone-change';
-            code.value='';
-            setAuthMessage('lb-login-message','Email verified. We sent a second code by SMS to '+phoneToLink+'. Enter it to link this number for future mobile sign-in.',false);
-            renderAuthStep();
-            return;
-          }
-        }
-        await finishLogin();
-      }catch(error){
-        console.error('LawBull OTP sign-in failed:',error);
-        setAuthMessage('lb-login-message','Unable to complete verification. Please try again.',true);
-      }finally{
-        btn.disabled=false;
-      }
-    });
-
-    resend.addEventListener('click',async()=>{
-      resend.disabled=true;
-      try{
-        if(step==='phone-change'){
-          const {error}=await lbSupabase.auth.updateUser({phone:phoneToLink});
-          setAuthMessage('lb-login-message',error?error.message:'A new mobile verification code has been requested.',!!error);
-        }else if(method.value==='email'){
-          const {error}=await lbSupabase.auth.signInWithOtp({email:pendingEmail,options:{shouldCreateUser:true,data:{full_name:name.value.trim()||undefined,lawbull_account_type:'customer'}}});
-          setAuthMessage('lb-login-message',error?error.message:'A new email code has been requested.',!!error);
-        }else{
-          const {error}=await lbSupabase.auth.signInWithOtp({phone:pendingPhone,options:{shouldCreateUser:false}});
-          setAuthMessage('lb-login-message',error?error.message:'A new SMS code has been requested.',!!error);
-        }
-      }catch(error){
-        setAuthMessage('lb-login-message','Unable to resend the code. Please try again.',true);
-      }finally{resend.disabled=false;}
-    });
-
-    change.addEventListener('click',()=>{
-      step='request';code.value='';setAuthMessage('lb-login-message','',false);renderAuthStep();
+  function markSteps(n){
+    document.querySelectorAll('.auth-steps li').forEach(li=>{
+      const k=Number(li.dataset.step);
+      li.classList.toggle('on',k===n);li.classList.toggle('done',k<n);
     });
   }
+  function setStep(next){
+    step=next;
+    stepId.hidden=next!=='request';
+    stepCode.hidden=next==='request';
+    submit.textContent=next==='request'?'Send verification code':next==='phone-change'?'Verify mobile and continue':'Verify and sign in';
+    change.textContent=next==='phone-change'?'Skip for now and open my dashboard':'Use a different email or mobile';
+    markSteps(next==='request'?1:2);
+    if(next==='request'){clearInterval(cooldown);idInput.focus();}else{code.value='';code.focus();}
+  }
+  function startCooldown(sec){
+    clearInterval(cooldown);
+    let left=sec;
+    resend.disabled=true;resend.textContent='Resend code in '+left+'s';
+    cooldown=setInterval(()=>{
+      left-=1;
+      if(left<=0){clearInterval(cooldown);resend.disabled=false;resend.textContent='Resend code';}
+      else resend.textContent='Resend code in '+left+'s';
+    },1000);
+  }
+  function friendly(error,ctx){
+    const m=String((error&&error.message)||'').toLowerCase();
+    if(ctx==='phone-send'&&(m.includes('signup')||m.includes('not found')||m.includes('no user')))
+      return 'This mobile number is not linked to a LawBull account yet. Enter your email address instead; after signing in you can add this number for next time.';
+    if(m.includes('provider')||(m.includes('sms')&&(m.includes('disabled')||m.includes('unsupported')||m.includes('not'))))
+      return 'Mobile codes are not available right now. Please sign in with your email address.';
+    if(m.includes('rate limit')||m.includes('security purposes')||m.includes('too many'))
+      return 'Too many attempts. Please wait a minute before requesting another code.';
+    if(m.includes('expired')||m.includes('invalid')||m.includes('token'))
+      return 'That code is incorrect or has expired. Use the latest code we sent, or request a new one.';
+    return (error&&error.message)||'Something went wrong. Please try again.';
+  }
+  function sendCode(){
+    if(mode==='email') return lbSupabase.auth.signInWithOtp({email:target,options:{shouldCreateUser:true,data:{full_name:name.value.trim()||undefined,lawbull_account_type:'customer'}}});
+    return lbSupabase.auth.signInWithOtp({phone:target,options:{shouldCreateUser:false}});
+  }
+  async function finishLogin(){
+    markSteps(3);
+    setAuthMessage('lb-login-message','Signed in. Opening your dashboard…',false);
+    // Idempotently create/attach one CRM lead for customers; staff accounts are ignored.
+    const {error:leadSyncError}=await lbSupabase.rpc('ensure_customer_lead');
+    if(leadSyncError) console.error('LawBull CRM customer lead sync failed:',leadSyncError.message);
+    if(window.lbGaEvent) window.lbGaEvent('login',{method:mode==='email'?'email_otp':'sms_otp'});
+    window.lbLoginInProgress=false;
+    location.hash='#/dashboard';
+  }
+
+  login.addEventListener('submit',async event=>{
+    event.preventDefault();
+    submit.disabled=true;
+    setAuthMessage('lb-login-message','',false);
+    try{
+      if(step==='request'){
+        detect();
+        const v=idInput.value.trim();
+        if(mode==='email'){
+          target=v.toLowerCase();
+          if(!lbIsEmail(target)){setAuthMessage('lb-login-message','Enter a valid email address, for example name@example.com.',true);idInput.focus();return;}
+          phoneToLink='';
+          if(linkPhone.value.trim()){
+            phoneToLink=lbNormalizePhone(linkPhone.value);
+            if(!phoneToLink){setAuthMessage('lb-login-message','Check the optional mobile number: use 10 digits, or include the country code.',true);linkPhone.focus();return;}
+          }
+        }else if(mode==='phone'){
+          target=lbNormalizePhone(v);
+          if(!target){setAuthMessage('lb-login-message','Enter a 10-digit Indian mobile number, or include the country code, for example +447700900123.',true);idInput.focus();return;}
+        }else{
+          setAuthMessage('lb-login-message','Enter your email address or mobile number.',true);idInput.focus();return;
+        }
+        const {error}=await sendCode();
+        if(error){setAuthMessage('lb-login-message',friendly(error,mode==='phone'?'phone-send':'email-send'),true);return;}
+        codeTitle.textContent=mode==='email'?'Check your email':'Check your phone';
+        codeSent.textContent=mode==='email'
+          ?'We emailed a verification code to '+target+'. It can take a minute to arrive; check spam or promotions if you do not see it.'
+          :'We sent a verification code by SMS to '+target+'. It can take a minute to arrive.';
+        setStep('verify');
+        startCooldown(60);
+        return;
+      }
+
+      const token=code.value.replace(/\s/g,'');
+      if(!/^\d{6,8}$/.test(token)){
+        setAuthMessage('lb-login-message','Enter the verification code from your '+(step==='phone-change'||mode==='phone'?'SMS':'email')+'.',true);code.focus();return;
+      }
+      window.lbLoginInProgress=true;
+      if(step==='phone-change'){
+        const {error}=await lbSupabase.auth.verifyOtp({phone:phoneToLink,token,type:'phone_change'});
+        if(error){setAuthMessage('lb-login-message',friendly(error),true);return;}
+        await finishLogin();
+        return;
+      }
+      const result=mode==='email'
+        ? await lbSupabase.auth.verifyOtp({email:target,token,type:'email'})
+        : await lbSupabase.auth.verifyOtp({phone:target,token,type:'sms'});
+      if(result.error){window.lbLoginInProgress=false;setAuthMessage('lb-login-message',friendly(result.error),true);return;}
+      const linkedDigits=String((result.data.user&&result.data.user.phone)||'').replace(/\D/g,'');
+      if(mode==='email'&&phoneToLink&&linkedDigits!==phoneToLink.replace(/\D/g,'')){
+        const {error}=await lbSupabase.auth.updateUser({phone:phoneToLink});
+        if(error){
+          setAuthMessage('lb-login-message','Email verified. We could not text your mobile ('+friendly(error)+') You can add it later. Opening your dashboard…',true);
+          setTimeout(finishLogin,3500);
+          return;
+        }
+        codeTitle.textContent='Verify your mobile number';
+        codeSent.textContent='Email verified. We sent a second code by SMS to '+phoneToLink+'. Enter it to link this number for future sign-in.';
+        setStep('phone-change');
+        startCooldown(60);
+        return;
+      }
+      await finishLogin();
+    }catch(error){
+      window.lbLoginInProgress=false;
+      console.error('LawBull OTP sign-in failed:',error);
+      setAuthMessage('lb-login-message','Unable to complete verification. Please check your connection and try again.',true);
+    }finally{
+      submit.disabled=false;
+    }
+  });
+
+  resend.addEventListener('click',async()=>{
+    resend.disabled=true;
+    try{
+      const {error}=step==='phone-change'?await lbSupabase.auth.updateUser({phone:phoneToLink}):await sendCode();
+      if(error){setAuthMessage('lb-login-message',friendly(error,mode==='phone'?'phone-send':''),true);resend.disabled=false;return;}
+      setAuthMessage('lb-login-message','A new code is on its way.',false);
+      startCooldown(60);
+    }catch(error){
+      setAuthMessage('lb-login-message','Unable to resend the code. Please try again.',true);resend.disabled=false;
+    }
+  });
+
+  change.addEventListener('click',()=>{
+    if(step==='phone-change'){finishLogin();return;}
+    setAuthMessage('lb-login-message','',false);
+    setStep('request');
+  });
+  code.addEventListener('input',()=>{code.value=code.value.replace(/\D/g,'').slice(0,8);});
 }
 
 function addEnquiryConsent(form){
@@ -2276,7 +2366,7 @@ function render(){
   else if(SEG[parts[0]]) html = segPage(parts[0]);
   else html = notFound();
   app.innerHTML = html;
-  document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on', a.getAttribute('href')==='#/'+parts[0]));
+  document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on', a.getAttribute('href')===(parts[0]?'#/'+parts[0]:'#/')));
   window.scrollTo(0,0);
   setupEnquiryForms();
   if(parts[0]==='login') setupAuthForms();
@@ -2386,11 +2476,12 @@ function localAnswer(q){
 
 /* ---------- AI assistant ---------- */
 /* WhatsApp: put the business number here in international format without + or spaces, e.g. 919876543210 */
-const WA_NUMBER = '';
+const WA_NUMBER = '919151670445';
 function waText(){
   const last=[...BOT.hist].reverse().find(m=>m.role==='user');
-  const page=(location.hash||'#/').replace('#','');
-  return 'Hi LawBull, I need help with: '+(last?last.text:'your services')+' (from page '+page+')';
+  const page=(location.hash||'').replace(/^#\/?/,'').split('/')[0];
+  const topic=last?last.text:(SEG[page]?SEG[page].title:(page&&!['login','dashboard','consult'].includes(page)?page.replace(/-/g,' '):'LawBull services'));
+  return 'Hi LawBull, I need help with '+topic+'. (Sent from lawbull.in)';
 }
 window.openWhatsApp=function(e){
   if(!WA_NUMBER){ if(e&&e.preventDefault)e.preventDefault(); toggleBot(true); addMsg('bot','WhatsApp chat is not switched on yet — the LawBull team still needs to add the business WhatsApp number. Meanwhile, ask me here or use Talk to an expert.',[{type:'page',path:'/consult'}]); return false; }
@@ -2458,14 +2549,14 @@ window.toggleBot = function(force){
 function mountBot(){
   if(!document.body||botEl('lb-panel'))return;
   const w=document.createElement('div');w.id='lb-wrap';
-  w.innerHTML=`<a id="lb-wa" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" onclick="return openWhatsApp(event)"><svg viewBox="0 0 32 32" width="26" height="26" fill="#fff"><path d="M16 3C9 3 3.3 8.6 3.3 15.5c0 2.4.7 4.6 1.9 6.5L3 29l7.2-2.1c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.6 12.7-12.5S23 3 16 3zm6.6 17.6c-.3.8-1.6 1.5-2.2 1.6-.6.1-1.3.1-2.1-.1-.5-.2-1.1-.4-1.9-.7-3.3-1.4-5.4-4.7-5.6-4.9-.2-.2-1.3-1.7-1.3-3.2s.8-2.3 1.1-2.6c.3-.3.6-.4.8-.4h.6c.2 0 .5-.1.7.5l1 2.3c.1.2.1.4 0 .6l-.4.6-.5.6c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.2 1c.3.2.5.2.6.4.1.2.1.9-.2 1.7z"/></svg></a>
+  w.innerHTML=`<a id="lb-wa" href="https://wa.me/${WA_NUMBER}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" onclick="return openWhatsApp(event)"><svg viewBox="0 0 32 32" width="26" height="26" fill="#fff"><path d="M16 3C9 3 3.3 8.6 3.3 15.5c0 2.4.7 4.6 1.9 6.5L3 29l7.2-2.1c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.6 12.7-12.5S23 3 16 3zm6.6 17.6c-.3.8-1.6 1.5-2.2 1.6-.6.1-1.3.1-2.1-.1-.5-.2-1.1-.4-1.9-.7-3.3-1.4-5.4-4.7-5.6-4.9-.2-.2-1.3-1.7-1.3-3.2s.8-2.3 1.1-2.6c.3-.3.6-.4.8-.4h.6c.2 0 .5-.1.7.5l1 2.3c.1.2.1.4 0 .6l-.4.6-.5.6c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.2 1c.3.2.5.2.6.4.1.2.1.9-.2 1.7z"/></svg></a>
   <button id="lb-launch" aria-label="Ask LawBull: chat with the LawBull assistant"><span>💬</span><b>Ask LawBull</b></button>
   <div id="lb-panel" role="dialog" aria-label="LawBull assistant" style="display:none">
    <div class="lbh"><div><b>LawBull Assistant</b><i>Answers about services and pricing · AI-powered</i></div><button id="lb-x" aria-label="Close">×</button></div>
    <div id="lb-msgs"></div>
    <div id="lb-chips"></div>
    <div class="lbf"><input id="lb-in" placeholder="Ask about any service or price…" autocomplete="off"><button id="lb-send" aria-label="Send">➤</button></div>
-   <a class="lbwa" href="#" target="_blank" rel="noopener" onclick="var a=document.getElementById('lb-wa');if(!openWhatsApp(event))return false;this.href=a.href;return true;">Continue this chat on WhatsApp &rarr;</a>
+   <a class="lbwa" href="https://wa.me/${WA_NUMBER}" target="_blank" rel="noopener" onclick="var a=document.getElementById('lb-wa');if(!openWhatsApp(event))return false;this.href=a.href;return true;">Continue this chat on WhatsApp &rarr;</a>
    <div class="lbn">AI replies are general information, not legal advice. Prices are indicative prototype prices.</div>
   </div>`;
   document.body.appendChild(w);
@@ -3272,6 +3363,89 @@ footer{max-width:none !important;padding-left:clamp(16px,4vw,64px) !important;pa
 #lb-launch{background:#0b3b66 !important;box-shadow:0 4px 14px rgba(0,0,0,.15) !important;animation:none !important}
 #lb-analytics-consent{color:#1f2933 !important;border-color:#d9dde3 !important;border-radius:8px !important;box-shadow:0 8px 24px rgba(0,0,0,.12) !important}#lb-analytics-consent a{color:#0b3b66 !important}#lb-analytics-reject{border-color:#0b3b66 !important;color:#0b3b66 !important;border-radius:6px !important}#lb-analytics-accept{background:#0b3b66 !important;border-radius:6px !important}#lb-analytics-accept:hover{background:#082c4d !important}
 .lb-legal{margin-top:16px;padding-top:12px;border-top:1px solid #e5e7eb;text-align:left}.lb-legal p{margin:6px 0 !important;max-width:none !important;font-size:12.5px !important;line-height:1.6 !important;color:#4b5563 !important}.lb-legal strong{color:#1f2933}.lb-legal a{color:#0b3b66 !important}
+
+/* Sign-in page (Dec 2026) */
+.auth-page{padding-top:clamp(24px,4vw,48px)!important;padding-bottom:clamp(32px,5vw,64px)!important}
+.auth-page [hidden]{display:none!important}
+.auth-wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(340px,520px);gap:clamp(20px,3vw,40px);align-items:stretch}
+.auth-welcome{background:#0b3b66;color:#e8eef5;border-radius:12px;padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;gap:18px}
+.auth-eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#9cc3e6}
+.auth-welcome h1{color:#fff!important;font-size:clamp(30px,4vw,46px)!important;line-height:1.1!important;margin:0!important}
+.auth-lead{color:#d7e3ef!important;font-size:16px!important;line-height:1.6!important;max-width:560px;margin:0!important}
+.auth-sub{color:#fff!important;font-size:15px!important;margin:6px 0 0!important}
+.auth-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.auth-list li{display:grid;gap:2px;padding-left:30px;position:relative}
+.auth-list li:before{content:"\2713";position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:#e8f1fa;color:#0b3b66;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.auth-list b{color:#fff;font-size:15px}.auth-list span{color:#c9d8e7;font-size:14px;line-height:1.5}
+.auth-trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:auto;padding-top:18px;border-top:1px solid rgba(255,255,255,.18)}
+.auth-trust div{display:grid;gap:4px;align-content:start}.auth-trust b{color:#fff;font-size:13.5px}.auth-trust span{color:#c9d8e7;font-size:12.5px;line-height:1.5}
+.auth-help{font-size:13px!important;color:#c9d8e7!important;margin:0!important;line-height:1.6!important}.auth-help a{color:#fff!important;text-decoration:underline}
+.auth-card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:clamp(22px,3vw,36px);box-shadow:0 10px 30px rgba(16,24,40,.06);display:flex;flex-direction:column;gap:18px}
+.auth-steps{list-style:none;margin:0;padding:0;display:flex;gap:8px;flex-wrap:wrap}
+.auth-steps li{display:flex;align-items:center;gap:6px;font-size:12.5px;color:#667085;padding:6px 10px;border:1px solid #e5e7eb;border-radius:999px}
+.auth-steps li span{width:18px;height:18px;border-radius:50%;background:#eef2f6;color:#475467;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.auth-steps li.on{border-color:#0b3b66;color:#0b3b66;font-weight:700}.auth-steps li.on span{background:#0b3b66;color:#fff}
+.auth-steps li.done{color:#067647;border-color:#abefc6}.auth-steps li.done span{background:#067647;color:#fff}
+#lb-login-form,.auth-step{display:grid;gap:10px}
+.auth-h{font-size:22px!important;color:#101828!important;margin:0 0 2px!important}
+#lb-login-form label{font-size:13.5px;font-weight:700;color:#344054}
+#lb-login-form label .opt{font-weight:400;color:#667085}
+#lb-login-form input{width:100%;box-sizing:border-box;padding:14px;font-size:16px;border:1px solid #d0d5dd;border-radius:8px;background:#fff;color:#101828}
+#lb-login-form input:focus{outline:none;border-color:#0b3b66;box-shadow:0 0 0 3px rgba(11,59,102,.15)}
+#lb-login-form .auth-code{font-size:26px;letter-spacing:.4em;text-align:center;font-weight:700}
+.auth-hint{font-size:13px!important;color:#475467!important;margin:0!important}
+.auth-sent{font-size:14px!important;color:#344054!important;margin:0!important;line-height:1.55!important}
+.auth-more{border:1px solid #eaecf0;border-radius:8px;padding:10px 12px}
+.auth-more summary{cursor:pointer;font-size:13.5px;color:#0b3b66;font-weight:700}
+.auth-more[open] summary{margin-bottom:10px}
+.auth-row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.auth-link{background:none;border:0;padding:0;color:#0b3b66;text-decoration:underline;font-size:14px;cursor:pointer}
+.auth-submit{width:100%;justify-content:center;text-align:center;padding:14px 18px!important;font-size:16px!important;border:0;cursor:pointer;margin-top:4px}
+.auth-submit:disabled,#lb-login-resend:disabled{opacity:.6;cursor:not-allowed}
+.auth-msg{font-size:14px;line-height:1.5}
+.auth-fine{font-size:12.5px!important;color:#667085!important;line-height:1.6!important;margin:0!important;border-top:1px solid #eaecf0;padding-top:14px}
+.auth-fine a{color:#0b3b66!important}
+@media(max-width:900px){.auth-wrap{grid-template-columns:minmax(0,1fr)}.auth-card{order:-1}.auth-trust{grid-template-columns:minmax(0,1fr)}}
+/* Segment "How it works" card */
+.fc-steps{list-style:none;margin:8px 0 0;padding:0;counter-reset:fc;display:grid;gap:14px}
+.fc-steps li{counter-increment:fc;display:grid;grid-template-columns:26px minmax(0,1fr);column-gap:12px;row-gap:2px}
+.fc-steps li:before{content:counter(fc);grid-row:span 2;width:26px;height:26px;border-radius:50%;background:#0b3b66;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.fc-steps b{font-size:14px;color:#101828}.fc-steps span{font-size:13px;color:#475467;line-height:1.5}
+.fc-note{font-size:12.5px!important;color:#667085!important;margin:16px 0 0!important;padding-top:12px;border-top:1px solid #e5e7eb}
+
+/* Expert desk cards */
+.deskhead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:30px 0 14px}
+.deskhead h3{font-size:22px!important;color:#101828!important;margin:0!important}
+.deskhead p{margin:6px 0 0!important;color:#475467!important;font-size:14px!important;max-width:720px}
+.deskhead .v-link{color:#0b3b66!important;font-weight:700;white-space:nowrap}
+.experts{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:18px!important}
+.expert{background:#fff!important;border:1px solid #e5e7eb!important;border-radius:12px!important;padding:12px 12px 14px!important;display:flex!important;flex-direction:column;gap:8px;transform:none!important;box-shadow:0 1px 2px rgba(16,24,40,.04)!important}
+.expert:hover{box-shadow:0 10px 24px rgba(16,24,40,.08)!important;border-color:#c9d6e3!important}
+.expert .ximg{border-radius:8px;overflow:hidden;background:#eef3f8;margin-bottom:6px}
+.expert .ximg img{display:block;width:100%;height:auto}
+.expert .role{font-size:11.5px!important;letter-spacing:.08em;text-transform:uppercase;color:#0b3b66!important;font-weight:700;padding:0 4px}
+.expert h4{font-size:22px!important;margin:0!important;padding:0 4px}
+.expert .exp{font-size:13.5px!important;color:#475467!important;line-height:1.5!important;margin:0!important;padding:0 4px}
+.expert .speclbl{font-size:13px;font-weight:700;color:#344054;border-top:1px solid #eaecf0;padding:10px 4px 0;margin-top:2px}
+.expert .spec{display:flex;flex-wrap:wrap;gap:6px;padding:0 4px;margin:0!important}
+.expert .spec span{background:#eef3fb!important;color:#0b3b66!important;border:0!important;border-radius:6px!important;padding:5px 9px!important;font-size:12.5px!important;font-weight:600}
+.expert .xcta{margin:auto 4px 0;display:flex;justify-content:space-between;align-items:center;background:#0b3b66;color:#fff!important;border-radius:8px;padding:12px 14px;font-weight:700;font-size:14.5px;text-decoration:none}
+.expert .xcta:hover{background:#082c4d}
+.expert .xcta span:last-child{font-size:22px;line-height:1}
+.expert .xfee{font-size:12px;color:#667085;text-align:center}
+@media(max-width:1100px){.experts{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:560px){.experts{grid-template-columns:minmax(0,1fr)!important}}
+/* Home tab */
+.tabs a.homeTab{display:inline-flex;align-items:center;gap:6px;font-weight:700}
+/* Sign-in help box */
+.auth-alt{margin-top:auto;background:#f6f8fb;border:1px solid #e5e7eb;border-radius:10px;padding:16px;display:grid;gap:8px}
+.auth-alt b{color:#101828;font-size:15px}
+.auth-alt span{font-size:13px;color:#475467;line-height:1.5}
+.auth-alt span a{color:#0b3b66}
+.auth-alt-btns{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0}
+.auth-wa{display:inline-flex;align-items:center;background:#25d366;color:#fff!important;font-weight:700;border-radius:8px;padding:10px 16px;text-decoration:none}
+.auth-wa:hover{background:#1ebe5b}
+.auth-alt .btn-ghost{padding:10px 16px!important}
 </style>
 </body></html>
 
