@@ -54,10 +54,7 @@ Keep the configured OTP expiry and token length at secure supported defaults. Te
 
 ## Signup confirmation setting
 
-Do not disable **Confirm email** automatically without checking the desired signup policy. With an OTP-only signup/login flow, the OTP itself verifies the email address. If Supabase's separate email-confirmation gate is enabled and causes an additional link step, the owner may choose to disable that gate after confirming that:
-1. public signups remain enabled;
-2. the website still requires the OTP to establish a session;
-3. no other application depends on the separate confirmation link.
+The current Supabase provider settings show **Allow new users to sign up** enabled and **Confirm email** enabled. Keep both settings enabled for the OTP-only flow: the submitted email OTP is the verification step for a new email account. Do not disable email confirmation merely to remove the link; change the **Magic Link** template to use `{{ .Token }}` instead. Recheck the provider settings after saving the template, and do not alter the signup policy unless a separate product/security decision requires it.
 
 ## Verification checklist
 
