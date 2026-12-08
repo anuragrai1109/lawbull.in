@@ -2010,14 +2010,23 @@ function setupAuthForms(){
   let target='';        // normalised email, or phone in +CC format
   let phoneToLink='';
   let cooldown=null;
+  // null = not known yet. Supabase publishes this at /auth/v1/settings; phone sign-in
+  // stays unavailable here until it is enabled with an SMS provider in Supabase.
+  let phoneEnabled=null;
+  const linkMore=linkPhone?linkPhone.closest('details'):null;
+  fetch(LB_SUPABASE_URL+'/auth/v1/settings',{headers:{apikey:LB_SUPABASE_KEY}})
+    .then(r=>r.ok?r.json():null)
+    .then(d=>{if(d&&d.external){phoneEnabled=!!d.external.phone;if(linkMore)linkMore.hidden=!phoneEnabled;if(!phoneEnabled)linkPhone.value='';detect();}})
+    .catch(()=>{});
 
   function detect(){
     const v=idInput.value.trim();
     emailExtra.hidden=true;
-    if(!v){mode='';route.textContent='We will send a verification code to whichever you enter.';return;}
+    if(!v){mode='';route.textContent=phoneEnabled===false?'We will email you a verification code.':'We will send a verification code to whichever you enter.';return;}
     if(v.includes('@')){mode='email';emailExtra.hidden=false;route.textContent='We will email you a verification code.';return;}
     if(/^[+\d\s().-]+$/.test(v)){
       mode='phone';
+      if(phoneEnabled===false){route.textContent='Mobile sign-in is not available yet. Please enter your email address.';return;}
       const p=lbNormalizePhone(v);
       route.textContent=p?'We will text a verification code to '+p+'.':'Enter a 10-digit Indian mobile number, or include the country code.';
       return;
@@ -2053,6 +2062,7 @@ function setupAuthForms(){
   }
   function friendly(error,ctx){
     const m=String((error&&error.message)||'').toLowerCase();
+    if(ctx==='phone-send'&&phoneEnabled===false) return 'Mobile sign-in is not available yet. Please enter your email address.';
     if(ctx==='phone-send'&&(m.includes('signup')||m.includes('not found')||m.includes('no user')))
       return 'This mobile number is not linked to a LawBull account yet. Enter your email address instead; after signing in you can add this number for next time.';
     if(m.includes('provider')||(m.includes('sms')&&(m.includes('disabled')||m.includes('unsupported')||m.includes('not'))))
@@ -2090,11 +2100,12 @@ function setupAuthForms(){
           target=v.toLowerCase();
           if(!lbIsEmail(target)){setAuthMessage('lb-login-message','Enter a valid email address, for example name@example.com.',true);idInput.focus();return;}
           phoneToLink='';
-          if(linkPhone.value.trim()){
+          if(phoneEnabled!==false && linkPhone.value.trim()){
             phoneToLink=lbNormalizePhone(linkPhone.value);
             if(!phoneToLink){setAuthMessage('lb-login-message','Check the optional mobile number: use 10 digits, or include the country code.',true);linkPhone.focus();return;}
           }
         }else if(mode==='phone'){
+          if(phoneEnabled===false){setAuthMessage('lb-login-message','Mobile sign-in is not available yet. Please enter your email address.',true);idInput.focus();return;}
           target=lbNormalizePhone(v);
           if(!target){setAuthMessage('lb-login-message','Enter a 10-digit Indian mobile number, or include the country code, for example +447700900123.',true);idInput.focus();return;}
         }else{
