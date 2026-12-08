@@ -1631,7 +1631,13 @@ const BLOG = [
 ];
 const app = document.getElementById('app');
 
-function seal(){return `<div class="seal-wrap"><div class="factcard"><div class="fc-h">LawBull at a glance</div><dl><div><dt>Company</dt><dd>LAWBULL PRIVATE LIMITED</dd></div><div><dt>CIN</dt><dd>U70200UP2026PTC249470</dd></div><div><dt>GSTIN</dt><dd>09AAGCL9570M1ZP</dd></div><div><dt>Registered office</dt><dd>Noida, Uttar Pradesh</dd></div><div><dt>Hours</dt><dd>Monday to Saturday, 10 AM to 7 PM</dd></div></dl><p class="fc-n">Regulated work is carried out and signed by independent chartered accountants, company secretaries and advocates.</p><a class="fc-l" href="/about/">About LawBull &rarr;</a></div></div>`}
+const HOME_FLOW = [
+  ["Share your requirement","Use a form, WhatsApp, a call or the LawBull assistant."],
+  ["Get the scope and fee","The right desk reviews it and confirms what is needed, the fee and the timeline."],
+  ["Work done by a qualified professional","Regulated work is carried out and signed by independent CAs, CSs and advocates."],
+  ["Track it in your account","Follow progress, documents and payments from your dashboard."]
+];
+function seal(){return `<div class="seal-wrap"><div class="factcard"><div class="fc-h">LawBull at a glance</div><dl><div><dt>Company</dt><dd>LAWBULL PRIVATE LIMITED</dd></div><div><dt>CIN</dt><dd>U70200UP2026PTC249470</dd></div><div><dt>GSTIN</dt><dd>09AAGCL9570M1ZP</dd></div><div><dt>Registered office</dt><dd>Noida, Uttar Pradesh</dd></div><div><dt>Hours</dt><dd>Monday to Saturday, 10 AM to 7 PM</dd></div></dl><p class="fc-n">Regulated work is carried out and signed by independent chartered accountants, company secretaries and advocates.</p></div></div>`}
 
 function blogCard(b){return `<a class="bcard" href="#/blog/${b.slug}"><span class="cat">${b.cat}</span><h3>${b.title}</h3><p>${b.excerpt}</p><span class="meta">${b.date} &middot; By ${b.author||'LawBull Editorial'}</span></a>`}
 
@@ -1692,7 +1698,7 @@ function home(){
     <h1>Every matter,<br>handled like it's <em>on the record.</em></h1>
     <p class="lead">Legal, financial, compliance and eGov service information for individuals, founders and businesses across India. Share your requirement and LawBull will help identify the relevant next step.</p>
     <div class="actions"><a class="btn-primary" href="#/consult">Request a consultation</a><a class="btn-ghost" href="#/services">Explore services</a></div></div>
-    ${seal()}
+    ${segVisual({flow:HOME_FLOW},'How LawBull works')}
   </header>
   <section style="padding-top:8px;padding-bottom:20px"><div class="catscroll">${cats}</div></section>
   <section style="padding-top:0">${foreignBar()}</section>
@@ -1733,10 +1739,10 @@ function home(){
   </section>`;
 }
 
-function segVisual(s){
+function segVisual(s,title){
   const steps=(s.flow||[]).slice(0,4);
   if(!steps.length) return '';
-  return `<div class="seal-wrap"><div class="factcard flowcard"><div class="fc-h">How it works</div><ol class="fc-steps">${steps.map(([t,d])=>`<li><b>${t}</b><span>${d}</span></li>`).join('')}</ol><p class="fc-note">Scope, fees and timelines are confirmed with you before any work starts.</p></div></div>`;
+  return `<div class="seal-wrap"><div class="factcard flowcard"><div class="fc-h">${title||'How it works'}</div><ol class="fc-steps">${steps.map(([t,d])=>`<li><b>${t}</b><span>${d}</span></li>`).join('')}</ol><p class="fc-note">Scope, fees and timelines are confirmed with you before any work starts.</p></div></div>`;
 }
 
 function segPage(id){
