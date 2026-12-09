@@ -1,14 +1,15 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     {
       "source": "/",
       "has": [
         {
           "type": "host",
-          "value": "insights.lawbull.in"
+          "value": "^insights\\.lawbull\\.in$"
         }
       ],
-      "destination": "/crm/insights/"
+      "destination": "/crm/insights/index.html"
     }
   ]
 }
