@@ -38,8 +38,8 @@ function loginForm(){
  let otpRequested=false;
  auth.innerHTML='<form id="login"><label>Email address<input id="email" type="email" required autocomplete="username"></label><label id="otplabel" hidden>Verification code<input id="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="14" placeholder="Enter email OTP"></label><button class="primary" id="loginbtn">Send email OTP</button><button type="button" class="secondary" id="resend" hidden>Resend code</button><p class="muted" id="authmsg" role="status" aria-live="polite"></p><p><a href="/crm/">Open the main CRM</a></p></form>';
  const form=$('#login'), email=$('#email'), otp=$('#otp'), label=$('#otplabel'), button=$('#loginbtn'), resend=$('#resend'), message=$('#authmsg');
- async function sendCode(){message.textContent='Sending verification code…';button.disabled=true;resend.disabled=true;const {error}=await sb.auth.signInWithOtp({email:email.value.trim(),options:{shouldCreateUser:false}});button.disabled=false;resend.disabled=false;if(error){message.textContent=error.message;return false;}otpRequested=true;label.hidden=false;email.readOnly=true;otp.required=true;button.textContent='Verify and sign in';resend.hidden=false;message.textContent='A one-time verification code has been sent to your email. Check your inbox and spam folder.';otp.focus();return true;}
- form.onsubmit=async e=>{e.preventDefault();if(!otpRequested){await sendCode();return;}const token=otp.value.replace(/\D/g,'');if(!/^[0-9]{6,10}$/.test(token)){message.textContent='Enter the verification code sent to your email.';otp.focus();return;}button.disabled=true;message.textContent='Verifying code…';const {error}=await sb.auth.verifyOtp({email:email.value.trim(),token,type:'email'});button.disabled=false;if(error){message.textContent=error.message;return;}message.textContent='Signed in. Loading management dashboard…';await boot();};
+ async function sendCode(){message.textContent='Sending verification code…';button.disabled=true;resend.disabled=true;try{const {error}=await sb.auth.signInWithOtp({email:email.value.trim(),options:{shouldCreateUser:false}});if(error){message.textContent=error.message;return false;}otpRequested=true;label.hidden=false;email.readOnly=true;otp.required=true;button.textContent='Verify and sign in';resend.hidden=false;message.textContent='A one-time verification code has been sent to your email. Check your inbox and spam folder.';otp.focus();return true;}catch(error){message.textContent='Could not contact the sign-in service: '+(error?.message||'network error')+'. Check your connection and retry.';return false;}finally{button.disabled=false;resend.disabled=false;}}
+ form.onsubmit=async e=>{e.preventDefault();if(!otpRequested){await sendCode();return;}const token=otp.value.replace(/\D/g,'');if(!/^[0-9]{6,10}$/.test(token)){message.textContent='Enter the verification code sent to your email.';otp.focus();return;}button.disabled=true;message.textContent='Verifying code…';try{const {error}=await sb.auth.verifyOtp({email:email.value.trim(),token,type:'email'});if(error){message.textContent=error.message;return;}message.textContent='Signed in. Loading management dashboard…';await boot();}catch(error){message.textContent='Verification could not complete: '+(error?.message||'network error')+'. Please retry.';}finally{button.disabled=false;}};
  resend.onclick=async()=>{await sendCode();};
 }
 function metric(label,value,sub='') {return '<div class="metric"><span>'+label+'</span><strong>'+value+'</strong><small>'+sub+'</small></div>'}
@@ -120,8 +120,9 @@ async function boot(){
  if(!liveTimer){liveTimer=setInterval(()=>{if(document.visibilityState==='visible'&&user)boot()},30000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&user)boot()});}
 }
 $('#signout').onclick=async()=>{await sb.auth.signOut();location.reload()};
-sb.auth.onAuthStateChange((_event,session)=>{if(session)boot()});
-boot();
+sb.auth.onAuthStateChange((_event,session)=>{if(session)setTimeout(()=>{boot().catch(error=>{auth.innerHTML='<div class="error">Dashboard initialisation failed: '+esc(error?.message||'unexpected error')+'</div>'})},0)});
+loginForm();
+boot().catch(error=>{auth.innerHTML='<div class="error">Sign-in initialisation failed: '+esc(error?.message||'unexpected error')+' <button type="button" onclick="location.reload()">Retry</button></div>'});
 })();
 </script>
 <script id="lawbull-pwa-install">
