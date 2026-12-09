@@ -3549,9 +3549,10 @@ footer{max-width:none !important;padding-left:clamp(16px,4vw,64px) !important;pa
   'use strict';
   const KEY='lb_auth_prompt_dismissed';
   const RETURN_KEY='lb_auth_return_to';
-  // Only placing an order needs an account. Service pages, the assistant and
-  // enquiry forms are open to everyone so every visitor can become a CRM lead.
-  const SERVICE_ROOTS=new Set(['checkout']);
+  // Service requests from the checkout-style form are enquiries, not orders:
+  // they create a CRM enquiry and take no payment, so visitors must not need an account.
+  // Add a separate auth gate only if a real order/payment flow is introduced later.
+  const SERVICE_ROOTS=new Set();
   let modal=null, modalFormReady=false, lastAllowedHash='';
   const hasSession=()=>!!(window.lbAuthSession&&window.lbAuthSession.user);
   function routeFromHash(value){
@@ -3614,14 +3615,6 @@ footer{max-width:none !important;padding-left:clamp(16px,4vw,64px) !important;pa
     const hashHref=href.startsWith('/#/')?href.slice(1):href;
     if(hashHref.startsWith('#/') && isProtectedHash(hashHref)){
       if(!requireAuth(hashHref)){event.preventDefault();event.stopImmediatePropagation();}
-    }
-  },true);
-  document.addEventListener('submit',function(event){
-    const form=event.target;
-    if(!form || !form.matches('#ckform'))return;
-    if(!hasSession()){
-      event.preventDefault();event.stopImmediatePropagation();
-      openPrompt(currentHash(),true);
     }
   },true);
   window.addEventListener('hashchange',function(){

@@ -26,9 +26,39 @@
 <header><div class="wrap bar"><div class="brand">Law<b>Bull</b> Insights</div><nav><a class="active" href="#overview">Overview</a><a href="#sales">Sales & CRM</a><a href="#people">Team</a><a href="#website">Website</a><a href="#seo">SEO</a><a href="#calling">Calling</a><a href="#connections">Connections</a></nav><button id="installapp" type="button" aria-label="Install LawBull Insights">Install app</button><button id="signout" hidden>Sign out</button></div></header>
 <main class="wrap" id="root"><section class="login"><h1>Business control centre</h1><p class="sub">Sign in with your LawBull CRM account to view authorised business data.</p><div id="auth"><p class="muted">Loading secure sign-in…</p></div></section></main>
 <footer class="wrap">LawBull internal reporting · India Standard Time · Access governed by Supabase row-level security. No call recordings or raw phone numbers are stored in this dashboard.</footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0" onerror="this.onerror=null;this.src='https://unpkg.com/@supabase/supabase-js@2.120.0/dist/umd/supabase.js'"></script>
 <script>
-(()=> {
+(function(){
+  const auth=document.getElementById('auth');
+  const sources=[
+    'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0',
+    'https://unpkg.com/@supabase/supabase-js@2.120.0/dist/umd/supabase.js'
+  ];
+  let next=0;
+  function loadNext(){
+    if(next>=sources.length){
+      if(auth)auth.innerHTML='<div class="error"><b>Secure sign-in could not start.</b><p>The authentication library could not be loaded from either provider. Check your connection or content blocker, then retry.</p><button type="button" onclick="location.reload()">Retry</button></div>';
+      return;
+    }
+    const script=document.createElement('script');
+    script.src=sources[next++];
+    script.async=true;
+    let settled=false;
+    const timeout=setTimeout(()=>{if(settled)return;settled=true;script.remove();loadNext();},8000);
+    script.onload=()=>{
+      if(settled)return;
+      settled=true;clearTimeout(timeout);
+      if(window.supabase&&typeof window.supabase.createClient==='function')window.dispatchEvent(new Event('lawbull-supabase-ready'));
+      else loadNext();
+    };
+    script.onerror=()=>{if(settled)return;settled=true;clearTimeout(timeout);loadNext();};
+    document.head.appendChild(script);
+  }
+  loadNext();
+})();
+</script>
+<script>
+(()=>{
+const start=()=>{
 const $=s=>document.querySelector(s), auth=$('#auth'), fmt=n=>Number(n||0).toLocaleString('en-IN'), money=n=>'₹'+fmt(Math.round(Number(n||0))), date=d=>new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
 if(!window.supabase||typeof window.supabase.createClient!=='function'){auth.innerHTML='<div class="error"><b>Secure sign-in could not start.</b><p>The authentication library did not load. Check your connection or content blocker, then refresh this page.</p><button type="button" onclick="location.reload()">Retry</button></div>';return;}
 const sb=window.supabase.createClient('https://tsyqqzakgpnpjjtaeajq.supabase.co','sb_publishable_4Ah7E-vJCgjqK5Te2GAouw_8IlthCVB');
@@ -123,6 +153,9 @@ $('#signout').onclick=async()=>{await sb.auth.signOut();location.reload()};
 sb.auth.onAuthStateChange((_event,session)=>{if(session)setTimeout(()=>{boot().catch(error=>{auth.innerHTML='<div class="error">Dashboard initialisation failed: '+esc(error?.message||'unexpected error')+'</div>'})},0)});
 loginForm();
 boot().catch(error=>{auth.innerHTML='<div class="error">Sign-in initialisation failed: '+esc(error?.message||'unexpected error')+' <button type="button" onclick="location.reload()">Retry</button></div>'});
+};
+if(window.supabase&&typeof window.supabase.createClient==='function')start();
+else window.addEventListener('lawbull-supabase-ready',start,{once:true});
 })();
 </script>
 <script id="lawbull-pwa-install">
