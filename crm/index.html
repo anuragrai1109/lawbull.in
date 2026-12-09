@@ -321,10 +321,10 @@ const fromCamp=r=>({id:r.id,name:r.name,ch:r.channel,seg:r.audience,aud:r.audien
 const fromAct=r=>{const d=new Date(r.created_at);const same=d.toDateString()===new Date().toDateString();return{t:same?d.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',hour12:false}):d.toLocaleDateString('en-IN',{day:'numeric',month:'short'}),name:nameOf(r.actor)||'Someone',what:r.action}};
 async function loadAll(){
  const [l,q,i,c,a]=await Promise.all([
-  sb.from('crm_leads').select('*').order('created_at',{ascending:true}).limit(2000),
-  sb.from('crm_quotes').select('*').order('created_at',{ascending:false}).limit(1000),
-  sb.from('crm_invoices').select('*').order('issued_on',{ascending:false}).limit(1000),
-  sb.from('crm_campaigns').select('*').order('created_at',{ascending:false}).limit(500),
+  sb.from('crm_leads').select('*').eq('is_demo',false).order('created_at',{ascending:true}).limit(2000),
+  sb.from('crm_quotes').select('*').eq('is_demo',false).order('created_at',{ascending:false}).limit(1000),
+  sb.from('crm_invoices').select('*').eq('is_demo',false).order('issued_on',{ascending:false}).limit(1000),
+  sb.from('crm_campaigns').select('*').eq('is_demo',false).order('created_at',{ascending:false}).limit(500),
   sb.from('crm_activity').select('*').order('created_at',{ascending:false}).limit(30)]);
  const bad=[l,q,i,c,a].find(x=>x.error);
  if(bad){console.error('CRM load failed:',bad.error.message);toast(/relation|does not exist/i.test(bad.error.message)?'CRM tables are missing: run crm/crm.sql':'Could not load CRM data');return}
