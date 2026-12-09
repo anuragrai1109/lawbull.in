@@ -3543,12 +3543,15 @@ footer{max-width:none !important;padding-left:clamp(16px,4vw,64px) !important;pa
 .auth-alt .btn-ghost{padding:10px 16px!important}
 </style>
 
+<script src="/assets/js/lb-gate.js" defer></script>
 <script id="lawbull-service-access-gate">
 (function(){
   'use strict';
   const KEY='lb_auth_prompt_dismissed';
   const RETURN_KEY='lb_auth_return_to';
-  const SERVICE_ROOTS=new Set(['services','consult','consultation','checkout','vehicle','challan','advisory','global','foreign','exim','more','software','drafting','registration','tax','notices','affidavit','egov','india','financials','join','ai']);
+  // Only placing an order needs an account. Service pages, the assistant and
+  // enquiry forms are open to everyone so every visitor can become a CRM lead.
+  const SERVICE_ROOTS=new Set(['checkout']);
   let modal=null, modalFormReady=false, lastAllowedHash='';
   const hasSession=()=>!!(window.lbAuthSession&&window.lbAuthSession.user);
   function routeFromHash(value){
@@ -3557,7 +3560,7 @@ footer{max-width:none !important;padding-left:clamp(16px,4vw,64px) !important;pa
   }
   function isProtectedHash(value){
     const p=routeFromHash(value); if(!p.length)return false;
-    return SERVICE_ROOTS.has(p[0]) || (typeof SEG!=='undefined' && !!SEG[p[0]]);
+    return SERVICE_ROOTS.has(p[0]);
   }
   function currentHash(){return location.hash||'#/';}
   function openPrompt(returnTo,showLogin){
@@ -3568,7 +3571,7 @@ footer{max-width:none !important;padding-left:clamp(16px,4vw,64px) !important;pa
     modal.setAttribute('role','dialog');
     modal.setAttribute('aria-modal','true');
     modal.setAttribute('aria-label','Sign in to continue');
-    modal.innerHTML='<div class="lb-gate-backdrop"></div><section class="lb-gate-panel"><button type="button" class="lb-gate-close" aria-label="Close sign-in prompt">×</button><div class="lb-gate-heading"><span class="lb-gate-kicker">LAWBULL ACCOUNT</span><h2>Sign in when you are ready</h2><p>Browse public information freely. Sign in is required to view service details, submit an enquiry or place an order.</p></div><div class="lb-gate-login"></div></section>';
+    modal.innerHTML='<div class="lb-gate-backdrop"></div><section class="lb-gate-panel"><button type="button" class="lb-gate-close" aria-label="Close sign-in prompt">×</button><div class="lb-gate-heading"><span class="lb-gate-kicker">LAWBULL ACCOUNT</span><h2>Sign in to place your order</h2><p>We will send a one-time code to your email. Your account lets you track this order and its payments. Prefer to talk first? Send an enquiry or WhatsApp us, no sign-in needed.</p></div><div class="lb-gate-login"></div></section>';
     document.body.appendChild(modal);
     const close=()=>{modal.hidden=true;modal.setAttribute('aria-hidden','true');try{sessionStorage.setItem(KEY,'1');}catch(e){}};
     modal.querySelector('.lb-gate-close').addEventListener('click',close);
@@ -3611,15 +3614,11 @@ footer{max-width:none !important;padding-left:clamp(16px,4vw,64px) !important;pa
     const hashHref=href.startsWith('/#/')?href.slice(1):href;
     if(hashHref.startsWith('#/') && isProtectedHash(hashHref)){
       if(!requireAuth(hashHref)){event.preventDefault();event.stopImmediatePropagation();}
-      return;
-    }
-    if(/^\/(services|global)\//.test(href)||/^https?:\/\/(www\.)?lawbull\.in\/(services|global)\//.test(href)){
-      if(!hasSession()){event.preventDefault();event.stopImmediatePropagation();openPrompt(href,true);}
     }
   },true);
   document.addEventListener('submit',function(event){
     const form=event.target;
-    if(!form || !form.matches('#app form.form, #ckform'))return;
+    if(!form || !form.matches('#ckform'))return;
     if(!hasSession()){
       event.preventDefault();event.stopImmediatePropagation();
       openPrompt(currentHash(),true);
@@ -3639,9 +3638,8 @@ footer{max-width:none !important;padding-left:clamp(16px,4vw,64px) !important;pa
   window.addEventListener('lb-auth-session-updated',function(){if(hasSession())closeModal();});
   function initialPrompt(){
     if(hasSession())return;
-    if(isProtectedHash(currentHash())){openPrompt(currentHash(),true);return;}
-    let dismissed=false;try{dismissed=sessionStorage.getItem(KEY)==='1';}catch(e){}
-    if(!dismissed)openPrompt('',false);
+    // The welcome invitation is the small card from /assets/js/lb-gate.js.
+    if(isProtectedHash(currentHash())){openPrompt(currentHash(),true);}
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initialPrompt,{once:true});else initialPrompt();
   const style=document.createElement('style');
