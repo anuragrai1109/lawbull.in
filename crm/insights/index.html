@@ -24,14 +24,15 @@
 <script defer src="/_vercel/speed-insights/script.js"></script>
 </head><body>
 <header><div class="wrap bar"><div class="brand">Law<b>Bull</b> Insights</div><nav><a class="active" href="#overview">Overview</a><a href="#sales">Sales & CRM</a><a href="#people">Team</a><a href="#website">Website</a><a href="#seo">SEO</a><a href="#calling">Calling</a><a href="#connections">Connections</a></nav><button id="installapp" type="button" aria-label="Install LawBull Insights">Install app</button><button id="signout" hidden>Sign out</button></div></header>
-<main class="wrap" id="root"><section class="login"><h1>Business control centre</h1><p class="sub">Sign in with your LawBull CRM account to view authorised business data.</p><div id="auth"></div></section></main>
+<main class="wrap" id="root"><section class="login"><h1>Business control centre</h1><p class="sub">Sign in with your LawBull CRM account to view authorised business data.</p><div id="auth"><p class="muted">Loading secure sign-in…</p></div></section></main>
 <footer class="wrap">LawBull internal reporting · India Standard Time · Access governed by Supabase row-level security. No call recordings or raw phone numbers are stored in this dashboard.</footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0" onerror="this.onerror=null;this.src='https://unpkg.com/@supabase/supabase-js@2.120.0/dist/umd/supabase.js'"></script>
 <script>
 (()=> {
+const $=s=>document.querySelector(s), auth=$('#auth'), fmt=n=>Number(n||0).toLocaleString('en-IN'), money=n=>'₹'+fmt(Math.round(Number(n||0))), date=d=>new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+if(!window.supabase||typeof window.supabase.createClient!=='function'){auth.innerHTML='<div class="error"><b>Secure sign-in could not start.</b><p>The authentication library did not load. Check your connection or content blocker, then refresh this page.</p><button type="button" onclick="location.reload()">Retry</button></div>';return;}
 const sb=window.supabase.createClient('https://tsyqqzakgpnpjjtaeajq.supabase.co','sb_publishable_4Ah7E-vJCgjqK5Te2GAouw_8IlthCVB');
-const $=s=>document.querySelector(s), fmt=n=>Number(n||0).toLocaleString('en-IN'), money=n=>'₹'+fmt(Math.round(Number(n||0))), date=d=>new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
-let user=null, role='', liveTimer=null, liveChannel=null, liveRefreshQueued=false, didHashScroll=false; const auth=$('#auth');
+let user=null, role='', liveTimer=null, liveChannel=null, liveRefreshQueued=false, didHashScroll=false;
  function scheduleLiveRefresh(){if(liveRefreshQueued)return;liveRefreshQueued=true;setTimeout(()=>{liveRefreshQueued=false;if(user&&document.visibilityState==='visible')boot()},500);}
 function loginForm(){
  let otpRequested=false;
