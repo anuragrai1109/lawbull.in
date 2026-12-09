@@ -2090,7 +2090,7 @@ function setupAuthForms(){
     if(window.lbGaEvent) window.lbGaEvent('login',{method:mode==='email'?'email_otp':'sms_otp'});
     window.lbLoginInProgress=false;
     const returnTo=sessionStorage.getItem('lb_auth_return_to');
-    if(returnTo){sessionStorage.removeItem('lb_auth_return_to');if(/^\/services\//.test(returnTo))location.assign(returnTo);else location.hash=returnTo;}
+    if(returnTo){sessionStorage.removeItem('lb_auth_return_to');if(/^\/[^\/#]/.test(returnTo))location.assign(returnTo);else location.hash=returnTo;}
     else location.hash='#/dashboard';
   }
 
@@ -3613,7 +3613,7 @@ footer{max-width:none !important;padding-left:clamp(16px,4vw,64px) !important;pa
       if(!requireAuth(hashHref)){event.preventDefault();event.stopImmediatePropagation();}
       return;
     }
-    if(/^\/services\//.test(href)||/^https?:\/\/www?\.lawbull\.in\/services\//.test(href)){
+    if(/^\/(services|global)\//.test(href)||/^https?:\/\/(www\.)?lawbull\.in\/(services|global)\//.test(href)){
       if(!hasSession()){event.preventDefault();event.stopImmediatePropagation();openPrompt(href,true);}
     }
   },true);
