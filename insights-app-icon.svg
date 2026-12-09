@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="LawBull Insights">
+<rect width="512" height="512" rx="104" fill="#0b3b66"/>
+<path d="M126 104h58v245h145v58H126z" fill="#fff"/>
+<path d="M245 104h58v187h-58z" fill="#9cc3e6"/>
+<path d="M324 104h62v303h-62z" fill="#fff"/>
+<circle cx="354" cy="75" r="22" fill="#9cc3e6"/>
+</svg>
