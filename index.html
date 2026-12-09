@@ -1297,8 +1297,13 @@ window.wzSubmit = async function(){
   // Contact details stay in named keys; the matter details go into one text field so CRM
   // phone/email detection cannot pick up an amount or a date from the brief by mistake.
   const payload={'Full name':name.slice(0,200),'Mobile number':phone,'Service':it.name.slice(0,200),
-    'Details':it.fields.map(f=>f[1]+': '+(WZ.v[f[0]]||'—')).join('\n').slice(0,6000)};
+    'Details':it.fields.map(f=>f[1]+': '+(WZ.v[f[0]]||'—')).join('\n').slice(0,6000),
+    'Service request consent':'yes','Service consent timestamp':new Date().toISOString(),
+    'Consent text version':'service-enquiry-v1-2026-12-09'};
   if(email) payload['Email address']=email.slice(0,200);
+  const marketingConsent=g('wzc-marketing');
+  payload['Marketing email consent']=marketingConsent&&marketingConsent.checked?'yes':'no';
+  if(marketingConsent&&marketingConsent.checked) payload['Marketing consent timestamp']=new Date().toISOString();
   if(m) payload['Method']=String(m[1]).slice(0,200);
   if(adds.length) payload['Add-ons']=adds.join(', ').slice(0,500);
   try{const attr=JSON.parse(sessionStorage.getItem('lawbull_attr')||'{}');Object.keys(attr).forEach(k=>{if(attr[k]&&!payload[k])payload[k]=String(attr[k]).slice(0,300);});}catch(e){}
@@ -1367,7 +1372,8 @@ function wzRender(){
         <div class="fgrid2 wzcontact"><div class="fld"><label for="wzc-name">Full name <i>*</i></label><input id="wzc-name" autocomplete="name" maxlength="200" value="${esc((me&&me.user_metadata&&me.user_metadata.full_name)||'')}"></div>
         <div class="fld"><label for="wzc-phone">Mobile number <i>*</i></label><input id="wzc-phone" type="tel" autocomplete="tel" placeholder="98765 43210" value="${esc((me&&me.phone)?'+'+String(me.phone).replace(/^\+/,''):'')}"></div>
         <div class="fld wide"><label for="wzc-email">Email address</label><input id="wzc-email" type="email" autocomplete="email" value="${esc((me&&me.email)||'')}"></div>
-        <label class="chk wide" style="grid-column:1/-1"><input type="checkbox" id="wzc-consent"> I agree to LawBull storing these details, and the pages I viewed on this visit, to respond to my request.</label></div>
+        <label class="chk wide" style="grid-column:1/-1"><input type="checkbox" id="wzc-consent"> I agree to LawBull storing these details, and the pages I viewed on this visit, to respond to my request.</label>
+        <label class="chk wide" style="grid-column:1/-1"><input type="checkbox" id="wzc-marketing"> Optional: email me LawBull guides, product updates and offers. I can unsubscribe at any time.</label></div>
         <p class="hint">Nothing is charged now. The LawBull team will confirm the scope and the final fee with you before any payment.</p><button class="btn-primary" id="wz-send" onclick="wzSubmit()">Send request</button><div class="confirm" id="wz-msg" role="status" aria-live="polite"></div>`;
       } else {
         body=`<div class="okbox"><h4>Request sent</h4><p>Thank you. The LawBull team will contact you on ${esc(WZ.sentTo||'the number you gave')} to confirm the scope and fee. Here is how your request will move:</p>${trackerFor(WZ.seg,WZ.method)}<button class="btn-ghost btn-sm" onclick="wzInit('${WZ.seg}')">Start another</button></div>`;
@@ -2195,6 +2201,10 @@ function addEnquiryConsent(form){
   label.style.cssText='grid-column:1/-1;font-size:12px;line-height:1.5;color:var(--ink-soft);display:flex;gap:8px;align-items:flex-start';
   label.innerHTML='<input type="checkbox" required data-privacy-consent style="margin-top:3px"> I agree to LawBull storing these details, and the pages I viewed on this visit, to respond to my request.';
   form.insertBefore(label,button);
+  const marketing=document.createElement('label');
+  marketing.style.cssText='grid-column:1/-1;font-size:12px;line-height:1.5;color:var(--ink-soft);display:flex;gap:8px;align-items:flex-start';
+  marketing.innerHTML='<input type="checkbox" data-marketing-consent style="margin-top:3px"> Optional: email me LawBull guides, product updates and offers. I can unsubscribe at any time.';
+  form.insertBefore(marketing,button);
 }
 
 function setupEnquiryForms(){
@@ -2211,6 +2221,12 @@ function setupEnquiryForms(){
         const value=field.tagName==='SELECT'?(field.selectedOptions[0]?.textContent||''):field.value;
         if(String(value).trim()) payload[key]=String(value).trim().slice(0,2000);
       });
+      payload['Service request consent']='yes';
+      payload['Service consent timestamp']=new Date().toISOString();
+      payload['Consent text version']='service-enquiry-v1-2026-12-09';
+      const marketingConsent=form.querySelector('[data-marketing-consent]');
+      payload['Marketing email consent']=marketingConsent&&marketingConsent.checked?'yes':'no';
+      if(marketingConsent&&marketingConsent.checked) payload['Marketing consent timestamp']=new Date().toISOString();
       if(JSON.stringify(payload).length>12000){
         if(confirm){confirm.textContent='This request is too large. Shorten the details and try again.';confirm.style.color='#ff8aaa';}
         return;
@@ -2511,6 +2527,7 @@ function checkoutPage(id){
    <form class="form" id="ckform"><input required placeholder="Full name"><input required type="tel" placeholder="Mobile number"><input type="email" placeholder="Email address">
    <textarea placeholder="Anything we should know about your requirement (optional)"></textarea>
    <label class="chk" style="grid-column:1/-1;font-size:12px;line-height:1.5"><input type="checkbox" required data-ck-consent> I agree to LawBull storing these details, and the pages I viewed on this visit, to respond to my request.</label>
+   <label class="chk" style="grid-column:1/-1;font-size:12px;line-height:1.5"><input type="checkbox" data-marketing-consent> Optional: email me LawBull guides, product updates and offers. I can unsubscribe at any time.</label>
    <button class="btn-primary" type="submit">Send request</button>
    <div class="confirm" id="ckok"></div></form></div>
   <div class="ckcard sumcard"><h4>Order summary</h4><div class="ckline"><b>${esc(s.name)}</b><span>${rupee(s.price)}</span></div><p class="hint">${esc(s.unit)}</p>${(VEH.plate&&/^veh-|egov-challan/.test(s.id))?'<p class="hint">Vehicle: <b>'+esc(fmtPlate(VEH.plate))+'</b></p>':''}<p class="hint">${esc(s.desc)}</p>
@@ -2528,6 +2545,12 @@ window.ckDone = async function(form){
   if(email&&!lbIsEmail(email)){say('Check the email address.',true);return;}
   const payload={'Full name':name.slice(0,200),'Mobile number':phone,'Service':sv?sv.name.slice(0,200):'Service request'};
   if(email) payload['Email address']=email.slice(0,200);
+  payload['Service request consent']='yes';
+  payload['Service consent timestamp']=new Date().toISOString();
+  payload['Consent text version']='service-enquiry-v1-2026-12-09';
+  const marketingConsent=form.querySelector('[data-marketing-consent]');
+  payload['Marketing email consent']=marketingConsent&&marketingConsent.checked?'yes':'no';
+  if(marketingConsent&&marketingConsent.checked) payload['Marketing consent timestamp']=new Date().toISOString();
   if(sv) payload['Indicative price']=rupee(sv.price);
   if(notes&&notes.value.trim()) payload['Details']=notes.value.trim().slice(0,2000);
   if(VEH.plate&&sv&&/^veh-|egov-challan/.test(sv.id)) payload['Vehicle']=fmtPlate(VEH.plate);
