@@ -2447,7 +2447,7 @@ function render(){
   const hash = location.hash.replace(/^#\/?/,'');
   const parts = hash.split('/').filter(Boolean);
   // Pages stay readable for every visitor (and search engines); only the dashboard and placing an order need an account.
-  const protectedRoots = new Set(['dashboard','checkout']);
+  const protectedRoots = new Set(['dashboard']);
   const requiresAccount = protectedRoots.has(parts[0]);
   const showAuthModal = (requiresAccount || parts[0]==='login') && lbAuthReady && !lbAuthSession;
   if(requiresAccount && !lbAuthReady){
