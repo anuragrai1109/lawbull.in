@@ -1952,6 +1952,10 @@ function loginPage(){
         <li data-step="3"><span>3</span>Your dashboard</li>
       </ol>
       <form id="lb-login-form" data-auth novalidate>
+        <div class="lb-login-method" role="group" aria-label="Choose sign-in method" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px">
+          <button type="button" id="lb-login-email-mode" class="btn-primary" aria-pressed="true" style="width:100%;padding:12px;border-radius:8px">Email</button>
+          <button type="button" id="lb-login-phone-mode" class="btn-ghost" aria-pressed="false" style="width:100%;padding:12px;border-radius:8px">Mobile number</button>
+        </div>
         <div id="lb-step-id" class="auth-step">
           <h2 class="auth-h">Sign in or create an account</h2>
           <label for="lb-login-id">Email address or mobile number</label>
@@ -2045,7 +2049,9 @@ function setupAuthForms(){
   const stepId=$('lb-step-id'), stepCode=$('lb-step-code'), codeTitle=$('lb-code-title'), codeSent=$('lb-code-sent');
   const code=$('lb-login-code'), submit=$('lb-login-submit'), resend=$('lb-login-resend'), change=$('lb-login-change');
   const greet=$('auth-greeting');
+  const emailMode=$('lb-login-email-mode'), phoneMode=$('lb-login-phone-mode');
   if(greet){const h=new Date().getHours();greet.textContent=h<12?'Good morning':h<17?'Good afternoon':'Good evening';}
+  let selectedChannel='email';
   let step='request';   // request | verify | phone-change
   let mode='';          // email | phone
   let target='';        // normalised email, or phone in +CC format
@@ -2063,19 +2069,42 @@ function setupAuthForms(){
   function detect(){
     const v=idInput.value.trim();
     emailExtra.hidden=true;
-    if(!v){mode='';route.textContent=phoneEnabled===false?'We will email you a verification code.':'We will send a verification code to whichever you enter.';return;}
-    if(v.includes('@')){mode='email';emailExtra.hidden=false;if(linkMore)linkMore.hidden=phoneEnabled===false;route.textContent='We will email you a verification code.';return;}
-    if(/^[+\d\s().-]+$/.test(v)){
-      mode='phone';
-      if(phoneEnabled===false){route.textContent='Mobile sign-in is not available yet. Please enter your email address.';return;}
-      emailExtra.hidden=false;if(linkMore)linkMore.hidden=true;
-      const p=lbNormalizePhone(v);
-      route.textContent=p?'We will text a verification code to '+p+'.':'Enter a 10-digit Indian mobile number, or include the country code.';
+    if(selectedChannel==='email'){
+      mode='email';
+      if(!v){route.textContent='We will email you a verification code.';return;}
+      emailExtra.hidden=false;
+      if(linkMore)linkMore.hidden=phoneEnabled===false;
+      route.textContent=lbIsEmail(v)?'We will email a verification code to '+v.toLowerCase()+'.':'Enter a valid email address, for example name@example.com.';
       return;
     }
-    mode='';route.textContent='Enter a valid email address or mobile number.';
+    mode='phone';
+    if(!v){route.textContent=phoneEnabled===false?'Mobile OTP is not enabled in the Supabase Phone provider yet. Enter your number after the provider is enabled.':'Enter your mobile number. We will send a verification code by SMS.';return;}
+    const p=lbNormalizePhone(v);
+    if(phoneEnabled===false){route.textContent='Mobile OTP is not enabled in Supabase Authentication → Sign In / Providers → Phone yet. Enable Phone to use this option.';return;}
+    if(!p){route.textContent='Enter a 10-digit Indian mobile number, or include the country code.';return;}
+    route.textContent='We will text a verification code to '+p+'.';
   }
+  function selectChannel(channel){
+    selectedChannel=channel;
+    mode=channel;
+    idInput.value='';
+    code.value='';
+    idInput.setAttribute('inputmode',channel==='phone'?'tel':'email');
+    idInput.setAttribute('autocomplete',channel==='phone'?'tel':'username');
+    idInput.placeholder=channel==='phone'?'+91 98765 43210':'name@example.com';
+    emailMode.className=channel==='email'?'btn-primary':'btn-ghost';
+    phoneMode.className=channel==='phone'?'btn-primary':'btn-ghost';
+    emailMode.setAttribute('aria-pressed',String(channel==='email'));
+    phoneMode.setAttribute('aria-pressed',String(channel==='phone'));
+    emailExtra.hidden=true;
+    setAuthMessage('lb-login-message','',false);
+    detect();
+    idInput.focus();
+  }
+  emailMode.addEventListener('click',()=>selectChannel('email'));
+  phoneMode.addEventListener('click',()=>selectChannel('phone'));
   idInput.addEventListener('input',detect);
+  detect();
 
   function markSteps(n){
     document.querySelectorAll('.auth-steps li').forEach(li=>{
