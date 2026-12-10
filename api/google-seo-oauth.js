@@ -49,7 +49,7 @@ async function rpc(name, body) {
   const key = serviceKey();
   const response = await fetch(SUPABASE_URL + '/rest/v1/rpc/' + name, {
     method: 'POST',
-    headers: { apikey: key, Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
+    headers: { apikey: key, ...(key.startsWith('sb_secret_') ? {} : { Authorization: 'Bearer ' + key }), 'Content-Type': 'application/json' },
     body: JSON.stringify(body)
   });
   if (!response.ok) throw new Error('Secure Google token store returned HTTP ' + response.status);
@@ -117,8 +117,7 @@ async function callback(req, res, url) {
       p_ciphertext: sealed.ciphertext,
       p_iv: sealed.iv,
       p_tag: sealed.tag,
-      p_scope: String(token.scope || (PROVIDER_SCOPES[row.provider] || []).join(' ')),
-      p_provider: row.provider
+      p_scope: String(token.scope || PROVIDER_SCOPES.google_seo.join(' '))
     });
     return redirect(res, 'https://insights.lawbull.in/#seo');
   } catch (_) {
@@ -151,8 +150,7 @@ module.exports = async function handler(req, res) {
     await rpc('insert_google_oauth_state', {
       p_state_hash: stateHash,
       p_user_id: user.id,
-      p_expires_at: new Date(Date.now() + 10 * 60 * 1000).toISOString(),
-      p_provider: provider
+      p_expires_at: new Date(Date.now() + 10 * 60 * 1000).toISOString()
     });
     const auth = new URL('https://accounts.google.com/o/oauth2/v2/auth');
     auth.searchParams.set('client_id', process.env.GOOGLE_OAUTH_CLIENT_ID);
