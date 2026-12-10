@@ -2409,14 +2409,16 @@ async function recordPageView(route){
     let sessionId=sessionStorage.getItem(key);
     if(!sessionId){sessionId=crypto.randomUUID();sessionStorage.setItem(key,sessionId);}
     const url=new URL(location.href);
+    let firstTouch={};try{firstTouch=JSON.parse(sessionStorage.getItem('lawbull_attr')||'{}');}catch(e){}
+    let firstReferrerHost='';try{firstReferrerHost=firstTouch.Referrer?new URL(firstTouch.Referrer).hostname:'';}catch(e){}
     lbSupabase.from('website_events').insert({
       session_id:sessionId,event_name:'page_view',
       page_path:(location.pathname+location.hash).slice(0,200),
       page_title:document.title.slice(0,200),
-      referrer_host:(document.referrer?new URL(document.referrer).hostname:'').slice(0,200),
-      utm_source:(url.searchParams.get('utm_source')||'').slice(0,200),
-      utm_medium:(url.searchParams.get('utm_medium')||'').slice(0,200),
-      utm_campaign:(url.searchParams.get('utm_campaign')||'').slice(0,200)
+      referrer_host:(firstReferrerHost|| (document.referrer?new URL(document.referrer).hostname:'')).slice(0,200),
+      utm_source:(firstTouch.utm_source||url.searchParams.get('utm_source')||'').slice(0,200),
+      utm_medium:(firstTouch.utm_medium||url.searchParams.get('utm_medium')||'').slice(0,200),
+      utm_campaign:(firstTouch.utm_campaign||url.searchParams.get('utm_campaign')||'').slice(0,200)
     }).then(({error})=>{if(error&&!/website_events/i.test(error.message))console.warn('LawBull BI event:',error.message);});
   } catch(e) { console.warn('LawBull BI page event skipped:',e.message); }
 }
