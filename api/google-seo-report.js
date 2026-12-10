@@ -48,7 +48,7 @@ async function rpc(name) {
   const key = serviceKey();
   const response = await fetch(SUPABASE_URL + '/rest/v1/rpc/' + name, {
     method: 'POST',
-    headers: { apikey: key, Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
+    headers: { apikey: key, ...(key.startsWith('sb_secret_') ? {} : { Authorization: 'Bearer ' + key }), 'Content-Type': 'application/json' },
     body: '{}'
   });
   if (!response.ok) throw new Error('Secure Google token store is unavailable.');
