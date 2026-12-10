@@ -68,6 +68,32 @@ async function googleJson(url, token, body) {
   }
   return data;
 }
+// GA4 Realtime API: activity in the last 30 minutes (Google's own real-time view).
+async function realtimeReport(access, email) {
+  const url = 'https://analyticsdata.googleapis.com/v1beta/properties/' + GA4_PROPERTY_ID + ':runRealtimeReport';
+  const [last5, last30, byMinute, byPage, byCountry] = await Promise.allSettled([
+    googleJson(url, access, { metrics: [{ name: 'activeUsers' }], minuteRanges: [{ startMinutesAgo: 4, endMinutesAgo: 0 }] }),
+    googleJson(url, access, { metrics: [{ name: 'activeUsers' }, { name: 'screenPageViews' }], minuteRanges: [{ startMinutesAgo: 29, endMinutesAgo: 0 }] }),
+    googleJson(url, access, { dimensions: [{ name: 'minutesAgo' }], metrics: [{ name: 'activeUsers' }, { name: 'screenPageViews' }], limit: 30 }),
+    googleJson(url, access, { dimensions: [{ name: 'unifiedScreenName' }], metrics: [{ name: 'activeUsers' }, { name: 'screenPageViews' }], limit: 10 }),
+    googleJson(url, access, { dimensions: [{ name: 'country' }, { name: 'deviceCategory' }], metrics: [{ name: 'activeUsers' }], limit: 10 })
+  ]);
+  const rows = (r, map) => (r.status === 'fulfilled' && r.value.rows || []).map(map);
+  const minutes = rows(byMinute, r => ({ minutesAgo: Number(r.dimensionValues[0].value), activeUsers: Number(r.metricValues[0].value || 0), pageViews: Number(r.metricValues[1].value || 0) }));
+  const first = (r, i) => r.status === 'fulfilled' && r.value.rows && r.value.rows[0] ? Number(r.value.rows[0].metricValues[i].value || 0) : 0;
+  return {
+    configured: true, connected: true, realtime: true, connectedEmail: email,
+    available: last30.status === 'fulfilled',
+    error: last30.status === 'rejected' ? String(last30.reason && last30.reason.message || 'unavailable') : null,
+    activeUsers5: first(last5, 0),
+    activeUsers30: first(last30, 0),
+    pageViews30: first(last30, 1),
+    minutes,
+    pages: rows(byPage, r => ({ page: r.dimensionValues[0].value, activeUsers: Number(r.metricValues[0].value || 0), pageViews: Number(r.metricValues[1].value || 0) })),
+    places: rows(byCountry, r => ({ country: r.dimensionValues[0].value, device: r.dimensionValues[1].value, activeUsers: Number(r.metricValues[0].value || 0) })),
+    fetchedAt: new Date().toISOString()
+  };
+}
 module.exports = async function handler(req, res) {
   if (req.method !== 'GET') return send(res, 405, { error: 'Method not allowed' });
   try {
@@ -92,6 +118,7 @@ module.exports = async function handler(req, res) {
     const token = await tokenRes.json();
     if (!tokenRes.ok || !token.access_token) return send(res, 502, { configured: true, connected: false, error: 'Google authorisation expired or was revoked. Reconnect the Google account.' });
     const access = token.access_token;
+    if (/[?&]realtime=1\b/.test(req.url || '')) return send(res, 200, await realtimeReport(access, row.connected_email));
     const [ga4, gsc] = await Promise.allSettled([
       googleJson('https://analyticsdata.googleapis.com/v1beta/properties/' + GA4_PROPERTY_ID + ':runReport', access, {
         dateRanges: [{ startDate: '28daysAgo', endDate: 'today' }],
