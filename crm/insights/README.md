@@ -112,3 +112,14 @@ Sign the exact raw request body with HMAC-SHA256 using `CALL_WEBHOOK_SECRET` and
 - **Activation:** In Bing Webmaster Tools, open Settings → API Access and generate an API key. Add it to the `lawbull.in` Vercel project as `BING_WEBMASTER_API_KEY` for Production, then redeploy. The property must be verified in that Bing account. The dashboard reports setup required until the key is configured.
 - Uses the JSON/REST protocol. Microsoft announced SOAP and POX endpoint retirement effective 31 August 2026; do not use those legacy endpoints.
 - Never commit the API key or paste it into the dashboard/browser.
+
+
+## Native Google Analytics 4 + Search Console API — 2026-12-10
+- Added server-side OAuth endpoints: `POST /api/google-seo-oauth?action=start`, Google callback `GET /api/google-seo-oauth?action=callback`, and `GET /api/google-seo-report`.
+- Reporting scopes are read-only: `analytics.readonly` and `webmasters.readonly`. GA4 property is `567783701`; Search Console property is `sc-domain:lawbull.in`.
+- Google refresh tokens are encrypted using AES-256-GCM before storage. The database tables have RLS enabled, no client-role grants, and only restricted RPCs executable by `service_role`. The browser never receives the refresh token or client secret.
+- Apply `supabase/google-seo-oauth.sql` to the website/CRM Supabase project before enabling the endpoints.
+- Required **server-only** Vercel Production environment variables: `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`, `GOOGLE_OAUTH_REDIRECT_URI`, `GOOGLE_TOKEN_ENCRYPTION_KEY` (32-byte base64 or 64-character hex), and `SUPABASE_SERVICE_ROLE_KEY` (or a Supabase secret key supported by PostgREST). Do not expose any of these with a `NEXT_PUBLIC_` prefix or commit their values.
+- Set Google OAuth redirect URI exactly to `https://lawbull.in/api/google-seo-oauth-callback`; add the same URI in Google Cloud OAuth client settings. Enable Google Analytics Data API and Search Console API in the Google Cloud project. The consenting Google account must have GA4 Viewer access and Search Console access for `lawbull.in`.
+- OAuth activation is not complete until the client credentials and encryption key are configured in Vercel and the account owner completes consent. The endpoints return an explicit setup-required state until then.
+- The report endpoint distinguishes unavailable/empty Search Console query rows from zero clicks or impressions. The GA4 and GSC API calls are independently surfaced so one unavailable API does not erase the other.
