@@ -1292,25 +1292,6 @@ window.wzCopy = function(){
   catch(e){selAll(el);if(b){b.textContent='Press Ctrl/Cmd+C to copy';b.style.display='inline';}}
 };
 function selAll(el){try{const r=document.createRange();r.selectNodeContents(el);const s=window.getSelection();s.removeAllRanges();s.addRange(r);}catch(e){}}
-function lbCreateTrackingSessionId(){
-  try{if(window.crypto&&typeof window.crypto.randomUUID==='function')return window.crypto.randomUUID();}catch(e){}
-  return 'lb-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,14);
-}
-function lbGetTrackingSessionId(){
-  const key='lawbull_bi_session';
-  try{let id=sessionStorage.getItem(key);if(!id){id=lbCreateTrackingSessionId();sessionStorage.setItem(key,id);}return id;}
-  catch(e){if(!window.__lbTrackingSessionId)window.__lbTrackingSessionId=lbCreateTrackingSessionId();return window.__lbTrackingSessionId;}
-}
-function lbGetFirstTouch(){
-  if(window.__lbFirstTouch&&typeof window.__lbFirstTouch==='object')return window.__lbFirstTouch;
-  try{return JSON.parse(sessionStorage.getItem('lawbull_attr')||'{}');}catch(e){return {};}
-}
-function lbGetAttributionFields(){
-  const first=lbGetFirstTouch(),url=new URL(location.href);let referrerHost='';
-  try{referrerHost=first.Referrer?new URL(first.Referrer).hostname:(document.referrer?new URL(document.referrer).hostname:'');}catch(e){}
-  return {referrer_host:(referrerHost||'').slice(0,200),utm_source:(first.utm_source||url.searchParams.get('utm_source')||'').slice(0,200),utm_medium:(first.utm_medium||url.searchParams.get('utm_medium')||'').slice(0,200),utm_campaign:(first.utm_campaign||url.searchParams.get('utm_campaign')||'').slice(0,200)};
-}
-
 window.wzSubmit = async function(){
   const g=id=>document.getElementById(id);
   const say=(t,err)=>{const el=g('wz-msg');if(el){el.textContent=t;el.style.display='block';el.style.color=err?'#b42318':'#067647';}};
@@ -1336,8 +1317,9 @@ window.wzSubmit = async function(){
   if(marketingConsent&&marketingConsent.checked) payload['Marketing consent timestamp']=new Date().toISOString();
   if(m) payload['Method']=String(m[1]).slice(0,200);
   if(adds.length) payload['Add-ons']=adds.join(', ').slice(0,500);
-  const attr=lbGetFirstTouch();Object.keys(attr).forEach(k=>{if(attr[k]&&!payload[k])payload[k]=String(attr[k]).slice(0,300);});
-  const sessionId=lbGetTrackingSessionId();
+  try{const attr=JSON.parse(sessionStorage.getItem('lawbull_attr')||'{}');Object.keys(attr).forEach(k=>{if(attr[k]&&!payload[k])payload[k]=String(attr[k]).slice(0,300);});}catch(e){}
+  let sessionId=null;
+  try{sessionId=sessionStorage.getItem('lawbull_bi_session');if(!sessionId){sessionId=crypto.randomUUID();sessionStorage.setItem('lawbull_bi_session',sessionId);}}catch(e){}
   const btn=g('wz-send');if(btn)btn.disabled=true;
   say('Sending securely…',false);
   try{
@@ -2265,10 +2247,11 @@ function setupEnquiryForms(){
         return;
       }
       // Where the visitor came from (first page of this visit, referrer, ad campaign tags).
-      const attr=lbGetFirstTouch();Object.keys(attr).forEach(k=>{if(attr[k]&&!payload[k])payload[k]=String(attr[k]).slice(0,300);});
+      try{const attr=JSON.parse(sessionStorage.getItem('lawbull_attr')||'{}');Object.keys(attr).forEach(k=>{if(attr[k]&&!payload[k])payload[k]=String(attr[k]).slice(0,300);});}catch(e){}
       const route=location.hash.replace(/^#\/?/,'').split('/')[0]||'home';
       // Link the enquiry to this visit's anonymous session id, so the team sees which pages led to it.
-      const sessionId=lbGetTrackingSessionId();
+      let sessionId=null;
+      try{sessionId=sessionStorage.getItem('lawbull_bi_session');if(!sessionId){sessionId=crypto.randomUUID();sessionStorage.setItem('lawbull_bi_session',sessionId);}}catch(e){}
       const {error}=await lbSupabase.from('enquiries').insert({
         user_id:lbAuthSession?.user?.id||null,
         form_type:form.id||route,
@@ -2288,22 +2271,17 @@ function setupEnquiryForms(){
   });
 }
 
-// First touch of this visit: retain campaign/referrer data even when browser storage is unavailable.
-(function(){
-  let a={};
-  try{const existing=sessionStorage.getItem('lawbull_attr');if(existing){a=JSON.parse(existing);window.__lbFirstTouch=a;return;}}catch(e){if(window.__lbFirstTouch)return;}
-  const q=new URLSearchParams(location.search);
-  ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','fbclid'].forEach(k=>{const v=q.get(k);if(v)a[k]=v.slice(0,200);});
-  a['Landing page']=(location.pathname+location.hash).slice(0,200);
-  let refHost='';
-  if(document.referrer&&!document.referrer.startsWith(location.origin)){a['Referrer']=document.referrer.slice(0,300);try{refHost=new URL(document.referrer).hostname.toLowerCase().replace(/^www\./,'');}catch(e){}}
-  const socialHosts={'instagram':'Instagram','instagram.com':'Instagram','l.instagram.com':'Instagram','linkedin':'LinkedIn','linkedin.com':'LinkedIn','lnkd.in':'LinkedIn','facebook':'Facebook','facebook.com':'Facebook','m.facebook.com':'Facebook','l.facebook.com':'Facebook','youtube':'YouTube','youtube.com':'YouTube','youtu.be':'YouTube','x':'X','twitter':'X','t.co':'X','x.com':'X','twitter.com':'X','whatsapp':'WhatsApp','wa.me':'WhatsApp','whatsapp.com':'WhatsApp'};
-  const source=(a.utm_source||'').toLowerCase().replace(/^www\./,'');
-  const socialPlatform=socialHosts[source]||socialHosts[refHost]||'';
-  if(socialPlatform){a['Social platform']=socialPlatform;const medium=(a.utm_medium||'').toLowerCase();a['Traffic channel']=/(paid|cpc|ppc|ads|sponsored)/.test(medium)?'Paid social':'Organic social';if(!a.utm_source)a.utm_source=socialPlatform.toLowerCase();if(!a.utm_medium)a.utm_medium='organic_social';}
-  window.__lbFirstTouch=a;
-  try{sessionStorage.setItem('lawbull_attr',JSON.stringify(a));}catch(e){}
-})();
+// First touch of this visit: landing page, referrer, campaign tags and social source, sent with any enquiry.
+(function(){try{if(sessionStorage.getItem('lawbull_attr'))return;const q=new URLSearchParams(location.search);const a={};
+['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','fbclid'].forEach(k=>{const v=q.get(k);if(v)a[k]=v.slice(0,200);});
+a['Landing page']=(location.pathname+location.hash).slice(0,200);
+let refHost='';if(document.referrer&&!document.referrer.startsWith(location.origin)){a['Referrer']=document.referrer.slice(0,300);try{refHost=new URL(document.referrer).hostname.toLowerCase().replace(/^www\./,'');}catch(e){}}
+const socialHosts={'instagram':'Instagram','instagram.com':'Instagram','l.instagram.com':'Instagram','linkedin':'LinkedIn','linkedin.com':'LinkedIn','lnkd.in':'LinkedIn','facebook':'Facebook','facebook.com':'Facebook','m.facebook.com':'Facebook','l.facebook.com':'Facebook','youtube':'YouTube','youtube.com':'YouTube','youtu.be':'YouTube','x':'X','twitter':'X','t.co':'X','x.com':'X','twitter.com':'X','whatsapp':'WhatsApp','wa.me':'WhatsApp','whatsapp.com':'WhatsApp'};
+const source=(a.utm_source||'').toLowerCase().replace(/^www\./,'');
+const socialPlatform=socialHosts[source]||socialHosts[refHost]||'';
+if(socialPlatform){a['Social platform']=socialPlatform;const medium=(a.utm_medium||'').toLowerCase();a['Traffic channel']=/(paid|cpc|ppc|ads|sponsored)/.test(medium)?'Paid social':'Organic social';if(!a.utm_source)a.utm_source=socialPlatform.toLowerCase();if(!a.utm_medium)a.utm_medium='organic_social';}
+sessionStorage.setItem('lawbull_attr',JSON.stringify(a));}catch(e){}})();
+
 function formatDate(value){
   return value?new Date(value).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):'—';
 }
@@ -2405,7 +2383,15 @@ function setupDashboardActions(){
 
 async function recordWebsiteEvent(eventName, formId){
   try{
-    const row={session_id:lbGetTrackingSessionId(),event_name:eventName,page_path:(location.pathname+location.hash).slice(0,200),page_title:document.title.slice(0,200),...lbGetAttributionFields()};
+    const key='lawbull_bi_session';
+    let sessionId=sessionStorage.getItem(key);
+    if(!sessionId){sessionId=crypto.randomUUID();sessionStorage.setItem(key,sessionId);}
+    const row={
+      session_id:sessionId,
+      event_name:eventName,
+      page_path:(location.pathname+location.hash).slice(0,200),
+      page_title:document.title.slice(0,200)
+    };
     const {error}=await lbSupabase.from('website_events').insert(row);
     if(error) console.warn('LawBull BI event:',error.message);
   }catch(e){console.warn('LawBull BI event skipped:',e.message);}
@@ -2423,7 +2409,21 @@ async function recordPageView(route){
   if(insertError) console.error('LawBull visit tracking failed:',insertError.message);
   // First-party, privacy-minimised landing analytics. No IP address, full phone number or form contents are collected.
   try {
-    lbSupabase.from('website_events').insert({session_id:lbGetTrackingSessionId(),event_name:'page_view',page_path:(location.pathname+location.hash).slice(0,200),page_title:document.title.slice(0,200),...lbGetAttributionFields()}).then(({error})=>{if(error&&!/website_events/i.test(error.message))console.warn('LawBull BI event:',error.message);});
+    const key='lawbull_bi_session';
+    let sessionId=sessionStorage.getItem(key);
+    if(!sessionId){sessionId=crypto.randomUUID();sessionStorage.setItem(key,sessionId);}
+    const url=new URL(location.href);
+    let firstTouch={};try{firstTouch=JSON.parse(sessionStorage.getItem('lawbull_attr')||'{}');}catch(e){}
+    let firstReferrerHost='';try{firstReferrerHost=firstTouch.Referrer?new URL(firstTouch.Referrer).hostname:'';}catch(e){}
+    lbSupabase.from('website_events').insert({
+      session_id:sessionId,event_name:'page_view',
+      page_path:(location.pathname+location.hash).slice(0,200),
+      page_title:document.title.slice(0,200),
+      referrer_host:(firstReferrerHost|| (document.referrer?new URL(document.referrer).hostname:'')).slice(0,200),
+      utm_source:(firstTouch.utm_source||url.searchParams.get('utm_source')||'').slice(0,200),
+      utm_medium:(firstTouch.utm_medium||url.searchParams.get('utm_medium')||'').slice(0,200),
+      utm_campaign:(firstTouch.utm_campaign||url.searchParams.get('utm_campaign')||'').slice(0,200)
+    }).then(({error})=>{if(error&&!/website_events/i.test(error.message))console.warn('LawBull BI event:',error.message);});
   } catch(e) { console.warn('LawBull BI page event skipped:',e.message); }
 }
 
@@ -2434,7 +2434,9 @@ document.addEventListener('click',event=>{
   const name=href.startsWith('tel:')?'phone_click':(/wa\.me|whatsapp/i.test(href)?'whatsapp_click':'cta_click');
   if(name==='cta_click'&&!/contact|book|start|submit|enquir|quote|consult|service|talk|apply|register|pricing/i.test((el.innerText||el.getAttribute('aria-label')||'').slice(0,160)))return;
   try{
-    lbSupabase.from('website_events').insert({session_id:lbGetTrackingSessionId(),event_name:name,page_path:(location.pathname+location.hash).slice(0,200),page_title:document.title.slice(0,200),...lbGetAttributionFields()}).then(()=>{});
+    let sessionId=sessionStorage.getItem('lawbull_bi_session');
+    if(!sessionId){sessionId=crypto.randomUUID();sessionStorage.setItem('lawbull_bi_session',sessionId);}
+    lbSupabase.from('website_events').insert({session_id:sessionId,event_name:name,page_path:(location.pathname+location.hash).slice(0,200),page_title:document.title.slice(0,200)}).then(()=>{});
   }catch(e){}
 });
 
@@ -2595,8 +2597,9 @@ window.ckDone = async function(form){
   if(sv) payload['Indicative price']=rupee(sv.price);
   if(notes&&notes.value.trim()) payload['Details']=notes.value.trim().slice(0,2000);
   if(VEH.plate&&sv&&/^veh-|egov-challan/.test(sv.id)) payload['Vehicle']=fmtPlate(VEH.plate);
-  const attr=lbGetFirstTouch();Object.keys(attr).forEach(k=>{if(attr[k]&&!payload[k])payload[k]=String(attr[k]).slice(0,300);});
-  const sessionId=lbGetTrackingSessionId();
+  try{const attr=JSON.parse(sessionStorage.getItem('lawbull_attr')||'{}');Object.keys(attr).forEach(k=>{if(attr[k]&&!payload[k])payload[k]=String(attr[k]).slice(0,300);});}catch(e){}
+  let sessionId=null;
+  try{sessionId=sessionStorage.getItem('lawbull_bi_session');if(!sessionId){sessionId=crypto.randomUUID();sessionStorage.setItem('lawbull_bi_session',sessionId);}}catch(e){}
   const btn=form.querySelector('button[type="submit"]');if(btn)btn.disabled=true;
   say('Sending securely…',false);
   try{
