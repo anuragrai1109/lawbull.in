@@ -3972,7 +3972,116 @@ footer{max-width:none !important;padding-left:clamp(16px,4vw,64px) !important;pa
   document.head.appendChild(style);
 })();
 </script>
-</body></html>
+
+<script id="lb-global-popup-close-manager">
+(function(){
+  'use strict';
+  if(window.__lbGlobalPopupCloseManager) return;
+  window.__lbGlobalPopupCloseManager=true;
+  var closeButton=null, activePopup=null, scheduled=false;
+  var selectors=['#lb-auth-modal','#lb-service-auth-modal:not([hidden])','#lb-welcome','#lb-panel[style*="display: flex"]','[role="dialog"]','[aria-modal="true"]','[id*="modal" i]','[class*="modal" i]','[id*="popup" i]','[class*="popup" i]','[id*="lightbox" i]','[class*="lightbox" i]'];
+  function visible(el){
+    if(!el||!el.isConnected||el.id==='lb-auth-boot') return false;
+    var cs=getComputedStyle(el);
+    return cs.display!=='none'&&cs.visibility!=='hidden'&&Number(cs.opacity||1)!==0&&el.getClientRects().length>0;
+  }
+  function popupScore(el){
+    var z=parseInt(getComputedStyle(el).zIndex,10);
+    return (Number.isFinite(z)?z:0)+(el.id==='lb-auth-modal'?1000000:0)+(el.id==='lb-service-auth-modal'?1000000:0);
+  }
+  function findPopup(){
+    var found=new Set();
+    selectors.forEach(function(sel){try{document.querySelectorAll(sel).forEach(function(el){if(visible(el))found.add(el);});}catch(e){}});
+    var list=Array.from(found).filter(function(el){
+      if(el.closest('#lb-auth-boot')) return false;
+      if(el.id==='lb-panel' && getComputedStyle(el).display==='none') return false;
+      return true;
+    });
+    list.sort(function(a,b){return popupScore(b)-popupScore(a);});
+    return list[0]||null;
+  }
+  function closeActive(){
+    var el=activePopup;
+    if(!el||!el.isConnected) return;
+    if(el.id==='lb-auth-modal'){
+      var own=el.querySelector('.lb-auth-modal__close');
+      if(own){own.click();}else{el.remove();if(location.hash!=='#/')location.hash='#/';}
+    }else if(el.id==='lb-service-auth-modal'){
+      var gate=el.querySelector('.lb-gate-close');
+      if(gate) gate.click(); else {el.hidden=true;el.setAttribute('aria-hidden','true');}
+    }else if(el.id==='lb-welcome'){
+      var welcome=el.querySelector('.lbw-x');
+      if(welcome) welcome.click(); else el.remove();
+    }else if(el.id==='lb-panel' && typeof window.toggleBot==='function'){
+      window.toggleBot(false);
+    }else{
+      var ownClose=el.querySelector('button[aria-label*="close" i],button[title*="close" i],[data-dismiss="modal"],[data-bs-dismiss="modal"],.close,.modal-close,.popup-close');
+      if(ownClose && ownClose!==closeButton) ownClose.click();
+      else if(el.tagName==='DIALOG' && typeof el.close==='function') el.close();
+      else if(el.hasAttribute('aria-modal') || el.getAttribute('role')==='dialog' || /modal|popup|lightbox/i.test((el.id||'')+' '+(el.className||''))){
+        el.hidden=true;el.setAttribute('aria-hidden','true');el.style.setProperty('display','none','important');
+      }
+    }
+    refresh();
+  }
+  function ensureButton(){
+    if(!document.body) return;
+    if(!closeButton){
+      closeButton=document.createElement('button');
+      closeButton.type='button';
+      closeButton.id='lb-global-popup-close';
+      closeButton.textContent='×';
+      closeButton.setAttribute('aria-label','Close popup');
+      closeButton.setAttribute('title','Close popup');
+      closeButton.addEventListener('click',closeActive);
+      document.body.appendChild(closeButton);
+    }
+  }
+  function refresh(){
+    var next=findPopup();
+    activePopup=next;
+    if(!next){if(closeButton)closeButton.style.setProperty('display','none','important');return;}
+    ensureButton();
+    closeButton.style.setProperty('display','flex','important');
+    closeButton.style.setProperty('position','fixed','important');
+    closeButton.style.setProperty('top','max(12px, env(safe-area-inset-top))','important');
+    closeButton.style.setProperty('right','max(12px, env(safe-area-inset-right))','important');
+    closeButton.style.setProperty('z-index','2147483647','important');
+    closeButton.style.setProperty('width','48px','important');
+    closeButton.style.setProperty('height','48px','important');
+    closeButton.style.setProperty('min-width','48px','important');
+    closeButton.style.setProperty('min-height','48px','important');
+    closeButton.style.setProperty('padding','0','important');
+    closeButton.style.setProperty('align-items','center','important');
+    closeButton.style.setProperty('justify-content','center','important');
+    closeButton.style.setProperty('border','2px solid #344054','important');
+    closeButton.style.setProperty('border-radius','50%','important');
+    closeButton.style.setProperty('background','#fff','important');
+    closeButton.style.setProperty('color','#101828','important');
+    closeButton.style.setProperty('font','32px/1 Arial,sans-serif','important');
+    closeButton.style.setProperty('font-weight','400','important');
+    closeButton.style.setProperty('box-shadow','0 3px 16px rgba(0,0,0,.35)','important');
+    closeButton.style.setProperty('cursor','pointer','important');
+    closeButton.style.setProperty('opacity','1','important');
+    closeButton.style.setProperty('visibility','visible','important');
+  }
+  function queue(){if(scheduled)return;scheduled=true;requestAnimationFrame(function(){scheduled=false;refresh();});}
+  function start(){
+    refresh();
+    new MutationObserver(queue).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class','hidden','aria-hidden','aria-modal','role']});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&activePopup){e.preventDefault();closeActive();}});
+    window.addEventListener('hashchange',queue);
+    window.addEventListener('resize',queue);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
+</script>
+<style id="lb-global-popup-close-style">
+#lb-global-popup-close{box-sizing:border-box!important;line-height:1!important;text-align:center!important;appearance:none!important;-webkit-appearance:none!important}
+#lb-global-popup-close:hover{background:#f2f4f7!important;transform:scale(1.04)}
+#lb-global-popup-close:focus-visible{outline:3px solid #0b3b66!important;outline-offset:3px!important}
+</style>
+\n</body></html>
 
 
 
