@@ -1,6 +1,15 @@
 # LawBull Financials
 > LawBull is an India-focused intermediary platform for legal, finance, compliance and e-government service discovery, connecting users with independent professionals and AI-assisted tools. It is not a law firm and does not itself provide legal representation.
 
+## Company facts
+- Brand: LawBull (also shown as LawBull Financials)
+- Legal name: LAWBULL PRIVATE LIMITED, CIN U70200UP2026PTC249470, GSTIN 09AAGCL9570M1ZP
+- Based in: Noida, Gautam Buddha Nagar, Uttar Pradesh, India; serves clients across India
+- Founder: Anurag Rai
+- Contact: +91-9151670445, lawbull1109@gmail.com, Monday to Saturday 10:00 to 19:00 IST, English and Hindi
+- Book a consultation: https://www.lawbull.in/#/consult
+- All services: https://www.lawbull.in/services/
+
 ## Website
 - https://www.lawbull.in/
 
