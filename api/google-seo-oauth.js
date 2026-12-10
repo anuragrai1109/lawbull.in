@@ -160,7 +160,8 @@ module.exports = async function handler(req, res) {
     auth.searchParams.set('response_type', 'code');
     auth.searchParams.set('scope', PROVIDER_SCOPES[provider].join(' '));
     auth.searchParams.set('access_type', 'offline');
-    auth.searchParams.set('prompt', 'consent');
+    auth.searchParams.set('prompt', 'consent select_account');
+    auth.searchParams.set('login_hint', provider === 'google_business_profile' ? 'lawbull23@gmail.com' : 'lawbull1109@gmail.com');
     auth.searchParams.set('include_granted_scopes', 'true');
     auth.searchParams.set('state', state);
     return send(res, 200, { authorization_url: auth.toString() });
