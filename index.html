@@ -3393,7 +3393,7 @@ SEG.egov.faq.push(
 
 window.addEventListener('hashchange', render);
 render();
-initializeAuth().catch(error=>console.error('LawBull authentication initialization failed:',error.message));
+initializeAuth().catch(error=>{console.error('LawBull authentication initialization failed:',error.message);lbAuthReady=true;render();});
 </script>
 <script>
 (function(){
