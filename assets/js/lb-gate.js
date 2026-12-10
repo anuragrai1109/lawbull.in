@@ -24,8 +24,8 @@
     try { sessionStorage.setItem(k, v); } catch (e) {}
   }
   function isServicePath() {
-    var path = (location.pathname || '/').replace(/\\/+$/, '') || '/';
-    return /^\\/(services|global|consultation|registration|tax|drafting|notices|affidavit|egov|challan|vehicle|advisory|software)(?:\\/|$)/i.test(path);
+    var path = (location.pathname || '/').replace(/\/+$/, '') || '/';
+    return /^\/(services|global|consultation|registration|tax|drafting|notices|affidavit|egov|challan|vehicle|advisory|software)(?:\/|$)/i.test(path);
   }
 
   // Protect direct visits to static service landing pages as well as SPA routes.
@@ -39,7 +39,7 @@
     try { return sessionStorage.getItem(DISMISSED) === '1'; } catch (e) { return false; }
   }
   function quietRoute() {
-    return /^#\\/(login|dashboard|checkout|update-password)/.test(location.hash || '');
+    return /^#\/(login|dashboard|checkout|update-password)/.test(location.hash || '');
   }
 
   if (signedIn() || dismissed()) return;
