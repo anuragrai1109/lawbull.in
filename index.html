@@ -3,7 +3,7 @@
 
 
 <!doctype html>
-<html lang="en"><head>
+<html lang="en"><head><script>if(/^#\/about(\/|$)/.test(location.hash))location.replace('/about/');</script>
 
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LawBull | Legal, Tax &amp; Compliance Services in India</title>
@@ -676,7 +676,7 @@ html{scroll-padding-top:112px}
   <div class="tabs" id="tabs">
     <a href="#/" class="homeTab" aria-label="Go to LawBull home page">Home</a><a href="#/drafting">Drafting</a><a href="#/consultation">Consultation</a><a href="#/registration">Registration</a>
     <a href="#/tax">Tax &amp; Compliance</a><a href="#/notices">Notices</a><a href="#/affidavit">Affidavit</a>
-    <a href="#/egov">eGov</a><a href="#/vehicle">Vehicle &amp; Challan</a><a href="#/global" class="globTab">LawBull Global</a><a href="#/advisory">Advisory</a><a href="#/software">Finance Software</a><a href="#/ai">LawBull AI</a><a href="#/services">All services</a><a href="#/tools">Calculators</a><a href="#/blog">Blog</a><a href="#/about">About</a><a href="#/join" class="joinTab">Join Us</a>
+    <a href="#/egov">eGov</a><a href="#/vehicle">Vehicle &amp; Challan</a><a href="#/global" class="globTab">LawBull Global</a><a href="#/advisory">Advisory</a><a href="#/software">Finance Software</a><a href="#/ai">LawBull AI</a><a href="#/services">All services</a><a href="#/tools">Calculators</a><a href="#/blog">Blog</a><a href="/about/">About</a><a href="#/join" class="joinTab">Join Us</a>
   </div>
   <button type="button" class="tabnav next" aria-hidden="true" tabindex="-1">&#8250;</button>
 </div></div>
@@ -728,7 +728,7 @@ html{scroll-padding-top:112px}
   <div class="fgrid">
     <div><img src="/assets/brand/logo.png" alt="LawBull" width="150" height="98" loading="lazy" style="width:150px;height:auto;margin-bottom:12px;display:block">
       <p style="font-size:12.5px;max-width:260px">India-focused service enquiries for legal, financial, tax, compliance and vehicle matters. LawBull is an intermediary platform, not a law firm; independent professionals provide regulated advice where required.</p></div>
-    <div><h3>Company</h3><a href="#/about">About LawBull</a><a href="#/join/vendor">Join as Vendor</a><a href="#/join/franchise">Franchise Partner</a><a href="#/consult">Contact us</a><a href="#/blog">Blog</a><a href="/#/login">Client login</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms-of-service/">Terms of Service</a><a href="/refund-policy/">Refund Policy</a></div>
+    <div><h3>Company</h3><a href="/about/">About LawBull</a><a href="#/join/vendor">Join as Vendor</a><a href="#/join/franchise">Franchise Partner</a><a href="#/consult">Contact us</a><a href="#/blog">Blog</a><a href="/#/login">Client login</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms-of-service/">Terms of Service</a><a href="/refund-policy/">Refund Policy</a></div>
     <div><h3>Services</h3><a href="/services/legal-document-drafting/">Legal document drafting</a><a href="/services/legal-notice-drafting/">Legal notice drafting</a><a href="/services/business-registration/">Business registration</a><a href="/services/tax-compliance/">Income tax &amp; GST compliance</a><a href="/services/financial-advisory/">Financial advisory</a><a href="/services/e-stamp-agreement/">E-stamp agreements</a><a href="/services/vehicle-challan-assistance/">Vehicle challan assistance</a><a href="/services/finance-software/">Finance software</a><a href="#/global">LawBull Global</a><a href="#/more">More Services</a></div>
     <div><h3>Resources</h3><a href="https://www.instagram.com/lawbull_india_official/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="#/services">All services</a><a href="#/tools">Calculators &amp; lookups</a><a href="#/registration">Business Registration</a><a href="#/tax">Tax &amp; Compliance</a><a href="#/software">Finance Software</a><a href="#/affidavit">Affidavit &amp; Petition</a><a href="#/egov">eGov Services</a></div>
   </div>
@@ -2463,7 +2463,7 @@ function render(){
   if(/(^|&)access_token=/.test(hash)) html = `<section class="auth-page"><div class="sec-head"><h1>Signing you in…</h1><p>One moment while we open your dashboard.</p></div></section>`;
   else if(/(^|&)error(_code)?=/.test(hash)) html = `<section class="auth-page"><div class="sec-head"><h1>That sign-in link is no longer valid</h1><p>LawBull now signs you in with a one-time code instead of a link. Request a new code and enter it on the sign-in page.</p></div><a class="btn-primary" href="#/login">Get a sign-in code</a></section>`;
   else if(parts.length===0) html = home();
-  else if(parts[0]==='about') html = about();
+  else if(parts[0]==='about'){ location.replace('/about/'); return; }
   else if(parts[0]==='blog' && parts[1]) html = blogPost(parts[1]);
   else if(parts[0]==='blog') html = blogList();
   else if(parts[0]==='consult') html = consult();
