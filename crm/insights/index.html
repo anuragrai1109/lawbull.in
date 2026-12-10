@@ -110,9 +110,23 @@ function esc(v){return String(v??'—').replace(/&/g,'&amp;').replace(/</g,'&lt;
 function detailTable(title, data, cols, note=''){const body=data.length?data.map(row=>'<tr>'+cols.map(col=>'<td>'+esc(typeof col.value==='function'?col.value(row):row[col.key])+'</td>').join('')+'</tr>').join(''):'<tr><td colspan="'+cols.length+'" class="muted">No records available for this period.</td></tr>';return '<div class="detail-head"><h3>'+title+'</h3><span class="tag">'+fmt(data.length)+' records</span></div><div class="tablewrap"><table><thead><tr>'+cols.map(col=>'<th>'+esc(col.label)+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table></div>'+(note?'<p class="detail-note">'+note+'</p>':'')}
 function groupBy(rows,key){const out={};rows.forEach(r=>{const k=r[key]||'Unassigned';out[k]=(out[k]||0)+1});return Object.entries(out).sort((a,b)=>b[1]-a[1])}
 // ---- Web activity (Vercel Web Analytics via /api/web-activity) ----
-const web={days:30,data:null,error:'',loading:false,at:0,cfg:true};
+const web={days:30,data:null,error:'',loading:false,at:0,cfg:true,fp:[]};
+// First-party fallback: build the same view from LawBull's own website_events (sessions, pages, sources).
+function fpData(days){
+ const now=new Date(), start=new Date(now.getTime()-(days-1)*86400000);start.setUTCHours(0,0,0,0);
+ const ev=(web.fp||[]).filter(x=>x.event_name==='page_view'&&x.created_at&&new Date(x.created_at)>=start);
+ const byDay={};for(let t=start.getTime();t<=now.getTime();t+=86400000){byDay[new Date(t).toISOString().slice(0,10)]={v:new Set(),p:0}}
+ ev.forEach(x=>{const k=new Date(x.created_at).toISOString().slice(0,10);const b=byDay[k];if(!b)return;b.p++;if(x.session_id)b.v.add(x.session_id)});
+ const group=key=>{const m={};ev.forEach(x=>{const k=key(x);const g=m[k]||(m[k]={key:k,s:new Set(),pageviews:0});g.pageviews++;if(x.session_id)g.s.add(x.session_id)});return Object.values(m).map(g=>({key:g.key,visitors:g.s.size,pageviews:g.pageviews})).sort((a,b)=>b.pageviews-a.pageviews)};
+ const ref=x=>x.referrer_host&&!/(^|\.)lawbull\.in$/.test(x.referrer_host)?x.referrer_host:null;
+ return {firstParty:true,source:'LawBull first-party tracking (visitor = browser session)',range:{days},
+  totals:{visitors:new Set(ev.map(x=>x.session_id).filter(Boolean)).size,pageviews:ev.length},
+  daily:Object.entries(byDay).map(([date,b])=>({date,visitors:b.v.size,pageviews:b.p})),
+  pages:group(x=>x.page_path||'/').slice(0,15),referrers:group(ref).slice(0,10),utm:group(x=>x.utm_source||null).filter(r=>r.key).slice(0,8),
+  countries:null,devices:null,browsers:null,os:null,fetched_at:now.toISOString()};
+}
 const countryName=(()=>{try{const d=new Intl.DisplayNames(['en'],{type:'region'});return c=>{try{return d.of(c)||c}catch(e){return c}}}catch(e){return c=>c}})();
-function brows(list,label,empty){const max=Math.max(1,...list.map(r=>r.pageviews));return list.length?list.map(r=>'<div class="brow"><span class="k" title="'+esc(label(r.key))+'">'+esc(label(r.key))+'</span><span class="v">'+fmt(r.visitors)+' <span class="muted">visitors</span> · '+fmt(r.pageviews)+' <span class="muted">views</span></span><div class="bartrack"><div class="barfill" style="width:'+(r.pageviews/max*100).toFixed(1)+'%"></div></div></div>').join(''):'<p class="muted">'+empty+'</p>'}
+function brows(list,label,empty){if(list==null)return '<p class="muted">Needs Vercel Web Analytics. Add VERCEL_ANALYTICS_TOKEN to show this.</p>';const max=Math.max(1,...list.map(r=>r.pageviews));return list.length?list.map(r=>'<div class="brow"><span class="k" title="'+esc(label(r.key))+'">'+esc(label(r.key))+'</span><span class="v">'+fmt(r.visitors)+' <span class="muted">visitors</span> · '+fmt(r.pageviews)+' <span class="muted">views</span></span><div class="bartrack"><div class="barfill" style="width:'+(r.pageviews/max*100).toFixed(1)+'%"></div></div></div>').join(''):'<p class="muted">'+empty+'</p>'}
 function webChart(series){
  if(!series.length)return '<p class="muted">No visits recorded in this period.</p>';
  const box=document.getElementById('webact'), W=Math.max(320,Math.min(1400,(box&&box.clientWidth?box.clientWidth-30:1100))),H=W<600?200:240,L=34,R=10,T=12,B=26,iw=W-L-R,ih=H-T-B,n=series.length,bw=iw/n;
@@ -127,27 +141,26 @@ function webChart(series){
 }
 function webToolsHtml(){return '<div class="tools"><div class="switch" role="group" aria-label="Period">'+[7,30,90].map(d=>'<button type="button" data-webdays="'+d+'" class="'+(web.days===d?'on':'')+'">'+d+' days</button>').join('')+'</div><button type="button" data-webrefresh="1">Refresh</button></div>'}
 function webHtml(){
- const d=web.data;
+ const d=web.data||(!web.cfg?fpData(web.days):null);
  if(web.loading&&!d)return '<p class="muted">Loading website activity…</p>';
- if(!web.cfg)return '<div class="notice"><b>Connect website analytics.</b> '+esc(web.error)+'</div>';
  if(web.error&&!d)return '<div class="error"><b>Website activity could not load.</b><p>'+esc(web.error)+'</p></div>';
  if(!d)return '<p class="muted">Website activity loads after sign-in.</p>';
  const today=new Date().toISOString().slice(0,10), t=d.daily.find(x=>x.date===today)||{visitors:0,pageviews:0};
  const ext=d.referrers.filter(r=>r.key), topRef=ext[0];
  const ppv=d.totals.visitors?(d.totals.pageviews/d.totals.visitors).toFixed(2):'0.00';
- return (web.error?'<div class="notice">Showing the last loaded figures. '+esc(web.error)+'</div>':'')+
- '<div class="grid">'+metric('Visitors · '+d.range.days+' days',fmt(d.totals.visitors),'Unique visitors in the period')+metric('Page views · '+d.range.days+' days',fmt(d.totals.pageviews),ppv+' pages per visitor')+metric('Visitors today (UTC)',fmt(t.visitors),fmt(t.pageviews)+(t.pageviews===1?' page view':' page views'))+metric('Top referrer',topRef?esc(topRef.key):'Direct',topRef?fmt(topRef.visitors)+' visitors':'No external referrers yet')+'</div>'+
+ return (d.firstParty?'<div class="notice">Showing LawBull’s own website tracking. Countries, devices and browsers appear once Vercel Web Analytics is connected (add <code>VERCEL_ANALYTICS_TOKEN</code> in Vercel, then redeploy).</div>':web.error?'<div class="notice">Showing the last loaded figures. '+esc(web.error)+'</div>':'')+
+ '<div class="grid">'+metric('Visitors · '+d.range.days+' days',fmt(d.totals.visitors),d.firstParty?'Browser sessions in the period':'Unique visitors in the period')+metric('Page views · '+d.range.days+' days',fmt(d.totals.pageviews),ppv+' pages per visitor')+metric('Visitors today (UTC)',fmt(t.visitors),fmt(t.pageviews)+(t.pageviews===1?' page view':' page views'))+metric('Top referrer',topRef?esc(topRef.key):'Direct',topRef?fmt(topRef.visitors)+' visitors':'No external referrers yet')+'</div>'+
  '<div class="panel" style="margin-top:10px"><h3>Daily traffic</h3>'+webChart(d.daily)+'</div>'+
  '<div class="two">'+panel('Top pages',brows(d.pages,k=>k||'/','No page views yet.'))+panel('Where visitors came from',brows(d.referrers,k=>k||'Direct / no referrer','No visits yet.'))+'</div>'+
  '<div class="three">'+panel('Countries',brows(d.countries,k=>k?countryName(k):'Unknown','No visits yet.'))+panel('Devices',brows(d.devices,k=>k?k.charAt(0).toUpperCase()+k.slice(1):'Unknown','No visits yet.'))+panel('Browsers',brows(d.browsers,k=>k||'Unknown','No visits yet.'))+'</div>'+
  '<div class="two">'+panel('Operating systems',brows(d.os,k=>k||'Unknown','No visits yet.'))+panel('Campaigns (UTM source)',brows(d.utm,k=>k,'No UTM-tagged visits in this period.'))+'</div>'+
- '<p class="detail-note">Source: '+esc(d.source)+' · updated '+new Date(d.fetched_at).toLocaleTimeString('en-IN')+'. Cookieless counts; Google Analytics 4 and Search Console are reported separately under SEO. Enquiries and leads from the website are in Website leads.</p>';
+ '<p class="detail-note">Source: '+esc(d.source)+' · updated '+new Date(d.fetched_at).toLocaleTimeString('en-IN')+(d.firstParty?'. ':'. Cookieless counts; ')+'Google Analytics 4 and Search Console are reported separately under SEO. Enquiries and leads from the website are in Website leads.</p>';
 }
 function overviewWebHtml(){
- const d=web.data;
+ const d=web.data||(!web.cfg?fpData(web.days):null);
  if(!d)return '';
  const today=new Date().toISOString().slice(0,10), t=d.daily.find(x=>x.date===today)||{visitors:0,pageviews:0};
- return '<div class="grid" style="margin-bottom:10px">'+metric('Website visitors · '+d.range.days+' days',fmt(d.totals.visitors),'<a href="#web">Open web activity</a>')+metric('Website page views · '+d.range.days+' days',fmt(d.totals.pageviews),'Vercel Web Analytics')+metric('Visitors today (UTC)',fmt(t.visitors),fmt(t.pageviews)+(t.pageviews===1?' page view':' page views'))+metric('Top page',esc((d.pages[0]&&d.pages[0].key)||'—'),d.pages[0]?fmt(d.pages[0].pageviews)+' views':'')+'</div>';
+ return '<div class="grid" style="margin-bottom:10px">'+metric('Website visitors · '+d.range.days+' days',fmt(d.totals.visitors),'<a href="#web">Open web activity</a>')+metric('Website page views · '+d.range.days+' days',fmt(d.totals.pageviews),d.firstParty?'LawBull first-party tracking':'Vercel Web Analytics')+metric('Visitors today (UTC)',fmt(t.visitors),fmt(t.pageviews)+(t.pageviews===1?' page view':' page views'))+metric('Top page',esc((d.pages[0]&&d.pages[0].key)||'—'),d.pages[0]?fmt(d.pages[0].pageviews)+' views':'')+'</div>';
 }
 function renderWeb(){const el=document.getElementById('webact');if(el)el.innerHTML=webHtml();const ov=document.getElementById('ov-web');if(ov)ov.innerHTML=overviewWebHtml();const tools=document.querySelector('#view-web .tools');if(tools)tools.outerHTML=webToolsHtml();}
 async function loadWeb(force){
@@ -182,6 +195,7 @@ async function boot(){
  role=p.data.role==='owner'?'owner':'management';
  const errors=webError?[webError.message]:[], missing=errors.join('; ')||'website reporting';
  const L=report.leads||[], I=report.invoices||[], C=report.calls||[], T=report.touches||[], W=webData?.website_events||report.website_events||[], G=report.integrations||[], Q=report.quotes||[], TG=report.targets||[], E=webData?.enquiries||report.enquiries||[], S=report.stages||[];
+ web.fp=W;
  const V=webData?.page_views||[], U=webData?.customer_accounts||[], WL=webData?.website_crm_leads||[], O=webData?.orders||[], SC=webData?.service_cases||[], WC=webData?.counts||{};
  const won=L.filter(x=>x.is_won), open=L.filter(x=>!x.is_won&&!x.is_lost), paid=I.reduce((a,x)=>a+Number(x.paid||0),0);
  const today=new Date();today.setHours(0,0,0,0);const isToday=d=>new Date(d)>=today;
