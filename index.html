@@ -660,8 +660,12 @@ html{scroll-padding-top:112px}
 <style id="lb-auth-modal-style">
 .lb-auth-modal{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(15,23,42,.62);backdrop-filter:blur(5px);overflow-y:auto}.lb-auth-modal__panel{width:min(100%,760px);max-height:calc(100vh - 36px);overflow-y:auto;border-radius:22px;background:#fff;box-shadow:0 24px 80px rgba(0,0,0,.28)}.lb-auth-modal .auth-page{min-height:0;padding:clamp(18px,4vw,34px);background:#fff}.lb-auth-modal .auth-wrap{width:100%;max-width:100%;margin:0 auto}.lb-auth-modal .auth-welcome{display:none}.lb-auth-modal .auth-card{width:100%;max-width:100%;margin:0 auto;box-shadow:none;border:0;padding:0}.lb-auth-modal .auth-h{margin-top:0}.lb-auth-modal .auth-page .auth-wrap{display:block}.lb-auth-modal .auth-page .auth-form-wrap{width:100%;max-width:100%}@media(max-width:600px){.lb-auth-modal{padding:10px;align-items:flex-end}.lb-auth-modal__panel{max-height:calc(100dvh - 20px);border-radius:20px 20px 12px 12px}.lb-auth-modal .auth-page{padding:22px 16px}}
 </style>
+<style id="lb-auth-boot-style">
+#lb-auth-boot{position:fixed;inset:0;z-index:10001;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(15,23,42,.62);backdrop-filter:blur(5px)}#lb-auth-boot .lb-auth-boot__panel{width:min(100%,420px);padding:26px 24px;border-radius:18px;background:#fff;box-shadow:0 24px 80px rgba(0,0,0,.28);color:#111827;text-align:center}#lb-auth-boot .lb-auth-boot__mark{width:34px;height:34px;margin:0 auto 14px;border:3px solid #dbe5ef;border-top-color:#0b3b66;border-radius:50%;animation:lb-auth-spin .8s linear infinite}@keyframes lb-auth-spin{to{transform:rotate(360deg)}}#lb-auth-boot p{margin:0;color:#475467;font:14px/1.5 Arial,Helvetica,sans-serif}@media(prefers-reduced-motion:reduce){#lb-auth-boot .lb-auth-boot__mark{animation:none;border-top-color:#0b3b66}}
+</style>
 </head>
 <body>
+<div id="lb-auth-boot" role="status" aria-live="polite"><div class="lb-auth-boot__panel"><div class="lb-auth-boot__mark" aria-hidden="true"></div><p>Checking your LawBull account…</p></div></div>
 <nav class="nav"><div class="nav-row">
   <a class="brand" href="#/"><img src="/assets/brand/logo.png" alt="LawBull" width="52" height="34"><span style="font-family:var(--sans);font-size:12.5px;color:var(--ink-soft);letter-spacing:.3px">Financials</span></a>
   <div class="modesw" id="modesw"><a href="#/" data-m="india" class="on" onclick="setMode('india')">🇮🇳 India</a><a href="#/global" data-m="global" onclick="setMode('global')">🌐 Global</a></div>
@@ -2449,6 +2453,7 @@ function render(){
     app.innerHTML='<section class="auth-page"><div class="auth-card"><h1 class="auth-h">Checking your LawBull account…</h1><p class="auth-hint">Please wait while we securely verify your sign-in.</p></div></section>';
     return;
   }
+  if(lbAuthReady){const boot=document.getElementById('lb-auth-boot');if(boot)boot.remove();}
   if(requiresAccount && !lbAuthSession){
     try{sessionStorage.setItem('lb_auth_return_to',location.hash||'#/');}catch(e){}
   }
