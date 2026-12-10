@@ -44,10 +44,12 @@ async function authorizedUser(req) {
   const gate = await fetch(SUPABASE_URL + '/rest/v1/rpc/get_management_insights', { method: 'POST', headers, body: '{}' });
   return gate.ok;
 }
-async function db(path) {
+async function rpc(name) {
   const key = serviceKey();
-  const response = await fetch(SUPABASE_URL + '/rest/v1/' + path, {
-    headers: { apikey: key, Authorization: 'Bearer ' + key, Accept: 'application/json' }
+  const response = await fetch(SUPABASE_URL + '/rest/v1/rpc/' + name, {
+    method: 'POST',
+    headers: { apikey: key, Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
+    body: '{}'
   });
   if (!response.ok) throw new Error('Secure Google token store is unavailable.');
   return response.json();
@@ -73,7 +75,7 @@ module.exports = async function handler(req, res) {
     if (!serviceKey() || !process.env.GOOGLE_OAUTH_CLIENT_ID || !process.env.GOOGLE_OAUTH_CLIENT_SECRET || !process.env.GOOGLE_TOKEN_ENCRYPTION_KEY) {
       return send(res, 200, { configured: false, message: 'Google OAuth server configuration is incomplete.' });
     }
-    const rows = await db('google_oauth_credentials?select=refresh_token_ciphertext,refresh_token_iv,refresh_token_tag,connected_email,updated_at&provider=eq.google_seo');
+    const rows = await rpc('get_google_oauth_credential');
     const row = rows && rows[0];
     if (!row) return send(res, 200, { configured: true, connected: false, message: 'Connect Google Analytics and Search Console to enable native reporting.' });
     const refresh = decrypt(row);
