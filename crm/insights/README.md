@@ -88,3 +88,15 @@ Sign the exact raw request body with HMAC-SHA256 using `CALL_WEBHOOK_SECRET` and
 - A new Vercel deployment request was rejected by the account's daily deployment limit (HTTP 402; retry after 24 hours). Do not treat the branch preview from the first commit as the latest branch state.
 - OpenSEO's first crawl completed but fetched only one page. Its homepage findings conflict with the current GitHub source metadata/markup, so verify the actual deployed HTML after the next successful deployment before changing SEO markup.
 - The BI SQL migration has not been executed against Supabase from this workspace. Until it is applied, the new dashboard tables and website-event insert endpoint will not populate successfully.
+
+## Web activity tab (Vercel Web Analytics) — 2026-12-10
+- `insights.lawbull.in/#web` shows lawbull.in traffic from Vercel Web Analytics: unique visitors, page views, a daily chart, top pages, referrers, countries, devices, browsers, operating systems and UTM sources for 7, 30 or 90 days. The Overview tab shows a four-figure summary.
+- Data comes from the serverless function `api/web-activity.js`. It accepts only a signed-in Supabase session that passes the same `get_management_insights()` permission check as the dashboard, then calls `GET https://api.vercel.com/v1/query/web-analytics/visits/aggregate` server-side. Results are cached per instance for five minutes.
+- **Activation:** create a Vercel access token scoped to the `anuragrai1109's projects` team and add it to the `lawbull.in` Vercel project as the environment variable `VERCEL_ANALYTICS_TOKEN` (Production), then redeploy. Until then the tab shows a "Connect website analytics" notice. Never commit the token or put it in browser code.
+- Optional overrides: `VERCEL_ANALYTICS_PROJECT_ID`, `VERCEL_ANALYTICS_TEAM_ID`.
+- First-party Supabase events (`website_events`, `page_views`), enquiries and website leads stay under **Website leads**; GA4 and Search Console stay under **SEO**.
+
+## 2026-12-10 blank-page fix
+- A missing `)` at the end of the Website section made the whole dashboard script fail to parse, so the page stuck at "Loading secure sign-in…" with no login form or dashboard. Fixed.
+- The Supabase browser library is now self-hosted at `/assets/vendor/supabase-js-2.120.0.js` (from the npm package, MIT licence) and the CDNs are fallbacks only.
+- The custom domain `insights.lawbull.in` was manually pinned to deployment `dpl_HrETfjfPDwWWhmAXy3pafkcXfbp8` (commit `9e77ba9`) and does not follow new production deployments. After this change is merged and deployed, point the alias at the new production deployment (Vercel → lawbull.in → Domains, or `vercel alias set <deployment-url> insights.lawbull.in`).
