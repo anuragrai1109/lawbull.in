@@ -1853,6 +1853,7 @@ const LB_SUPABASE_URL = 'https://tsyqqzakgpnpjjtaeajq.supabase.co';
 const LB_SUPABASE_KEY = 'sb_publishable_4Ah7E-vJCgjqK5Te2GAouw_8IlthCVB';
 const lbSupabase = window.supabase.createClient(LB_SUPABASE_URL, LB_SUPABASE_KEY);
 let lbAuthSession = null;
+let lbAuthReady = false;
 let lbLastTrackedRoute = '';
 
 function setupAuthNav(){
@@ -1862,7 +1863,7 @@ function setupAuthNav(){
   link.id = 'lb-auth-link';
   link.className = 'book';
   link.href = '#/login';
-  link.textContent = 'Sign in';
+  link.textContent = 'Sign in / Sign up';
   row.appendChild(link);
 }
 
@@ -1873,18 +1874,21 @@ function updateAuthNav(session){
   const link = document.getElementById('lb-auth-link');
   if(!link) return;
   link.href = session ? '#/dashboard' : '#/login';
-  link.textContent = session ? 'Dashboard' : 'Sign in';
+  link.textContent = session ? 'Dashboard' : 'Sign in / Sign up';
 }
 
 async function initializeAuth(){
   const {data,error} = await lbSupabase.auth.getSession();
   if(error) throw error;
   updateAuthNav(data.session);
+  lbAuthReady = true;
+  render();
   lbSupabase.auth.onAuthStateChange((event,session)=>{
     updateAuthNav(session);
     if(event==='PASSWORD_RECOVERY') location.hash='#/reset-password';
     if(event==='SIGNED_IN' && !window.lbLoginInProgress && location.hash!=='#/dashboard' && location.hash!=='#/reset-password') location.hash='#/dashboard';
     if(event==='SIGNED_OUT' && (location.hash==='#/dashboard' || location.hash==='#/reset-password')) location.hash='#/login';
+    if(event==='SIGNED_OUT' && lbAuthReady) render();
   });
 }
 
@@ -2428,6 +2432,17 @@ document.addEventListener('click',event=>{
 function render(){
   const hash = location.hash.replace(/^#\/?/,'');
   const parts = hash.split('/').filter(Boolean);
+  const protectedRoots = new Set(['dashboard','services','consult','advisory','checkout','vehicle','global','foreign','exim','more','challan','software','drafting','registration','tax','notices','affidavit','egov','ai']);
+  const requiresAccount = parts.length===0 || protectedRoots.has(parts[0]) || !!SEG[parts[0]];
+  if(requiresAccount && !lbAuthReady){
+    app.innerHTML='<section class="auth-page"><div class="auth-card"><h1 class="auth-h">Checking your LawBull account…</h1><p class="auth-hint">Please wait while we securely verify your sign-in.</p></div></section>';
+    return;
+  }
+  if(requiresAccount && !lbAuthSession){
+    try{sessionStorage.setItem('lb_auth_return_to',location.hash||'#/');}catch(e){}
+    if(location.hash!=='#/login') location.hash='#/login';
+    return;
+  }
   let html;
   // Return from an email sign-in link: Supabase reads the tokens from the URL and fires SIGNED_IN.
   if(/(^|&)access_token=/.test(hash)) html = `<section class="auth-page"><div class="sec-head"><h1>Signing you in…</h1><p>One moment while we open your dashboard.</p></div></section>`;
