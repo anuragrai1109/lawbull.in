@@ -33,7 +33,7 @@ Deno.serve(async (req: Request) => {
 
     // Supabase remains the source of truth for OTP generation and verification.
     // 2Factor only transports the exact OTP supplied in the signed Auth hook.
-    if (!/^\+[1-9]\d{7,14}$/.test(phone) || !/^\d{6,10}$/.test(otp)) {
+    if (!phone.startsWith("+") || !/^[1-9][0-9]{7,14}$/.test(phone.slice(1)) || !/^[0-9]{6,10}$/.test(otp)) {
       console.error("Rejected malformed Supabase SMS hook payload");
       return json({ error: "Invalid SMS hook payload" }, 400);
     }
