@@ -38,20 +38,15 @@ function configReady() {
   return !!(process.env.GOOGLE_OAUTH_CLIENT_ID && process.env.GOOGLE_OAUTH_CLIENT_SECRET &&
     process.env.GOOGLE_OAUTH_REDIRECT_URI && process.env.GOOGLE_TOKEN_ENCRYPTION_KEY && serviceKey());
 }
-async function db(path, method, body, prefer) {
+async function rpc(name, body) {
   const key = serviceKey();
-  const response = await fetch(SUPABASE_URL + '/rest/v1/' + path, {
-    method: method || 'GET',
-    headers: {
-      apikey: key,
-      Authorization: 'Bearer ' + key,
-      'Content-Type': 'application/json',
-      ...(prefer ? { Prefer: prefer } : {})
-    },
-    ...(body === undefined ? {} : { body: JSON.stringify(body) })
+  const response = await fetch(SUPABASE_URL + '/rest/v1/rpc/' + name, {
+    method: 'POST',
+    headers: { apikey: key, Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
   });
-  if (!response.ok) throw new Error('Secure token store returned HTTP ' + response.status);
-  return response.status === 204 ? null : response.json().catch(() => null);
+  if (!response.ok) throw new Error('Secure Google token store returned HTTP ' + response.status);
+  return response.json().catch(() => null);
 }
 async function signedInManagementUser(req) {
   const header = req.headers.authorization || '';
@@ -88,12 +83,9 @@ async function callback(req, res, url) {
   }
   try {
     const stateHash = crypto.createHash('sha256').update(state).digest('hex');
-    const rows = await db('google_oauth_states?select=state_hash,user_id,expires_at,consumed_at&state_hash=eq.' + stateHash, 'GET');
-    const row = rows && rows[0];
-    if (!row || row.consumed_at || Date.parse(row.expires_at) <= Date.now()) {
-      return redirect(res, 'https://insights.lawbull.in/#seo');
-    }
-    await db('google_oauth_states?state_hash=eq.' + stateHash, 'PATCH', { consumed_at: new Date().toISOString() }, 'return=minimal');
+    const consumed = await rpc('consume_google_oauth_state', { p_state_hash: stateHash });
+    const row = consumed && consumed[0];
+    if (!row || !row.user_id) return redirect(res, 'https://insights.lawbull.in/#seo');
     const tokenRes = await fetch('https://oauth2.googleapis.com/token', {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -112,16 +104,14 @@ async function callback(req, res, url) {
     });
     const profile = profileRes.ok ? await profileRes.json() : {};
     const sealed = encrypt(token.refresh_token);
-    await db('google_oauth_credentials?on_conflict=provider', 'POST', {
-      provider: 'google_seo',
-      connected_by: row.user_id,
-      connected_email: String(profile.email || '').slice(0, 254),
-      refresh_token_ciphertext: sealed.ciphertext,
-      refresh_token_iv: sealed.iv,
-      refresh_token_tag: sealed.tag,
-      granted_scope: String(token.scope || SCOPES.join(' ')),
-      updated_at: new Date().toISOString()
-    }, 'resolution=merge-duplicates,return=minimal');
+    await rpc('upsert_google_oauth_credential', {
+      p_connected_by: row.user_id,
+      p_connected_email: String(profile.email || '').slice(0, 254),
+      p_ciphertext: sealed.ciphertext,
+      p_iv: sealed.iv,
+      p_tag: sealed.tag,
+      p_scope: String(token.scope || SCOPES.join(' '))
+    });
     return redirect(res, 'https://insights.lawbull.in/#seo');
   } catch (_) {
     return redirect(res, 'https://insights.lawbull.in/#seo');
@@ -148,11 +138,11 @@ module.exports = async function handler(req, res) {
   try {
     const state = crypto.randomBytes(32).toString('base64url');
     const stateHash = crypto.createHash('sha256').update(state).digest('hex');
-    await db('google_oauth_states', 'POST', {
-      state_hash: stateHash,
-      user_id: user.id,
-      expires_at: new Date(Date.now() + 10 * 60 * 1000).toISOString()
-    }, 'return=minimal');
+    await rpc('insert_google_oauth_state', {
+      p_state_hash: stateHash,
+      p_user_id: user.id,
+      p_expires_at: new Date(Date.now() + 10 * 60 * 1000).toISOString()
+    });
     const auth = new URL('https://accounts.google.com/o/oauth2/v2/auth');
     auth.searchParams.set('client_id', process.env.GOOGLE_OAUTH_CLIENT_ID);
     auth.searchParams.set('redirect_uri', process.env.GOOGLE_OAUTH_REDIRECT_URI);
