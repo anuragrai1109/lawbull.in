@@ -438,6 +438,23 @@ body{color:#2a1f55;background:radial-gradient(900px 500px at 92% -8%,#ffd6ea 0%,
 .sumcard{background:linear-gradient(160deg,#fff,#f6f1ff);height:fit-content}
 .ckline{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--hd)}
 .ckline.tot{border-top:1px dashed #d6c9ff;margin-top:10px;padding-top:12px;font-size:16px}
+.lbsteps{display:flex;gap:6px;list-style:none;padding:0;margin:0 0 6px;flex-wrap:wrap;font-size:12.5px;color:#6a5fa0}
+.lbsteps li{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:20px;background:#f6f1ff;border:1px solid #e3d9ff}
+.lbsteps li span{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#e3d9ff;font-weight:700;font-size:11px}
+.lbsteps li.on{background:#5b21b6;color:#fff;border-color:#5b21b6}.lbsteps li.on span{background:#fff;color:#5b21b6}
+.lbsteps li.done span{background:#067647;color:#fff}
+.ckpay{border:1px solid #e3d9ff;border-radius:12px;padding:10px 12px;display:grid;gap:8px}.ckpay legend{font-size:13px;font-weight:700;color:var(--hd);padding:0 6px}
+.ckbank{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px;color:var(--hd);margin:10px 0}.ckbank dt{color:#6a5fa0}.ckbank dd{margin:0;font-weight:700}
+.lbinvoice{background:#fff;color:#101828;border:1px solid #e3d9ff;border-radius:12px;padding:28px;max-width:860px;margin-top:14px}
+.lbinvoice h1{font-size:24px;margin:0 0 4px;color:#101828}.lbinvoice p{margin:2px 0;font-size:13px}.lbinvoice h4{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#6a5fa0}
+.lbinv-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:1px solid #eee;padding-bottom:14px}
+.lbinv-paid{border:2px solid #067647;color:#067647;font-weight:800;padding:6px 14px;border-radius:6px;letter-spacing:.1em}
+.lbinv-parties{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:16px 0}
+.lbinv-lines{width:100%;border-collapse:collapse;font-size:13px}.lbinv-lines th,.lbinv-lines td{border-bottom:1px solid #eee;padding:8px 6px;text-align:left}.lbinv-lines td:last-child,.lbinv-lines th:last-child{text-align:right}
+.lbinv-tot{margin:14px 0 10px auto;max-width:320px;font-size:13.5px}.lbinv-tot div{display:flex;justify-content:space-between;padding:4px 0}.lbinv-tot .grand{border-top:1px solid #ddd;margin-top:4px;padding-top:8px;font-size:16px}
+.lbinv-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+@media(max-width:600px){.lbinv-parties{grid-template-columns:1fr}.lbinvoice{padding:18px}}
+@media print{body *{visibility:hidden}#lbinvoice,#lbinvoice *{visibility:visible}#lbinvoice{position:absolute;left:0;top:0;border:0;max-width:none}}
 /* vehicle theme (scoped) */
 .vt{--va:#ffb400;--vb:#19d3ff;--vbg:#0b1017;--vc:#131b26;--vl:#243145;position:relative;background:radial-gradient(900px 420px at 90% -10%,#19d3ff22,transparent 60%),radial-gradient(700px 360px at -5% 10%,#ffb40022,transparent 60%),var(--vbg);color:#dfe7f2;border-radius:24px;padding:clamp(18px,3vw,34px);box-shadow:0 24px 60px #05080d66;font-family:var(--sans)}
 .vt h1,.vt h2,.vt h3,.vt h4,.vt h5{color:#fff}
@@ -2336,9 +2353,10 @@ async function loadDashboard(){
   const crmLink=(isStaff||profile.role==='sales')?`<p style="margin-bottom:20px"><a class="btn-primary" href="crm/">Open CRM: pipeline, quotations, invoicing, campaigns</a></p>`:'';
   content.innerHTML=`${crmLink}${metrics}${isStaff?`<section style="padding:18px 0"><h2 style="margin-bottom:12px">Website visits</h2>${viewTable}</section><section style="padding:18px 0"><h2 style="margin-bottom:12px">Enquiries</h2>${enquiryTable}</section>`:''}
     <section style="padding:18px 0"><h2 style="margin-bottom:12px">Service progress</h2><div style="overflow:auto"><table style="width:100%;text-align:left;border-collapse:collapse"><thead><tr><th>Service</th><th>Type</th><th>${isStaff?'Progress':'Status'}</th>${isStaff?'':'<th>Next step</th>'}<th>Updated</th></tr></thead><tbody>${caseRows(cases,isStaff)}</tbody></table></div>${createCase}</section>
-    <section style="padding:18px 0"><h2 style="margin-bottom:12px">Orders and payments</h2>${orderTable}</section>
+    <section style="padding:18px 0"><h2 style="margin-bottom:12px">Orders and invoices</h2><div id="lb-erp-orders"><p class="hint">Loading your orders…</p></div>${orders.length?orderTable:''}</section>
     <button class="btn-ghost" id="lb-signout" type="button">Sign out</button>`;
   setupDashboardActions();
+  void lbLoadMyOrders();
 }
 
 function setupDashboardActions(){
@@ -2447,7 +2465,8 @@ function render(){
   const hash = location.hash.replace(/^#\/?/,'');
   const parts = hash.split('/').filter(Boolean);
   // Pages stay readable for every visitor (and search engines); only the dashboard and placing an order need an account.
-  const protectedRoots = new Set(['dashboard']);
+  // Checkout stays public: guests send a request; signed-in customers can also order and pay online.
+  const protectedRoots = new Set(['dashboard','invoice']);
   const requiresAccount = protectedRoots.has(parts[0]);
   const showAuthModal = (requiresAccount || parts[0]==='login') && lbAuthReady && !lbAuthSession;
   if(requiresAccount && !lbAuthReady){
@@ -2472,6 +2491,7 @@ function render(){
   else if(parts[0]==='reset-password') html = resetPasswordPage();
   else if(parts[0]==='advisory') html = advisoryPage();
   else if(parts[0]==='checkout') html = checkoutPage(parts[1]);
+  else if(parts[0]==='invoice') html = invoicePage(parts[1]);
   else if(parts[0]==='vehicle') html = vehiclePage(parts[1]);
   else if(parts[0]==='global') html = globalPage();
   else if(parts[0]==='foreign') html = foreignPage();
@@ -2509,35 +2529,37 @@ function render(){
   if(parts[0]) wzInit(parts[0]);
   modeSync(parts[0]);
   if(parts[0]==='vehicle' && parts[1]) vehInit(parts[1]);
-  const ck=document.getElementById('ckform'); if(ck) ck.addEventListener('submit',e=>{e.preventDefault();ckDone(ck);});
+  if(parts[0]==='checkout') void ckInit();
+  if(parts[0]==='invoice' && lbAuthSession) void invoiceInit();
   if(parts.length===0) animateCounters();
 }
 /* ===================== Pricing catalogue, checkout and AI assistant ===================== */
-/* PRICES: edit this list. Only the four consultation rates below came from the site; the rest are PLACEHOLDERS. */
+/* PRICES: the live prices come from the ERP (ERP → Sales → Services) via lbLoadCatalog(); this list is the fallback
+   shown if the ERP cannot be reached. Professional fee before GST; government fees extra. PROPOSED Dec 2026, pending owner review. */
 const SERV = [
  {id:"consult-lawyer",name:"Lawyer consultation",price:499,unit:"20 min",route:"/consultation",desc:"Call or video with a lawyer on civil, family, property, consumer or labour matters.",kw:["lawyer","advocate","legal advice","consult","consultation","talk to","court","case"]},
- {id:"consult-ca",name:"CA consultation",price:50,unit:"per minute",route:"/consultation",desc:"Tax, GST, audit and accounting questions with a chartered accountant.",kw:["ca ","chartered","accountant","tax advice","audit"]},
- {id:"consult-cs",name:"Company secretary consultation",price:50,unit:"per minute",route:"/consultation",desc:"Incorporation, ROC filings and company law.",kw:["company secretary","cs ","roc"]},
- {id:"consult-ip",name:"IP specialist consultation",price:139,unit:"10 min",route:"/consultation",desc:"Trademark, copyright and patent questions.",kw:["ip ","patent","copyright","intellectual"]},
+ {id:"consult-ca",name:"CA consultation",price:999,unit:"30 min",route:"/consultation",desc:"Tax, GST, audit and accounting questions with a chartered accountant.",kw:["ca ","chartered","accountant","tax advice","audit"]},
+ {id:"consult-cs",name:"Company secretary consultation",price:999,unit:"30 min",route:"/consultation",desc:"Incorporation, ROC filings and company law.",kw:["company secretary","cs ","roc"]},
+ {id:"consult-ip",name:"IP specialist consultation",price:499,unit:"20 min",route:"/consultation",desc:"Trademark, copyright and patent questions.",kw:["ip ","patent","copyright","intellectual"]},
  {id:"consult-fin",name:"Finance advisor session",price:999,unit:"30 min",route:"/advisory",desc:"Funding, cash flow, MIS and virtual CFO advice for companies.",kw:["finance advisor","funding","fundraising","cfo","investor","loan advice","cash flow"]},
  {id:"consult-corp",name:"Legal advisor session for companies",price:999,unit:"30 min",route:"/advisory",desc:"Contracts, compliance, disputes and regulatory advice for businesses.",kw:["legal advisor","corporate","company contract","compliance advice"]},
  {id:"draft-instant",name:"Instant guided draft",price:399,unit:"per document",route:"/drafting",desc:"Rent, NDA, service, employment, partnership, loan, will or power of attorney draft built from your answers.",kw:["rent agreement","rental","nda","agreement","draft","will","power of attorney","poa","partnership deed","loan agreement","employment","contract"]},
- {id:"draft-lawyer",name:"Lawyer-drafted document",price:1299,unit:"from, per document",route:"/drafting",desc:"Sale deed, shareholders' or founders' agreement, franchise, MSA and other custom documents.",kw:["sale deed","shareholder","founder","franchise","msa","master service","gift deed","settlement deed","custom"]},
- {id:"draft-review",name:"Document review by a lawyer",price:99,unit:"per page",route:"/drafting",desc:"A lawyer reviews your own draft and marks the issues.",kw:["review","check my","verify my agreement","look at my"]},
+ {id:"draft-lawyer",name:"Lawyer-drafted document",price:1499,unit:"from, per document",route:"/drafting",desc:"Sale deed, shareholders' or founders' agreement, franchise, MSA and other custom documents.",kw:["sale deed","shareholder","founder","franchise","msa","master service","gift deed","settlement deed","custom"]},
+ {id:"draft-review",name:"Document review by a lawyer",price:999,unit:"up to 10 pages",route:"/drafting",desc:"A lawyer reviews your own draft and marks the issues.",kw:["review","check my","verify my agreement","look at my"]},
  {id:"notice-guided",name:"Guided legal notice",price:199,unit:"per notice",route:"/notices",desc:"Self-drafted notice built from your answers with the right legal reference.",kw:["notice","demand notice","legal notice","money recovery","cheque bounce","bounce","recover money","unpaid","salary due"]},
  {id:"notice-advocate",name:"Advocate-drafted notice",price:1499,unit:"per notice",route:"/notices",desc:"Drafted and signed by an advocate, with a short strategy discussion.",kw:["advocate notice","lawyer notice","complex notice","reply to notice","reply notice","received a notice"]},
  {id:"notice-attest",name:"Advocate attestation of your notice",price:799,unit:"per notice",route:"/notices",desc:"An advocate checks and signs your self-drafted notice.",kw:["attest","attestation"]},
  {id:"notice-rpad",name:"Registered post (RPAD) dispatch",price:149,unit:"per notice",route:"/notices",desc:"Dispatch with acknowledgement and tracking.",kw:["rpad","registered post","dispatch","courier"]},
  {id:"affidavit-self",name:"Instant affidavit",price:299,unit:"per affidavit",route:"/affidavit",desc:"Name change, address, income, lost document or general affidavit.",kw:["affidavit","name change","address proof","income affidavit","lost document","notary"]},
  {id:"affidavit-lawyer",name:"Lawyer-drafted affidavit or petition",price:699,unit:"from",route:"/affidavit",desc:"Prepared and checked by a lawyer for your authority or court.",kw:["petition","court affidavit","lawyer affidavit"]},
- {id:"reg-pvt",name:"Private Limited company registration",price:6999,unit:"professional fee, govt fees extra",route:"/registration",desc:"Name approval, DSC, DIN, incorporation, PAN and TAN.",kw:["private limited","pvt ltd","company registration","register a company","incorporat","start a company"]},
- {id:"reg-llp",name:"LLP registration",price:5999,unit:"professional fee, govt fees extra",route:"/registration",desc:"LLP incorporation with agreement filing.",kw:["llp","limited liability partnership"]},
- {id:"reg-opc",name:"One person company registration",price:5499,unit:"professional fee, govt fees extra",route:"/registration",desc:"Company for a single founder.",kw:["opc","one person company"]},
+ {id:"reg-pvt",name:"Private Limited company registration",price:3999,unit:"professional fee, govt fees extra",route:"/registration",desc:"Name approval, DSC, DIN, incorporation, PAN and TAN.",kw:["private limited","pvt ltd","company registration","register a company","incorporat","start a company"]},
+ {id:"reg-llp",name:"LLP registration",price:3499,unit:"professional fee, govt fees extra",route:"/registration",desc:"LLP incorporation with agreement filing.",kw:["llp","limited liability partnership"]},
+ {id:"reg-opc",name:"One person company registration",price:3999,unit:"professional fee, govt fees extra",route:"/registration",desc:"Company for a single founder.",kw:["opc","one person company"]},
  {id:"reg-udyam",name:"Udyam (MSME) registration",price:499,unit:"per registration",route:"/registration",desc:"MSME registration for loans and schemes.",kw:["udyam","msme","proprietorship","sole proprietor"]},
- {id:"reg-gst",name:"GST registration",price:1499,unit:"per registration",route:"/registration",desc:"Application prepared, filed and followed up.",kw:["gst registration","register for gst","gstin","get gst"]},
- {id:"reg-tm",name:"Trademark filing",price:4999,unit:"per class, govt fee extra",route:"/registration",desc:"Search, filing and follow-up for one class.",kw:["trademark","logo","brand name","tm "]},
+ {id:"reg-gst",name:"GST registration",price:999,unit:"per registration",route:"/registration",desc:"Application prepared, filed and followed up.",kw:["gst registration","register for gst","gstin","get gst"]},
+ {id:"reg-tm",name:"Trademark filing",price:2499,unit:"per class, govt fee extra",route:"/registration",desc:"Search, filing and follow-up for one class.",kw:["trademark","logo","brand name","tm "]},
  {id:"reg-startup",name:"Startup India (DPIIT) recognition",price:2999,unit:"per application",route:"/registration",desc:"Recognition application prepared and filed.",kw:["startup india","dpiit","startup recognition"]},
- {id:"reg-fssai",name:"FSSAI registration or licence",price:1999,unit:"from",route:"/registration",desc:"Food business registration or licence.",kw:["fssai","food licence","food license","food business"]},
+ {id:"reg-fssai",name:"FSSAI registration or licence",price:1499,unit:"from",route:"/registration",desc:"Food business registration or licence.",kw:["fssai","food licence","food license","food business"]},
  {id:"reg-iec",name:"Import export code (IEC)",price:1499,unit:"per code",route:"/registration",desc:"IEC from DGFT.",kw:["iec","import export","export code","import code"]},
  {id:"reg-dsc",name:"Digital signature certificate",price:1299,unit:"per certificate",route:"/registration",desc:"DSC with token delivery.",kw:["dsc","digital signature"]},
  {id:"tax-itr",name:"Income tax return filing",price:999,unit:"individual, salaried",route:"/tax",desc:"ITR for salaried individuals, reviewed for deductions. Business returns are quoted by complexity.",kw:["itr","income tax return","file tax","tax return","income tax"]},
@@ -2561,11 +2583,54 @@ const priceOf = s => rupee(s.price)+' ('+s.unit+')';
 const PAGES = ["/drafting","/notices","/affidavit","/consultation","/registration","/tax","/advisory","/software","/egov","/challan","/join","/consult","/blog","/about"];
 function servById(id){return SERV.find(s=>s.id===id);}
 
-/* ---------- order request (no payment is taken on the website) ---------- */
+/* ---------- online ordering: service dashboard → payment → real-time invoice ----------
+   Prices, GST and payment methods come from the LawBull ERP (ERP → Sales → Services), so the team
+   edits a price once and the website, the order and the invoice all use it. If the ERP cannot be
+   reached, or a service is quote-only, the page falls back to the request form below. */
+const LB_ERP_API='https://api-erp.lawbull.in/api/v1';
+const LB_STATES=[["01","Jammu and Kashmir"],["02","Himachal Pradesh"],["03","Punjab"],["04","Chandigarh"],["05","Uttarakhand"],["06","Haryana"],["07","Delhi"],["08","Rajasthan"],["09","Uttar Pradesh"],["10","Bihar"],["11","Sikkim"],["12","Arunachal Pradesh"],["13","Nagaland"],["14","Manipur"],["15","Mizoram"],["16","Tripura"],["17","Meghalaya"],["18","Assam"],["19","West Bengal"],["20","Jharkhand"],["21","Odisha"],["22","Chhattisgarh"],["23","Madhya Pradesh"],["24","Gujarat"],["26","Dadra and Nagar Haveli and Daman and Diu"],["27","Maharashtra"],["29","Karnataka"],["30","Goa"],["31","Lakshadweep"],["32","Kerala"],["33","Tamil Nadu"],["34","Puducherry"],["35","Andaman and Nicobar Islands"],["36","Telangana"],["37","Andhra Pradesh"],["38","Ladakh"],["97","Other Territory"]];
+const LB_PAY_LABEL={razorpay:'Pay online now (UPI, card, netbanking)',bank_transfer:'Bank transfer or UPI to LawBull',test:'Test payment (no real money)'};
+let LB_CATALOG=null;          // {services:[...], payment_methods:[...]} once loaded
+let lbCatalogPromise=null;
+function lbLoadCatalog(){
+  if(lbCatalogPromise) return lbCatalogPromise;
+  lbCatalogPromise=fetch(LB_ERP_API+'/public/catalog',{headers:{Accept:'application/json'}})
+    .then(r=>r.ok?r.json():null)
+    .then(data=>{
+      if(!data||!Array.isArray(data.services)) return null;
+      LB_CATALOG=data;
+      // Keep the website's own copy of each price in step with the ERP.
+      data.services.forEach(c=>{const s=servById(c.code);if(s){s.price=Number(c.price);if(c.unit)s.unit=c.unit;s.erp=c;}});
+      return data;
+    })
+    .catch(()=>null);
+  return lbCatalogPromise;
+}
+lbLoadCatalog();
+function lbCatalogItem(id){return LB_CATALOG?LB_CATALOG.services.find(c=>c.code===id):null;}
+function lbMoney(n){return '₹'+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:Number(n)%1?2:0,maximumFractionDigits:2});}
+async function lbErp(path,opts){
+  const {data:{session}}=await lbSupabase.auth.getSession();
+  if(!session) throw new Error('Sign in again to continue.');
+  const res=await fetch(LB_ERP_API+path,{...(opts||{}),headers:{'Content-Type':'application/json',Accept:'application/json',Authorization:'Bearer '+session.access_token}});
+  let body=null;try{body=await res.json();}catch(e){}
+  if(!res.ok) throw new Error((body&&typeof body.detail==='string'&&body.detail)||'Something went wrong. Please try again.');
+  return body;
+}
+function lbSteps(active){
+  const names=['Service','Your details','Payment','Invoice'];
+  return `<ol class="lbsteps">${names.map((n,i)=>`<li class="${i<active?'done':i===active?'on':''}"><span>${i+1}</span>${n}</li>`).join('')}</ol>`;
+}
+
 function checkoutPage(id){
   const s=servById(id);
   if(!s) return `<section><div class="sec-head"><h1>Choose a service</h1><p>Pick one below, or ask the assistant.</p></div><div class="wzcards">${SERV.slice(0,12).map(x=>`<a class="wzcard" href="#/checkout/${x.id}"><b>${x.name}</b><span>${priceOf(x)}</span></a>`).join('')}</div></section>`;
-  return `<section style="padding-top:30px"><div class="sec-head"><h1>Request this service</h1><p>Send your details and the LawBull team will confirm the scope and final fee before any payment.</p></div>
+  // Rendered while the price list loads; ckInit swaps in the order dashboard or the request form.
+  return `<section style="padding-top:30px" id="ckroot" data-service="${esc(s.id)}"><div class="sec-head"><h1>${esc(s.name)}</h1><p>Loading the latest price…</p></div></section>`;
+}
+
+function ckRequestHtml(s){
+  return `<div class="sec-head"><h1>Request this service</h1><p>Send your details and the LawBull team will confirm the scope and final fee before any payment.</p></div>
   <div class="ckgrid"><div class="ckcard"><h4>Your details</h4>
    <form class="form" id="ckform"><input required placeholder="Full name"><input required type="tel" placeholder="Mobile number"><input type="email" placeholder="Email address">
    <textarea placeholder="Anything we should know about your requirement (optional)"></textarea>
@@ -2576,8 +2641,191 @@ function checkoutPage(id){
   <div class="ckcard sumcard"><h4>Order summary</h4><div class="ckline"><b>${esc(s.name)}</b><span>${rupee(s.price)}</span></div><p class="hint">${esc(s.unit)}</p>${(VEH.plate&&/^veh-|egov-challan/.test(s.id))?'<p class="hint">Vehicle: <b>'+esc(fmtPlate(VEH.plate))+'</b></p>':''}<p class="hint">${esc(s.desc)}</p>
    <div class="ckline tot"><span>Total (indicative)</span><b>${rupee(s.price)}</b></div>
    <p class="hint">Indicative price. Government fees, stamp duty and taxes are extra where they apply, and the final fee is confirmed with you before any payment. No payment is taken on this page.</p>
-   <a class="btn-ghost btn-sm" href="#${s.route}">Back to the service</a></div></div></section>`;
+   <a class="btn-ghost btn-sm" href="#${s.route}">Back to the service</a></div></div>`;
 }
+
+function ckOrderHtml(s,c){
+  const user=lbAuthSession&&lbAuthSession.user||{};
+  const meta=user.user_metadata||{};
+  const methods=(LB_CATALOG.payment_methods||[]).filter(m=>LB_PAY_LABEL[m]);
+  const rate=Number(c.gst_rate||0), fee=Number(c.price), gst=Math.round(fee*rate)/100;
+  return `${lbSteps(1)}<div class="sec-head" style="margin-top:8px"><h1>${esc(c.name)}</h1><p>${esc(c.description||s.desc)}</p></div>
+  <div class="ckgrid"><div class="ckcard"><h4>Your details</h4>
+   <form class="form" id="ckorder" novalidate>
+    <input name="name" required maxlength="200" autocomplete="name" placeholder="Full name (as on the invoice)" value="${esc(meta.full_name||meta.name||'')}">
+    <input name="phone" type="tel" maxlength="20" autocomplete="tel" placeholder="Mobile number" value="${esc(user.phone?'+'+String(user.phone).replace(/^\+/,''):'')}">
+    <input name="email" type="email" maxlength="200" autocomplete="email" placeholder="Email for the invoice" value="${esc(user.email||'')}">
+    <select name="state_code" required aria-label="Your state"><option value="">Your state (for GST)</option>${LB_STATES.map(([v,n])=>`<option value="${v}">${esc(n)}</option>`).join('')}</select>
+    <input name="gstin" maxlength="15" placeholder="GSTIN (optional, for a business invoice)" style="text-transform:uppercase">
+    <input name="quantity" type="number" min="1" max="50" value="1" aria-label="Quantity" title="Quantity">
+    <textarea name="notes" maxlength="2000" placeholder="Anything we should know (optional)"></textarea>
+    <fieldset class="ckpay" style="grid-column:1/-1"><legend>Payment</legend>${methods.length?methods.map((m,i)=>`<label class="chk"><input type="radio" name="payment_method" value="${m}" ${i===0?'checked':''}> ${esc(LB_PAY_LABEL[m])}</label>`).join(''):'<p class="hint">Online payment is not switched on yet.</p>'}</fieldset>
+    <label class="chk" style="grid-column:1/-1;font-size:12px;line-height:1.5"><input type="checkbox" required name="consent"> I agree to the <a href="/terms-of-service/" target="_blank" rel="noopener">terms</a> and <a href="/refund-policy/" target="_blank" rel="noopener">refund policy</a>, and to LawBull storing these details to deliver this order.</label>
+    <button class="btn-primary" type="submit" ${methods.length?'':'disabled'}>Place order</button>
+    <div class="confirm" id="ckmsg" role="status"></div>
+   </form></div>
+  <div class="ckcard sumcard"><h4>Order summary</h4>
+   <div class="ckline"><b>${esc(c.name)}</b><span id="ck-fee">${lbMoney(fee)}</span></div>
+   <p class="hint">${esc(c.unit||'')}</p>
+   ${rate?`<div class="ckline"><span>GST ${rate}%</span><span id="ck-gst">${lbMoney(gst)}</span></div>`:''}
+   <div class="ckline tot"><span>Total payable</span><b id="ck-total">${lbMoney(fee+gst)}</b></div>
+   <p class="hint">${esc(LB_CATALOG.prices_exclude||'Government fees, stamp duty and DSC are charged at actuals.')} Your GST invoice is generated as soon as the payment is confirmed, and it stays in your dashboard.</p>
+   <a class="btn-ghost btn-sm" href="#${s.route}">Back to the service</a></div></div>`;
+}
+
+async function ckInit(){
+  const root=document.getElementById('ckroot');
+  if(!root) return;
+  const s=servById(root.dataset.service);
+  await lbLoadCatalog();
+  if(!document.body.contains(root)) return;
+  const c=lbCatalogItem(s.id);
+  const canPayOnline=!!(LB_CATALOG&&c&&c.online_checkout&&(LB_CATALOG.payment_methods||[]).length);
+  if(!canPayOnline||!lbAuthSession){
+    root.innerHTML=ckRequestHtml(s);
+    if(canPayOnline){
+      // Guests can still send a request; an account is needed only to pay and keep the invoice.
+      const head=root.querySelector('.sec-head p');
+      if(head) head.insertAdjacentHTML('beforeend',` Prefer to pay now and get your GST invoice instantly? <a href="#/login" id="ck-signin">Sign in to order and pay online</a> (${lbMoney(Number(c.price))} + GST).`);
+      const link=document.getElementById('ck-signin');
+      if(link) link.addEventListener('click',()=>{try{sessionStorage.setItem('lb_auth_return_to',location.hash);}catch(e){}});
+    }
+    const ck=document.getElementById('ckform');if(ck)ck.addEventListener('submit',e=>{e.preventDefault();ckDone(ck);});
+    return;
+  }
+  root.innerHTML=ckOrderHtml(s,c);
+  const form=document.getElementById('ckorder');
+  const qty=form.querySelector('[name=quantity]');
+  const recalc=()=>{const q=Math.max(1,Math.min(50,parseInt(qty.value,10)||1)),fee=Number(c.price)*q,gst=Math.round(fee*Number(c.gst_rate||0))/100;
+    document.getElementById('ck-fee').textContent=lbMoney(fee);const g=document.getElementById('ck-gst');if(g)g.textContent=lbMoney(gst);document.getElementById('ck-total').textContent=lbMoney(fee+gst);};
+  qty.addEventListener('input',recalc);
+  if(window.lbGaEvent) window.lbGaEvent('begin_checkout',{currency:'INR',value:Number(c.price),items:[{item_id:c.code,item_name:c.name}]});
+  form.addEventListener('submit',e=>{e.preventDefault();ckPlace(form,s,c);});
+}
+
+async function ckPlace(form,s,c){
+  const msg=document.getElementById('ckmsg');
+  const say=(t,err)=>{msg.textContent=t;msg.style.display='block';msg.style.color=err?'#b42318':'#067647';};
+  const f=new FormData(form);
+  const name=String(f.get('name')||'').trim(), phoneRaw=String(f.get('phone')||'').trim(), email=String(f.get('email')||'').trim();
+  const phone=phoneRaw?lbNormalizePhone(phoneRaw):'';
+  if(!name){say('Enter your full name.',true);return;}
+  if(phoneRaw&&!phone){say('Enter a valid mobile number: 10 digits, or include the country code.',true);return;}
+  if(!phone&&!email){say('Enter a mobile number or email so we can reach you about this order.',true);return;}
+  if(email&&!lbIsEmail(email)){say('Check the email address.',true);return;}
+  if(!f.get('state_code')){say('Choose your state. It decides how GST is charged.',true);return;}
+  if(!f.get('consent')){say('Please accept the terms to place the order.',true);return;}
+  const btn=form.querySelector('button[type=submit]');btn.disabled=true;say('Placing your order securely…');
+  try{
+    const res=await lbErp('/checkout/orders',{method:'POST',body:JSON.stringify({service_code:c.code,name,phone:phone||null,email:email||null,
+      state_code:f.get('state_code'),gstin:String(f.get('gstin')||'').trim().toUpperCase()||null,quantity:parseInt(f.get('quantity'),10)||1,
+      notes:String(f.get('notes')||'').trim(),payment_method:f.get('payment_method')})});
+    try{sessionStorage.setItem('lb_last_checkout',res.order.id);}catch(e){}
+    ckPayment(res,c,{name,email,phone});
+  }catch(err){say(err.message,true);btn.disabled=false;}
+}
+
+function ckPaymentShell(order,inner){
+  const root=document.getElementById('ckroot');
+  root.innerHTML=`${lbSteps(2)}<div class="ckgrid" style="margin-top:14px"><div class="ckcard" id="ckpaycard">${inner}<div class="confirm" id="ckpaymsg" role="status"></div></div>
+   <div class="ckcard sumcard"><h4>Order ${esc(order.checkout_number)}</h4><div class="ckline"><span>Professional fee</span><span>${lbMoney(order.subtotal)}</span></div>
+   ${Number(order.tax_total)?`<div class="ckline"><span>GST</span><span>${lbMoney(order.tax_total)}</span></div>`:''}
+   <div class="ckline tot"><span>Total payable</span><b>${lbMoney(order.total)}</b></div>
+   <p class="hint">Your order is saved and listed in your <a href="#/dashboard">dashboard</a>.</p></div></div>`;
+  window.scrollTo(0,0);
+}
+function ckPaySay(t,err){const m=document.getElementById('ckpaymsg');if(m){m.textContent=t;m.style.display='block';m.style.color=err?'#b42318':'#067647';}}
+
+function ckPayment(res,c,who){
+  const o=res.order;
+  if(o.payment_method==='test'){
+    ckPaymentShell(o,`<h4>Test payment</h4><p class="hint">This preview runs in test mode. No money moves, and the invoice is marked as a test payment in the ERP.</p><button class="btn-primary" id="cktestpay" type="button">Simulate a successful payment of ${lbMoney(o.total)}</button>`);
+    document.getElementById('cktestpay').addEventListener('click',e=>{e.target.disabled=true;ckConfirm(o,{});});
+  } else if(o.payment_method==='razorpay'){
+    ckPaymentShell(o,`<h4>Pay online</h4><p class="hint">A secure Razorpay window opens for UPI, cards and netbanking.</p><button class="btn-primary" id="ckrzp" type="button">Pay ${lbMoney(o.total)}</button>`);
+    const open=()=>ckRazorpay(res,who);
+    document.getElementById('ckrzp').addEventListener('click',open);
+    open();
+  } else {
+    const b=res.bank||{};
+    const rows=[['Account name',b.account_name],['Bank',b.bank_name],['Account number',b.account_number],['IFSC',b.ifsc],['UPI ID',b.upi_id]].filter(r=>r[1]);
+    const details=rows.length>1?`<dl class="ckbank">${rows.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`:
+      `<p class="hint">Our bank and UPI details will be shared with you on a call or WhatsApp from +91 91516 70445 within working hours (Monday to Saturday, 10 AM to 7 PM).</p>`;
+    ckPaymentShell(o,`<h4>Pay by bank transfer or UPI</h4><p class="hint">Transfer exactly <b>${lbMoney(o.total)}</b> and use <b>${esc(o.checkout_number)}</b> as the payment remark.</p>${details}
+      <form class="form" id="ckutr" style="margin-top:12px"><input name="reference" required maxlength="60" placeholder="UTR / transaction reference"><button class="btn-primary" type="submit">I have paid</button></form>
+      <p class="hint">Our accounts team checks the bank statement and confirms the payment. Your invoice is generated the moment it is confirmed.</p>`);
+    document.getElementById('ckutr').addEventListener('submit',async e=>{
+      e.preventDefault();const ref=String(new FormData(e.target).get('reference')||'').trim();const btn=e.target.querySelector('button');btn.disabled=true;
+      try{await lbErp('/checkout/orders/'+o.id+'/pay',{method:'POST',body:JSON.stringify({reference:ref})});
+        ckPaySay('Thank you. We will confirm your payment shortly; the invoice will appear in your dashboard.',false);
+        if(window.lbGaEvent) window.lbGaEvent('add_payment_info',{currency:'INR',value:Number(o.total),payment_type:'bank_transfer'});
+      }catch(err){ckPaySay(err.message,true);btn.disabled=false;}
+    });
+  }
+}
+
+function ckRazorpay(res,who){
+  const o=res.order,r=res.razorpay;
+  const start=()=>{
+    const rzp=new window.Razorpay({key:r.key_id,order_id:r.order_id,amount:r.amount,currency:r.currency,name:'LawBull',description:o.checkout_number,
+      prefill:r.prefill,notes:{checkout:o.checkout_number},theme:{color:'#5b21b6'},
+      handler:resp=>ckConfirm(o,{razorpay_order_id:resp.razorpay_order_id,razorpay_payment_id:resp.razorpay_payment_id,razorpay_signature:resp.razorpay_signature}),
+      modal:{ondismiss:()=>ckPaySay('Payment window closed. Your order is saved; press Pay to try again.',true)}});
+    rzp.on('payment.failed',()=>ckPaySay('The payment did not go through. No money was taken; please try again.',true));
+    rzp.open();
+  };
+  if(window.Razorpay) return start();
+  const sc=document.createElement('script');sc.src='https://checkout.razorpay.com/v1/checkout.js';sc.onload=start;
+  sc.onerror=()=>ckPaySay('Could not load the payment window. Check your connection and press Pay again.',true);
+  document.head.appendChild(sc);
+}
+
+async function ckConfirm(o,body){
+  ckPaySay('Confirming your payment…',false);
+  try{
+    const r=await lbErp('/checkout/orders/'+o.id+'/pay',{method:'POST',body:JSON.stringify(body)});
+    if(window.lbGaEvent) window.lbGaEvent('purchase',{transaction_id:o.checkout_number,currency:'INR',value:Number(o.subtotal),tax:Number(o.tax_total)});
+    if(r&&r.status==='paid') location.hash='#/invoice/'+o.id;
+  }catch(err){ckPaySay(err.message,true);}
+}
+
+/* ---------- invoice view (printable) ---------- */
+function invoicePage(id){
+  return `<section style="padding-top:30px" id="lbinv" data-id="${esc(id||'')}">${lbSteps(4)}<p class="hint">Loading your invoice…</p></section>`;
+}
+async function invoiceInit(){
+  const root=document.getElementById('lbinv');if(!root)return;
+  try{
+    const d=await lbErp('/checkout/orders/'+encodeURIComponent(root.dataset.id)+'/invoice');
+    const st=code=>{const s=LB_STATES.find(x=>x[0]===code);return s?s[1]+' ('+code+')':(code||'');};
+    const sel=d.seller||{},buy=d.buyer||{};
+    root.innerHTML=`${lbSteps(4)}<div class="lbinvoice" id="lbinvoice">
+     <div class="lbinv-head"><div><h1>Tax invoice</h1><p><b>${esc(d.invoice_number)}</b> · ${esc(new Date(d.issue_date+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}))}</p><p class="hint">Order ${esc(d.order_number)} · ${esc(d.checkout_number)}</p></div><div class="lbinv-paid">PAID</div></div>
+     <div class="lbinv-parties"><div><h4>From</h4><b>${esc(sel.legal_name||'LAWBULL PRIVATE LIMITED')}</b>${sel.address?`<p>${esc(sel.address)}</p>`:''}${sel.gstin?`<p>GSTIN ${esc(sel.gstin)}</p>`:''}${sel.state_code?`<p>State: ${esc(st(sel.state_code))}</p>`:''}${sel.email?`<p>${esc(sel.email)}</p>`:''}</div>
+      <div><h4>Billed to</h4><b>${esc(buy.name)}</b>${buy.gstin?`<p>GSTIN ${esc(buy.gstin)}</p>`:''}${buy.email?`<p>${esc(buy.email)}</p>`:''}${buy.phone?`<p>${esc(buy.phone)}</p>`:''}<p>Place of supply: ${esc(st(d.place_of_supply))}</p></div></div>
+     <table class="lbinv-lines"><thead><tr><th>Service</th><th>SAC</th><th>Qty</th><th>Rate</th><th>GST</th><th>Amount</th></tr></thead><tbody>
+      ${(d.lines||[]).map(l=>`<tr><td>${esc(l.description)}</td><td>${esc(l.sac_code||'')}</td><td>${esc(Number(l.quantity))}</td><td>${lbMoney(l.unit_price)}</td><td>${esc(Number(l.tax_rate))}%</td><td>${lbMoney(l.amount)}</td></tr>`).join('')}</tbody></table>
+     <div class="lbinv-tot"><div><span>Taxable value</span><span>${lbMoney(d.subtotal)}</span></div>
+      ${Number(d.cgst)?`<div><span>CGST</span><span>${lbMoney(d.cgst)}</span></div><div><span>SGST</span><span>${lbMoney(d.sgst)}</span></div>`:''}
+      ${Number(d.igst)?`<div><span>IGST</span><span>${lbMoney(d.igst)}</span></div>`:''}
+      <div class="grand"><span>Total</span><b>${lbMoney(d.total)}</b></div><div><span>Paid${d.payment&&d.payment.reference?' (ref '+esc(d.payment.reference)+')':''}</span><span>${lbMoney(d.amount_paid)}</span></div></div>
+     <p class="hint">${esc(d.terms||'')} This is a computer-generated invoice.</p></div>
+     <div class="lbinv-actions"><button class="btn-primary" type="button" onclick="window.print()">Download or print (PDF)</button><a class="btn-ghost" href="#/dashboard">Go to your dashboard</a></div>`;
+  }catch(err){root.innerHTML=`${lbSteps(3)}<div class="ckcard"><h4>Invoice not ready yet</h4><p class="hint">${esc(err.message)}</p><a class="btn-ghost" href="#/dashboard">Go to your dashboard</a></div>`;}
+}
+
+/* ---------- dashboard: the customer's online orders from the ERP ---------- */
+async function lbLoadMyOrders(){
+  const box=document.getElementById('lb-erp-orders');if(!box)return;
+  const label={awaiting_payment:'Awaiting payment',pending_verification:'Payment being verified',paid:'Paid',failed:'Payment failed',cancelled:'Cancelled'};
+  try{
+    const {items}=await lbErp('/checkout/orders');
+    if(!items.length){box.innerHTML='<p>No online orders yet. Choose a service and pick “Get started” to order and pay online.</p>';return;}
+    box.innerHTML=`<div style="overflow:auto"><table style="width:100%;text-align:left;border-collapse:collapse"><thead><tr><th>Placed</th><th>Order</th><th>Service</th><th>Total</th><th>Status</th><th></th></tr></thead><tbody>${items.map(o=>`<tr><td>${esc(formatDate(o.created_at))}</td><td>${esc(o.checkout_number)}</td><td>${esc(o.service_name)}</td><td>${lbMoney(o.total)}</td><td>${esc(label[o.status]||o.status)}</td><td>${o.invoice_id?`<a href="#/invoice/${esc(o.id)}">Invoice ${esc(o.invoice_number)}</a>`:''}</td></tr>`).join('')}</tbody></table></div>`;
+  }catch(err){box.innerHTML='<p class="hint">Online orders could not be loaded right now.</p>';}
+}
+
+/* ---------- request form fallback (no payment): quote-only services, or the ERP is unreachable ---------- */
 window.ckDone = async function(form){
   const id=(location.hash.match(/checkout\/([\w-]+)/)||[])[1];const sv=servById(id);const box=document.getElementById('ckok');
   const say=(t,err)=>{if(box){box.textContent=t;box.style.display='block';box.style.color=err?'#b42318':'#067647';}};
