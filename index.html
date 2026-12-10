@@ -675,7 +675,7 @@ html{scroll-padding-top:112px}
 <script defer src="/_vercel/speed-insights/script.js"></script>
 
 <style id="lb-auth-modal-style">
-.lb-auth-modal{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(15,23,42,.62);backdrop-filter:blur(5px);overflow-y:auto}.lb-auth-modal__panel{width:min(100%,760px);max-height:calc(100vh - 36px);overflow-y:auto;border-radius:22px;background:#fff;box-shadow:0 24px 80px rgba(0,0,0,.28)}.lb-auth-modal .auth-page{min-height:0;padding:clamp(18px,4vw,34px);background:#fff}.lb-auth-modal .auth-wrap{width:100%;max-width:100%;margin:0 auto}.lb-auth-modal .auth-welcome{display:none}.lb-auth-modal .auth-card{width:100%;max-width:100%;margin:0 auto;box-shadow:none;border:0;padding:0}.lb-auth-modal .auth-h{margin-top:0}.lb-auth-modal .auth-page .auth-wrap{display:block}.lb-auth-modal .auth-page .auth-form-wrap{width:100%;max-width:100%}@media(max-width:600px){.lb-auth-modal{padding:10px;align-items:flex-end}.lb-auth-modal__panel{max-height:calc(100dvh - 20px);border-radius:20px 20px 12px 12px}.lb-auth-modal .auth-page{padding:22px 16px}}
+.lb-auth-modal{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(15,23,42,.62);backdrop-filter:blur(5px);overflow-y:auto}.lb-auth-modal__panel{position:relative;width:min(100%,760px);max-height:calc(100vh - 36px);overflow-y:auto;border-radius:22px;background:#fff;box-shadow:0 24px 80px rgba(0,0,0,.28)}.lb-auth-modal__close{position:sticky;top:10px;float:right;z-index:3;margin:10px 10px -46px 0;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #d0d5dd;border-radius:50%;background:#fff;color:#344054;font:26px/1 Arial,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(16,24,40,.12)}.lb-auth-modal__close:hover{background:#f2f4f7;color:#101828}.lb-auth-modal__close:focus-visible{outline:3px solid rgba(11,59,102,.3);outline-offset:2px}.lb-auth-modal .auth-page{min-height:0;padding:clamp(18px,4vw,34px);background:#fff}.lb-auth-modal .auth-wrap{width:100%;max-width:100%;margin:0 auto}.lb-auth-modal .auth-welcome{display:none}.lb-auth-modal .auth-card{width:100%;max-width:100%;margin:0 auto;box-shadow:none;border:0;padding:0}.lb-auth-modal .auth-h{margin-top:0}.lb-auth-modal .auth-page .auth-wrap{display:block}.lb-auth-modal .auth-page .auth-form-wrap{width:100%;max-width:100%}@media(max-width:600px){.lb-auth-modal{padding:10px;align-items:flex-end}.lb-auth-modal__panel{max-height:calc(100dvh - 20px);border-radius:20px 20px 12px 12px}.lb-auth-modal .auth-page{padding:22px 16px}}
 </style>
 <style id="lb-auth-boot-style">
 #lb-auth-boot{position:fixed;inset:0;z-index:10001;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(15,23,42,.62);backdrop-filter:blur(5px)}#lb-auth-boot .lb-auth-boot__panel{width:min(100%,420px);padding:26px 24px;border-radius:18px;background:#fff;box-shadow:0 24px 80px rgba(0,0,0,.28);color:#111827;text-align:center}#lb-auth-boot .lb-auth-boot__mark{width:34px;height:34px;margin:0 auto 14px;border:3px solid #dbe5ef;border-top-color:#0b3b66;border-radius:50%;animation:lb-auth-spin .8s linear infinite}@keyframes lb-auth-spin{to{transform:rotate(360deg)}}#lb-auth-boot p{margin:0;color:#475467;font:14px/1.5 Arial,Helvetica,sans-serif}@media(prefers-reduced-motion:reduce){#lb-auth-boot .lb-auth-boot__mark{animation:none;border-top-color:#0b3b66}}
@@ -2512,8 +2512,13 @@ function render(){
     modal.setAttribute('role','dialog');
     modal.setAttribute('aria-modal','true');
     modal.setAttribute('aria-label','Sign in or create your LawBull account');
-    modal.innerHTML='<div class="lb-auth-modal__panel">'+loginPage()+'</div>';
+    modal.innerHTML='<div class="lb-auth-modal__panel"><button type="button" class="lb-auth-modal__close" aria-label="Close sign-in window" title="Close">×</button>'+loginPage()+'</div>';
     app.appendChild(modal);
+    const closeAuthModal=()=>{modal.remove();if(location.hash!=='#/')location.hash='#/';};
+    modal.querySelector('.lb-auth-modal__close').addEventListener('click',closeAuthModal);
+    modal.addEventListener('click',event=>{if(event.target===modal)closeAuthModal();});
+    modal.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();closeAuthModal();}});
+    modal.querySelector('.lb-auth-modal__close').focus();
   }
   document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on', a.getAttribute('href')===(parts[0]?'#/'+parts[0]:'#/')));
   window.scrollTo(0,0);
