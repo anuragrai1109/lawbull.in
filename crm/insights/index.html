@@ -257,6 +257,7 @@ function showView(){
  const want=decodeURIComponent(location.hash.slice(1)||'overview'), id=document.querySelector('.view[data-view="'+want+'"]')?want:'overview';
  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.dataset.view===id));
  document.querySelectorAll('header nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+id));
+ if(id==='seo'&&user)loadBing(false);
 }
 window.addEventListener('hashchange',()=>{showView();window.scrollTo(0,0);});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-webdays],[data-webrefresh],[data-bing-refresh],[data-google-connect],[data-google-refresh]');if(!b)return;if(b.dataset.webdays){web.days=Number(b.dataset.webdays);}if(b.dataset.bingRefresh!==undefined){loadBing(true);return;}if(b.dataset.googleConnect!==undefined){connectGoogle();return;}if(b.dataset.googleRefresh!==undefined){loadGoogle(true);return;}loadWeb(true);});
