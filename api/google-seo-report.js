@@ -41,10 +41,10 @@ async function authorizedUser(req) {
   const headers = { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' };
   const user = await fetch(SUPABASE_URL + '/auth/v1/user', { headers });
   if (!user.ok) return false;
-  const gate = await fetch(SUPABASE_URL + '/rest/v1/rpc/get_management_insights', { method: 'POST', headers, body: '{}' });
+  const gate = await fetch(SUPABASE_URL + '/rest/v1/rpc/get_management_insights', { method: 'POST', headers, body: JSON.stringify(body || {}) });
   return gate.ok;
 }
-async function rpc(name) {
+async function rpc(name, body) {
   const key = serviceKey();
   const response = await fetch(SUPABASE_URL + '/rest/v1/rpc/' + name, {
     method: 'POST',
@@ -75,7 +75,7 @@ module.exports = async function handler(req, res) {
     if (!serviceKey() || !process.env.GOOGLE_OAUTH_CLIENT_ID || !process.env.GOOGLE_OAUTH_CLIENT_SECRET || !process.env.GOOGLE_TOKEN_ENCRYPTION_KEY) {
       return send(res, 200, { configured: false, message: 'Google OAuth server configuration is incomplete.' });
     }
-    const rows = await rpc('get_google_oauth_credential');
+    const rows = await rpc('get_google_oauth_credential', { p_provider: 'google_seo' });
     const row = rows && rows[0];
     if (!row) return send(res, 200, { configured: true, connected: false, message: 'Connect Google Analytics and Search Console to enable native reporting.' });
     const refresh = decrypt(row);

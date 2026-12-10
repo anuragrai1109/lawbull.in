@@ -13,10 +13,17 @@
 const crypto = require('crypto');
 const SUPABASE_URL = process.env.SUPABASE_URL || 'https://tsyqqzakgpnpjjtaeajq.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = process.env.SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_4Ah7E-vJCgjqK5Te2GAouw_8IlthCVB';
-const SCOPES = [
-  'https://www.googleapis.com/auth/analytics.readonly',
-  'https://www.googleapis.com/auth/webmasters.readonly'
-];
+const PROVIDER_SCOPES = {
+  google_seo: [
+    'openid', 'email',
+    'https://www.googleapis.com/auth/analytics.readonly',
+    'https://www.googleapis.com/auth/webmasters.readonly'
+  ],
+  google_business_profile: [
+    'openid', 'email',
+    'https://www.googleapis.com/auth/business.manage'
+  ]
+};
 
 function send(res, status, body) {
   res.statusCode = status;
@@ -110,7 +117,8 @@ async function callback(req, res, url) {
       p_ciphertext: sealed.ciphertext,
       p_iv: sealed.iv,
       p_tag: sealed.tag,
-      p_scope: String(token.scope || SCOPES.join(' '))
+      p_scope: String(token.scope || (PROVIDER_SCOPES[row.provider] || []).join(' ')),
+      p_provider: row.provider
     });
     return redirect(res, 'https://insights.lawbull.in/#seo');
   } catch (_) {
@@ -123,6 +131,8 @@ module.exports = async function handler(req, res) {
   const action = url.searchParams.get('action') || '';
   if (req.method === 'GET' && action === 'callback') return callback(req, res, url);
   if (req.method !== 'POST' || action !== 'start') return send(res, 405, { error: 'Method not allowed' });
+  const provider = url.searchParams.get('provider') || 'google_seo';
+  if (!Object.prototype.hasOwnProperty.call(PROVIDER_SCOPES, provider)) return send(res, 400, { error: 'Unsupported Google connection.' });
   const user = await signedInManagementUser(req).catch(() => null);
   if (!user) return send(res, 403, { error: 'Sign in with a LawBull Insights management account.' });
   if (!configReady()) return send(res, 503, {
@@ -141,15 +151,17 @@ module.exports = async function handler(req, res) {
     await rpc('insert_google_oauth_state', {
       p_state_hash: stateHash,
       p_user_id: user.id,
-      p_expires_at: new Date(Date.now() + 10 * 60 * 1000).toISOString()
+      p_expires_at: new Date(Date.now() + 10 * 60 * 1000).toISOString(),
+      p_provider: provider
     });
     const auth = new URL('https://accounts.google.com/o/oauth2/v2/auth');
     auth.searchParams.set('client_id', process.env.GOOGLE_OAUTH_CLIENT_ID);
     auth.searchParams.set('redirect_uri', process.env.GOOGLE_OAUTH_REDIRECT_URI);
     auth.searchParams.set('response_type', 'code');
-    auth.searchParams.set('scope', SCOPES.join(' '));
+    auth.searchParams.set('scope', PROVIDER_SCOPES[provider].join(' '));
     auth.searchParams.set('access_type', 'offline');
-    auth.searchParams.set('prompt', 'consent');
+    auth.searchParams.set('prompt', 'consent select_account');
+    auth.searchParams.set('login_hint', provider === 'google_business_profile' ? 'lawbull23@gmail.com' : 'lawbull1109@gmail.com');
     auth.searchParams.set('include_granted_scopes', 'true');
     auth.searchParams.set('state', state);
     return send(res, 200, { authorization_url: auth.toString() });
