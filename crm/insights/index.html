@@ -269,19 +269,20 @@ async function loadGoogle(force){
  finally{googleState.loading=false;googleState.checkedAt=Date.now();renderGoogle();}
 }
 async function connectGoogle(provider='google_seo'){
+ const isBusiness=provider==='google_business_profile', state=isBusiness?gbpState:googleState, render=isBusiness?renderGbp:renderGoogle;
  const {data:{session}}=await sb.auth.getSession();
- if(!session){googleState.error='Sign in again before connecting Google.';renderGoogle();return;}
+ if(!session){state.error='Sign in again before connecting Google.';render();return;}
  try{
   const r=await fetch('/api/google-seo-oauth?action=start&provider='+encodeURIComponent(provider),{method:'POST',headers:{Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'}});
   const j=await r.json().catch(()=>({error:'Unexpected response from Google OAuth service.'}));
   if(!r.ok){
-   if(j.missing?.length){googleState.error='Server setup required: '+j.missing.join(', ')+'. Add these as encrypted Production environment variables in Vercel, then redeploy.';}
-   else googleState.error=j.error||('HTTP '+r.status);
-   renderGoogle();return;
+   if(j.missing?.length){state.error='Server setup required: '+j.missing.join(', ')+'. Add these as encrypted Production environment variables in Vercel, then redeploy.';}
+   else state.error=j.error||('HTTP '+r.status);
+   render();return;
   }
   if(!j.authorization_url)throw new Error('Google authorisation URL was not returned.');
   window.location.assign(j.authorization_url);
- }catch(error){googleState.error=error?.message||'Could not start Google authorisation.';renderGoogle();}
+ }catch(error){state.error=error?.message||'Could not start Google authorisation.';render();}
 }
 function showView(){
  const want=decodeURIComponent(location.hash.slice(1)||'overview'), id=document.querySelector('.view[data-view="'+want+'"]')?want:'overview';
