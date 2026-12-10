@@ -35,6 +35,8 @@
 - [Legal notice format](https://www.lawbull.in/guides/legal-notice-format/): parts of a legal notice, sample format and cheque bounce timelines.
 - [How to reply to a legal notice](https://www.lawbull.in/guides/how-to-reply-to-legal-notice/): deadlines, evidence, options and a point-by-point reply.
 - [Income-tax Act, 2025: what changed](https://www.lawbull.in/guides/income-tax-act-2025-changes/): tax year, which law applies, new TDS sections and form numbers.
+- [GST registration limit](https://www.lawbull.in/guides/gst-registration-limit/): ₹40 lakh, ₹20 lakh and ₹10 lakh thresholds, aggregate turnover and compulsory registration.
+- [Is an online rent agreement valid?](https://www.lawbull.in/guides/is-online-rent-agreement-valid/): stamp duty, e-stamp, registration and e-sign limits.
 
 ## LawBull Global and tools
 - [Legal and finance services for foreign companies in India](https://www.lawbull.in/global/foreign-companies-india/): India entry, subsidiary set-up, FDI and RBI filings, accounting, payroll, transfer pricing and withholding tax for foreign companies.
