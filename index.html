@@ -2271,9 +2271,9 @@ function setupEnquiryForms(){
 (function(){try{if(sessionStorage.getItem('lawbull_attr'))return;const q=new URLSearchParams(location.search);const a={};
 ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','fbclid'].forEach(k=>{const v=q.get(k);if(v)a[k]=v.slice(0,200);});
 a['Landing page']=(location.pathname+location.hash).slice(0,200);
-let refHost='';if(document.referrer&&!document.referrer.startsWith(location.origin)){a['Referrer']=document.referrer.slice(0,300);try{refHost=new URL(document.referrer).hostname.toLowerCase().replace(/^www\\./,'');}catch(e){}}
+let refHost='';if(document.referrer&&!document.referrer.startsWith(location.origin)){a['Referrer']=document.referrer.slice(0,300);try{refHost=new URL(document.referrer).hostname.toLowerCase().replace(/^www\./,'');}catch(e){}}
 const socialHosts={'instagram.com':'Instagram','l.instagram.com':'Instagram','linkedin.com':'LinkedIn','lnkd.in':'LinkedIn','facebook.com':'Facebook','m.facebook.com':'Facebook','l.facebook.com':'Facebook','youtube.com':'YouTube','youtu.be':'YouTube','t.co':'X','x.com':'X','twitter.com':'X','wa.me':'WhatsApp','whatsapp.com':'WhatsApp'};
-const source=(a.utm_source||'').toLowerCase().replace(/^www\\./,'');
+const source=(a.utm_source||'').toLowerCase().replace(/^www\./,'');
 const socialPlatform=socialHosts[source]||socialHosts[refHost]||'';
 if(socialPlatform){a['Social platform']=socialPlatform;const medium=(a.utm_medium||'').toLowerCase();a['Traffic channel']=/(paid|cpc|ppc|ads|sponsored)/.test(medium)?'Paid social':'Organic social';if(!a.utm_source)a.utm_source=socialPlatform.toLowerCase();if(!a.utm_medium)a.utm_medium='organic_social';}
 sessionStorage.setItem('lawbull_attr',JSON.stringify(a));}catch(e){}})();
