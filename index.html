@@ -4068,7 +4068,7 @@ footer{max-width:none !important;padding-left:clamp(16px,4vw,64px) !important;pa
   function queue(){if(scheduled)return;scheduled=true;requestAnimationFrame(function(){scheduled=false;refresh();});}
   function start(){
     refresh();
-    new MutationObserver(queue).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class','hidden','aria-hidden','aria-modal','role']});
+    new MutationObserver(function(records){if(records.some(function(record){return !(closeButton&&(record.target===closeButton||closeButton.contains(record.target)));}))queue();}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class','hidden','aria-hidden','aria-modal','role']});
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&activePopup){e.preventDefault();closeActive();}});
     window.addEventListener('hashchange',queue);
     window.addEventListener('resize',queue);
