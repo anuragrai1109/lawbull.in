@@ -41,7 +41,7 @@ async function authorizedUser(req) {
   const headers = { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' };
   const user = await fetch(SUPABASE_URL + '/auth/v1/user', { headers });
   if (!user.ok) return false;
-  const gate = await fetch(SUPABASE_URL + '/rest/v1/rpc/get_management_insights', { method: 'POST', headers, body: JSON.stringify(body || {}) });
+  const gate = await fetch(SUPABASE_URL + '/rest/v1/rpc/get_management_insights', { method: 'POST', headers, body: '{}' });
   return gate.ok;
 }
 async function rpc(name, body) {
