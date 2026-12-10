@@ -75,7 +75,7 @@ module.exports = async function handler(req, res) {
     if (!serviceKey() || !process.env.GOOGLE_OAUTH_CLIENT_ID || !process.env.GOOGLE_OAUTH_CLIENT_SECRET || !process.env.GOOGLE_TOKEN_ENCRYPTION_KEY) {
       return send(res, 200, { configured: false, message: 'Google OAuth server configuration is incomplete.' });
     }
-    const rows = await rpc('get_google_oauth_credential', { p_provider: 'google_seo' });
+    const rows = await rpc('get_google_oauth_credential', {});
     const row = rows && rows[0];
     if (!row) return send(res, 200, { configured: true, connected: false, message: 'Connect Google Analytics and Search Console to enable native reporting.' });
     const refresh = decrypt(row);
