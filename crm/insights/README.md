@@ -101,3 +101,12 @@ Sign the exact raw request body with HMAC-SHA256 using `CALL_WEBHOOK_SECRET` and
 - The Supabase browser library is now self-hosted at `/assets/vendor/supabase-js-2.120.0.js` (from the npm package, MIT licence) and the CDNs are fallbacks only.
 - The custom domain `insights.lawbull.in` was manually pinned to deployment `dpl_HrETfjfPDwWWhmAXy3pafkcXfbp8` (commit `9e77ba9`) and does not follow new production deployments. After this change is merged and deployed, point the alias at the new production deployment (Vercel → lawbull.in → Domains, or `vercel alias set <deployment-url> insights.lawbull.in`).
 - Without `VERCEL_ANALYTICS_TOKEN`, the Web activity tab falls back to LawBull's own `website_events` page views from the dashboard feed. That covers sessions, page views, the daily chart, top pages, referrers and UTM sources. Countries, devices, browsers and OS need the Vercel token.
+
+
+## Bing Webmaster Tools reporting — 2026-12-10
+- Insights now includes a server-side Bing Webmaster JSON/REST reporting endpoint at `/api/bing-webmaster`.
+- It uses the signed-in user's Supabase management permission check and keeps the Bing API key on the server. The browser never receives the key.
+- The endpoint discovers the verified `lawbull.in` property using `GetUserSites`, then requests `GetRankAndTrafficStats`, `GetQueryStats`, `GetPageStats` and `GetCrawlStats`. The dashboard displays Bing-reported clicks, impressions, CTR, top queries and pages; missing reports are marked as partial rather than fabricated.
+- **Activation:** In Bing Webmaster Tools, open Settings → API Access and generate an API key. Add it to the `lawbull.in` Vercel project as `BING_WEBMASTER_API_KEY` for Production, then redeploy. The property must be verified in that Bing account. The dashboard reports setup required until the key is configured.
+- Uses the JSON/REST protocol. Microsoft announced SOAP and POX endpoint retirement effective 31 August 2026; do not use those legacy endpoints.
+- Never commit the API key or paste it into the dashboard/browser.
