@@ -43,9 +43,11 @@ Management dashboard route: `/crm/insights/` (after deployment).
 An OpenSEO project has been created for LawBull:
 - Project: https://app.openseo.so/p/3fa667e2-f9ce-4c7f-aa8f-e5845ad3ba5b
 - Search Console connection page: https://app.openseo.so/p/3fa667e2-f9ce-4c7f-aa8f-e5845ad3ba5b/search-performance
-- Connect the Google account that owns the LawBull Search Console property and GA4 property in the project's Integrations area. Then select the verified `lawbull.in` property for Search Console and the matching GA4 web property.
-- As of this implementation, no Google accounts are connected to the OpenSEO project. The project is ready, but measured Google clicks, impressions, CTR, positions, sessions and organic conversions are not yet available.
-- OpenSEO's own data/reporting remains linked from the LawBull dashboard. It is not silently copied into Supabase.
+- Google account connected and verified on 10 December 2026: `lawbull1109@gmail.com`. Search Console property: `sc-domain:lawbull.in`. GA4 property: `properties/567783701` (measurement ID `G-PP43L664V9`). These connections are confirmed in OpenSEO; they are separate from the Google Business Profile account (`lawbull23@gmail.com`).
+- Live GA4 and Search Console reporting is available in the LawBull OpenSEO project. The current Insights application links to those reports; it does **not** yet ingest Google data into Supabase or display native GA4/GSC KPI cards. Do not describe the external connection as a completed in-app API integration.
+- Latest verified GA4 observation (12 Nov–9 Dec 2026): 23 total sessions, including 9 Organic Search sessions, 2 organic active users, and 9 engaged organic sessions; 0 key events/transactions/revenue recorded in that period. GA4 measurement health reported one web stream, enhanced measurement enabled and no measurement-health issues.
+- Search Console query reports returned no query rows for the checked 28-day and 3-month windows. This is **not** evidence of zero clicks or impressions; report the query data as unavailable/empty until verified through a property-level total report.
+- OpenSEO reporting is not silently copied into Supabase. To implement native in-app Google API sync, first configure a server-side OAuth integration with least-privilege scopes and secure refresh-token storage; no GA4/GSC OAuth credentials are currently configured in the LawBull Vercel project.
 
 ## Calling provider-neutral webhook
 The Edge Function `supabase/functions/call-events/index.ts` accepts a canonical, HMAC-signed call event. No calling vendor is selected yet.
