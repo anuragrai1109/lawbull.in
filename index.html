@@ -3119,9 +3119,8 @@ const money=n=>'₹'+Number(n).toLocaleString('en-IN');
 function vSvcCard(v){
   const s=SERV.find(x=>x.id===v.id);
   const price=s?`<span class="v-price">${money(s.price)} <i>${s.unit}</i></span>`:'';
-  const cta=v.g==='Challans & fines'
-    ? `<a class="v-cta" href="/challan/${({ 'egov-challan':'','veh-contest':'?service=contest','veh-court':'?service=court','veh-notice':'?service=notice' })[v.id]||''}" target="_blank" rel="noopener noreferrer">Open challan service ↗</a>`
-    : s?`<a class="v-cta" href="#/checkout/${v.id}">Get started &rarr;</a>`:'';
+  const serviceCode=({ 'egov-challan':'pay','veh-contest':'contest','veh-court':'court','veh-notice':'notice' })[v.id]||v.id;
+  const cta=`<a class="v-cta" href="/challan/?service=${encodeURIComponent(serviceCode)}">Request via LawBull &rarr;</a>`;
   return `<div class="v-svc"><span class="v-ico">${v.icon}</span><h4>${v.name}</h4><p>${v.desc}</p><div class="v-svcf">${price}${cta}</div></div>`;
 }
 function vSvcGrid(){
@@ -3150,7 +3149,7 @@ function vehRender(keepScroll){
   const challanLink=`<a class="v-cta" href="${challanUrl}" target="_blank" rel="noopener noreferrer">Open LawBull challan dashboard ↗</a>`;
   let body='';
   if(VEH.tab==='overview'){
-    body=`<div class="v-two"><div class="v-card"><h4>Quick actions</h4><div class="v-qa">${challanLink}<a href="#/checkout/veh-contest">⚖️ Contest a challan</a><a href="#/checkout/veh-rc-transfer">🔁 RC transfer</a><a href="#/checkout/veh-insurance">🛡️ Renew insurance</a></div></div>
+    body=`<div class="v-two"><div class="v-card"><h4>Quick actions</h4><div class="v-qa">${challanLink}<a href="/challan/?service=contest">⚖️ Contest a challan</a><a href="/challan/?service=veh-rc-transfer">🔁 RC transfer</a><a href="/challan/?service=veh-insurance">🛡️ Renew insurance</a></div></div>
     <div class="v-card"><h4>Document health</h4>${docSummary()}<button class="v-link" onclick="vehTab('docs')">Update dates &rarr;</button></div></div>`;
   } else if(VEH.tab==='challans'){
     body=`<div class="v-card"><h4>Traffic challans</h4><p>Check records for ${esc(fmtPlate(VEH.plate))} and request assistance on the LawBull challan dashboard.</p>${challanLink}</div>`;
@@ -3158,13 +3157,13 @@ function vehRender(keepScroll){
     body=`<div class="v-card"><h4>Document expiry tracker</h4><p class="v-dim">Enter the expiry dates from your documents. We calculate what is due. Dates stay on this page only and are not saved.</p><div class="v-docs">${DOCLIST.map(([k,l,sid])=>{
       const d=daysLeft(VEH.docs[k]);let chip='<span class="v-st grey">Not set</span>';
       if(d!==null){chip=d<0?`<span class="v-st red">Expired ${-d} days ago</span>`:(d<=30?`<span class="v-st amber">${d} days left</span>`:`<span class="v-st green">${d} days left</span>`);}
-      const renew=(d!==null&&d<=30)?`<a class="v-mini" href="#/checkout/${sid}">Renew with LawBull</a>`:'';
+      const renew=(d!==null&&d<=30)?`<a class="v-mini" href="/challan/?service=${sid}">Renew with LawBull</a>`:'';
       return `<div class="v-doc"><label>${l}</label><input type="date" value="${VEH.docs[k]}" onchange="vehDoc('${k}',this.value)">${chip}${renew}</div>`}).join('')}</div></div>`;
   } else if(VEH.tab==='services'){
     body=vSvcGrid();
   } else {
     body=`<div class="v-two"><div class="v-card"><h4>Common questions</h4><details><summary>Can you check my challans?</summary><p>Use the LawBull challan dashboard to check your registration or send a request for assistance.</p></details><details><summary>Can I contest a challan?</summary><p>Yes, where you have grounds. A lawyer reviews your proof and tells you whether to contest or settle.</p></details><details><summary>What if the challan is in court?</summary><p>Court-linked challans are settled through the court, including virtual court or Lok Adalat where available. We guide you through it.</p></details><details><summary>Are government fees included?</summary><p>No. Fines, taxes and government fees are extra, and our fee is confirmed before you pay.</p></details></div>
-    <div class="v-card"><h4>Talk to someone</h4><p class="v-dim">For a challan, licence or notice problem, a short call with a lawyer is often the quickest route.</p><div class="v-qa"><a href="#/checkout/veh-consult">👨‍⚖️ Traffic offence consultation</a><a href="#/consult">✉️ Send us a message</a></div></div></div>`;
+    <div class="v-card"><h4>Talk to someone</h4><p class="v-dim">For a challan, licence or notice problem, a short call with a lawyer is often the quickest route.</p><div class="v-qa"><a href="/challan/?service=veh-consult">👨‍⚖️ Traffic offence consultation</a><a href="#/consult">✉️ Send us a message</a></div></div></div>`;
   }
   el.innerHTML=`<div class="v-top"><div class="v-plateview"><span class="v-ind"><i></i>IND</span><b>${esc(fmtPlate(VEH.plate))}</b></div><div class="v-topr"><span class="v-dim">Vehicle dashboard</span><a class="v-link" href="#/vehicle">Change vehicle</a></div></div>
   <div class="v-tabs">${tabs.map(t=>`<button class="${VEH.tab===t[0]?'on':''}" onclick="vehTab('${t[0]}')">${t[1]}</button>`).join('')}</div><div class="v-body">${body}</div>`;
