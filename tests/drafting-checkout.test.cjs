@@ -1,0 +1,57 @@
+'use strict';
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const {readFileSync}=require('node:fs');
+const site=readFileSync('index.html','utf8');
+function sourceBetween(start,end){
+  const a=site.indexOf(start);assert.ok(a>=0,start);
+  const b=site.indexOf(end,a+start.length);assert.ok(b>a,end);
+  return site.slice(a,b);
+}
+const draftLogic=sourceBetween('const LB_DRAFT_CHECKOUT_KEY=', 'window.wzSubmit = async function(){');
+test('Drafting confirmation opens LawBull checkout instead of inserting an enquiry',()=>{
+  assert.match(site,/WZ\.seg==='drafting'\?'wzDraftCheckout\(\)':'wzSubmit\(\)'/);
+  assert.match(site,/WZ\.seg==='drafting'\?'Continue to checkout/);
+  assert.match(site,/WZ\.seg==='drafting' && s===5\?'Checkout'/);
+  assert.match(draftLogic,/location\.hash='#\/checkout\/'\+code/);
+  assert.doesNotMatch(draftLogic,/\.from\('enquiries'\)/);
+});
+test('Draft choices map to the matching ERP services',()=>{
+  const mapping=sourceBetween('function lbDraftCheckoutCode(', 'function lbDraftCheckoutContext(');
+  const fn=new Function(mapping+';return lbDraftCheckoutCode')();
+  assert.equal(fn('self',{catalog:false}),'draft-instant');
+  assert.equal(fn('lawyer',{catalog:false}),'draft-lawyer');
+  assert.equal(fn('review',{catalog:false}),'draft-review');
+  assert.equal(fn('self',{catalog:true}),'draft-lawyer');
+  assert.equal(fn('review',{catalog:true}),'draft-lawyer');
+  assert.equal(fn('self',null),null);
+});
+test('Brief stays on LawBull, is time-limited, and is not added to URL',()=>{
+  assert.match(draftLogic,/sessionStorage\.setItem\(LB_DRAFT_CHECKOUT_KEY/);
+  assert.match(draftLogic,/Date\.now\(\)-raw\.created_at>30\*60\*1000/);
+  assert.match(draftLogic,/\.slice\(0,2000\)/);
+  assert.match(draftLogic,/encodeURIComponent/===false? /LawBull/: /location\.hash='#\/checkout\/'/);
+  assert.match(draftLogic,/get\('wzc-consent'\)\?\.checked/);
+  assert.match(draftLogic,/String\(WZ\.v\.review_brief/);
+});
+test('Checkout retains document description and contact without browser-provided prices',()=>{
+  assert.match(site,/draftContext\.brief\|\|''/);
+  assert.match(site,/draftContext\.document_name/);
+  assert.match(site,/f\.namedItem\('notes'\)\.value/);
+  assert.match(site,/service_code:c\.code/);
+  assert.doesNotMatch(site,/body:JSON\.stringify\(\{service_code:c\.code,[\s\S]{0,250}price:/);
+});
+test('Missing production ERP setup never produces fake payment or a fresh enquiry',()=>{
+  const check=sourceBetween('async function ckInit(){','async function ckPlace(');
+  assert.match(check,/draftingService && \(!LB_CATALOG \|\| !c \|\| !c\.online_checkout/);
+  assert.match(check,/No payment or order has been created/);
+  assert.match(check,/Retry checkout/);
+  assert.match(site,/function ckConfirm\(/);
+  assert.match(site,/if\(r&&r\.status==='paid'\) location\.hash='#\/invoice\/'/);
+});
+test('Other enquiry wizards and original guided drafts are preserved',()=>{
+  assert.match(site,/form_type:\('wizard_'\+WZ\.seg\)/);
+  assert.match(site,/it\.gen\(WZ\.v\)/);
+  assert.match(site,/WF\.drafting =/);
+  assert.match(site,/function ckRazorpay\(/);
+});
