@@ -689,6 +689,23 @@ html{scroll-padding-top:112px}
 .stamp-highlight b{color:#50380b!important}.stamp-recommended{display:block;margin-bottom:8px;font-size:10px;letter-spacing:.08em;font-weight:900;color:#855606}
 .egov-stamp-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.egov-link-cta{color:#fff;text-decoration:underline;text-underline-offset:4px}
 </style>
+<style>
+.drafting-intro{padding:27px;border:1px solid #e5dce9;border-radius:19px;margin:20px 0 29px;background:linear-gradient(135deg,#fffdf9,#f3f1ff);box-shadow:0 9px 30px #192e4e0a}
+.drafting-intro-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:15px;margin-bottom:17px}
+.drafting-intro-head h2{font-size:clamp(23px,3vw,34px);margin:4px 0}.drafting-intro-head p{color:var(--muted);margin:0}
+.drafting-kicker{font-size:11px;font-weight:850;letter-spacing:.11em;color:#6c4d96}
+.drafting-popular{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.drafting-popular-item{min-width:0;display:grid;gap:4px;border:1px solid #e2daec;background:white;border-radius:12px;text-decoration:none;padding:16px;transition:transform .15s,border-color .15s}
+.drafting-popular-item:hover{transform:translateY(-2px);border-color:#9d83c4}.drafting-popular-item span{font-size:10px;color:#7552a8;font-weight:900;letter-spacing:.06em}
+.drafting-popular-item b{color:#1d2b45;font-size:15px}.drafting-popular-item small{color:#66758b;line-height:1.45;font-size:12px}
+.drafting-steps{display:flex;flex-wrap:wrap;gap:8px;margin:19px 0 12px}.drafting-steps span{font-size:12px;background:#e9e4f2;padding:7px 11px;border-radius:99px}.drafting-steps b{color:#6d4fa1}
+.drafting-search{padding:14px;border:1px solid #e1dbe9;background:#fcfbff;border-radius:12px;margin:0 0 16px}.drafting-search label,.draft-review-brief label{display:block;font-weight:800;margin-bottom:7px}
+.drafting-search input,.draft-review-brief textarea{display:block;width:100%;box-sizing:border-box;border:1px solid #bdb1d5;border-radius:9px;padding:12px;font:inherit}
+.drafting-review-brief{margin-top:15px}.draft-review-brief{margin-top:17px}.draft-preview-explain{padding:17px;background:#f8f8ff;border:1px solid #e4e0f1;border-radius:11px}
+.draft-preview-explain pre{white-space:pre-wrap;overflow-wrap:anywhere}.wzgrp[hidden],.wzcard[hidden]{display:none!important}
+@media(max-width:850px){.drafting-popular{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:490px){.drafting-popular{grid-template-columns:1fr}.drafting-intro{padding:18px}}
+@media(prefers-reduced-motion:reduce){.drafting-popular-item{transition:none}}
+</style>
 </head>
 <body>
 <div id="lb-auth-boot" role="status" aria-live="polite"><div class="lb-auth-boot__panel"><div class="lb-auth-boot__mark" aria-hidden="true"></div><p>Checking your LawBull account…</p></div></div>
@@ -778,8 +795,8 @@ const SEG = {
     offers:[["Agreements & contracts","NDAs, service agreements, partnership and vendor contracts drafted for your specific terms."],
       ["Rent & property drafts","Residential and commercial rent agreements, ready for e-stamp and e-sign."],
       ["Wills & succession","Plain-language wills and succession documents that hold up when they're needed."]],
-    faq:[["How long does a standard draft take?","Most routine drafts — rent agreements, NDAs — are turned around in 24–48 hours."],
-      ["Can a draft be customised after the first version?","Yes, revisions are included until the terms match what you actually agreed to."]]},
+    faq:[["How long does drafting take?","Timing depends on document complexity, professional availability and the accepted scope. LawBull confirms a timeline before paid work begins."],
+      ["Can a draft be customised after the first version?","Yes, edit your guided draft or agree a clear revision scope with LawBull before professional drafting starts."]]},
   consultation:{tab:'#ffb800',title:"Expert Consultation",tag:"Consultation",
     lead:"Book time with a lawyer, chartered accountant, company secretary or IP specialist — by the minute, not by the retainer.",
     offers:[["Lawyer consultation","Civil, family, criminal, consumer and labour matters, discussed in a focused session."],
@@ -1071,10 +1088,10 @@ const WF = {};
 
 /* ---------------- DRAFTING ---------------- */
 WF.drafting = {
- title:"Draft your document", sub:"Pick a document, answer a few questions and get a structured draft instantly. Then add review, e-stamp or e-sign.",
+ title:"Start your LawBull drafting request", sub:"Choose a document, enter the relevant facts, select guided drafting or professional assistance, and review your request before submitting. Optional stamping and signing are confirmed separately.",
  groups:["Property","Business","Employment","Personal & family","Lawyer-drafted only"],
- methods:[["self","Instant self-draft","Generate the draft from your answers right now and refine it yourself."],["lawyer","Lawyer-drafted","A lawyer prepares a custom draft from your brief; revisions included until the terms match."],["review","Review my own draft","Already have a document? A lawyer reviews it and marks the issues."]],
- addons:[["stamp","e-Stamp paper"],["esign","e-Sign the final document"],["hindi","Hindi version"],["courier","Doorstep delivery"]],
+ methods:[["self","Instant self-draft","Generate the draft from your answers right now and refine it yourself."],["lawyer","Lawyer-drafted","A lawyer prepares a custom draft from your brief; revisions included until the terms match."],["review","Review an existing document","Have a draft already? Describe your concerns; LawBull will arrange a secure way to share the document after review of your request."]],
+ addons:[["stamp","Request e-Stamp paper assistance"],["esign","Request e-Sign assistance"],["hindi","Request Hindi version"],["courier","Request courier delivery quote"]],
  items:[
  {id:"rent-res",group:"Property",name:"Residential rent agreement",desc:"Landlord–tenant agreement for a home or flat.",
   fields:[["landlord","Landlord's full name",T],["tenant","Tenant's full name",T],["prop","Property address",A],["rent","Monthly rent (₹)",N],["deposit","Security deposit (₹)",N],["start","Start date",D],["months","Term (months)",N],["notice","Notice period (days)",N],["city","City / jurisdiction",T]],
@@ -1300,15 +1317,28 @@ window.wzPick = function(id,seg){
     return;
   }
   if(seg && seg!==WZ.seg){return;}
-  const c=WF[WZ.seg];WZ.item=id;const it=wzItem();WZ.v=Object.assign({},it.defaults||{});WZ.method=c.methods?c.methods[0][0]:null;WZ.add={};WZ.done=false;WZ.step=2;wzRender();
+  const c=WF[WZ.seg];WZ.item=id;const it=wzItem();WZ.v=Object.assign({},it.defaults||{});WZ.method=c.methods?(WZ.seg==='drafting'&&it.catalog?'lawyer':c.methods[0][0]):null;WZ.add={};WZ.done=false;WZ.step=2;wzRender();
   const s=document.getElementById('wz-sec'); if(s&&s.scrollIntoView) s.scrollIntoView({behavior:'smooth'});
 };
 window.wzSet = function(k,val){WZ.v[k]=val;};
 window.wzChk = function(k,val,on){const cur=(WZ.v[k]||'').split(',').filter(Boolean);const i=cur.indexOf(val);if(on&&i<0)cur.push(val);if(!on&&i>=0)cur.splice(i,1);WZ.v[k]=cur.join(',');};
-window.wzMethod = function(m){WZ.method=m;};
+window.wzMethod = function(m){
+  const it=WZ.seg==='drafting'?wzItem():null;
+  if(it?.catalog && m!=='lawyer') return;
+  WZ.method=m;
+  if(WZ.seg==='drafting' && WZ.step===3) wzRender();
+};
 window.wzAdd = function(k,on){WZ.add[k]=on;};
 window.wzGo = function(n){
   const it=WZ.item?wzItem():null;
+  if(n>WZ.step && WZ.seg==='drafting' && WZ.step===3 && WZ.method==='review'){
+    const brief=String(WZ.v.review_brief||'').trim();
+    if(brief.length<20){
+      const e=document.getElementById('wz-err');
+      if(e){e.textContent='Describe the existing document and what you want reviewed (at least 20 characters).';e.style.display='block';}
+      return;
+    }
+  }
   if(n>WZ.step && WZ.step===2 && it){
     const miss=it.fields.filter(f=>!/_o$/.test(f[0]) && !(WZ.v[f[0]]&&String(WZ.v[f[0]]).trim()) && !(typeof f[2]==='string'&&f[2].indexOf('CHK:')===0));
     if(miss.length){const e=document.getElementById('wz-err');if(e){e.textContent='Please fill: '+miss.map(f=>f[1]).join(', ');e.style.display='block';}return;}
@@ -1318,6 +1348,15 @@ window.wzGo = function(n){
 };
 window.wzNext = function(){const c=WF[WZ.seg];const seq=wzSteps(c);const i=seq.indexOf(WZ.step);wzGo(seq[Math.min(i+1,seq.length-1)]);};
 window.wzBack = function(){const c=WF[WZ.seg];const seq=wzSteps(c);const i=seq.indexOf(WZ.step);wzGo(seq[Math.max(i-1,0)]);};
+window.draftingFilter=function(query){
+  const term=String(query||'').trim().toLowerCase();
+  const root=document.getElementById('wz');if(!root)return;
+  root.querySelectorAll('.wzcards .wzcard').forEach(btn=>{btn.hidden=!!term&&!btn.textContent.toLowerCase().includes(term);});
+  root.querySelectorAll('.wzgrp').forEach(header=>{
+    const cards=header.nextElementSibling;
+    header.hidden=!!cards&&!Array.from(cards.querySelectorAll('.wzcard')).some(btn=>!btn.hidden);
+  });
+};
 window.egovFilter=function(query){
  const word=String(query||'').trim().toLowerCase(),root=document.getElementById('wz');if(!root)return;
  root.querySelectorAll('.wzcards .wzcard').forEach(btn=>{btn.hidden=!!word&&!btn.textContent.toLowerCase().includes(word);});
@@ -1352,6 +1391,7 @@ window.wzSubmit = async function(){
   const payload={'Full name':name.slice(0,200),'Mobile number':phone,'Service':it.name.slice(0,200),
     'Details':it.fields.map(f=>f[1]+': '+(WZ.v[f[0]]||'—')).join('\n').slice(0,6000),
     'Service code':it.id,
+    ...(WZ.seg==='drafting' ? {'Drafting workflow':'LawBull managed drafting request', 'Review brief': WZ.method==='review'?String(WZ.v.review_brief||'').slice(0,1200):'', 'Drafting method':WZ.method} : {}),
     ...(WZ.seg==='egov'?{'Jurisdiction':WZ.v.state}:{}),
     'Service request consent':'yes','Service consent timestamp':new Date().toISOString(),
     'Consent text version':'service-enquiry-v1-2026-12-09'};
@@ -1410,20 +1450,23 @@ function wzRender(){
   if(WZ.step===1){
     body=c.groups.map(g=>{const its=c.items.filter(i=>i.group===g);if(!its.length)return'';
       return `<h5 class="wzgrp">${g}</h5><div class="wzcards">${its.map(i=>`<button class="wzcard ${i.id==='e-stamp'?'stamp-highlight':''}" onclick="wzPick('${i.id}')">${i.id==='e-stamp'?'<small class="stamp-recommended">STAMP PAPER · ORDER ON LAWBULL</small>':''}<b>${i.name}</b><span>${i.desc}</span></button>`).join('')}</div>`}).join('');
+    if(WZ.seg==='drafting')body=`<div class="drafting-search"><label for="drafting-search">Search LawBull document types</label><input id="drafting-search" type="search" placeholder="Search rent, NDA, will, founders, employment…" oninput="draftingFilter(this.value)" autocomplete="off"><p class="hint">Choose your document to start the guided LawBull flow. Nothing is charged when submitting a request.</p></div>`+body;
     if(WZ.seg==='egov')body=`<div class="egov-service-search"><label for="egov-service-filter">Find a service</label><input type="search" id="egov-service-filter" placeholder="Search birth, marriage, e-stamp, RTI…" oninput="egovFilter(this.value)" autocomplete="off"><p class="hint">Choose a service, then select your state or union territory. Your request stays on LawBull. Any later authority identity verification is handled through the approved lawful process.</p></div>`+body;
   } else {
     const it=wzItem();
     if(WZ.step===2){
       body=`<h4 class="wzh">${it.name}</h4>${it.catalog?'<p class="hint">This one is prepared by a lawyer. Share the brief and we will take it from here.</p>':''}<div class="fgrid2">${it.fields.map(fieldHtml).join('')}</div>${WZ.seg==='egov'?'<p class="hint">Availability, statutory requirements and fees vary by state, district and authority. Your enquiry does not automatically submit an official application. Do not enter Aadhaar, PAN or passport numbers in the notes.</p>':''}<div class="err" id="wz-err"></div>`;
     } else if(WZ.step===3){
-      body=`<h4 class="wzh">How should it be done?</h4><div class="opts">${c.methods.map(m=>`<label class="opt"><input type="radio" name="wzm" ${WZ.method===m[0]?'checked':''} onchange="wzMethod('${m[0]}')"><div><b>${m[1]}</b><span>${m[2]}</span></div></label>`).join('')}</div>${c.addons?`<h5 class="wzgrp">Add-ons</h5><div class="chkrow">${c.addons.map(a=>`<label class="chk"><input type="checkbox" ${WZ.add[a[0]]?'checked':''} onchange="wzAdd('${a[0]}',this.checked)"> ${a[1]}</label>`).join('')}</div>`:''}<p class="hint">The fee for your choices is confirmed with you before any payment.</p>`;
+      body=`<h4 class="wzh">Choose your drafting method</h4><div class="opts">${c.methods.filter(m=>!(WZ.seg==='drafting'&&it.catalog&&m[0]!=='lawyer')).map(m=>`<label class="opt"><input type="radio" name="wzm" ${WZ.method===m[0]?'checked':''} onchange="wzMethod('${m[0]}')"><div><b>${m[1]}</b><span>${m[2]}</span></div></label>`).join('')}</div>${WZ.seg==='drafting'&&WZ.method==='review'?`<div class="draft-review-brief"><label for="draft-review-brief">What document do you already have, and which clauses concern you? <i>*</i></label><textarea id="draft-review-brief" maxlength="1200" rows="5" placeholder="Example: I have a vendor agreement and want a lawyer to review payment terms, liability, termination and confidentiality." oninput="wzSet('review_brief',this.value)">${esc(WZ.v.review_brief||'')}</textarea><p class="hint">Do not paste confidential documents, Aadhaar/PAN numbers or passwords here. LawBull will arrange an approved secure document exchange after reviewing the request.</p></div><div class="err" id="wz-err"></div>`:''}${c.addons?`<h5 class="wzgrp">Optional assistance</h5><div class="chkrow">${c.addons.map(a=>`<label class="chk"><input type="checkbox" ${WZ.add[a[0]]?'checked':''} onchange="wzAdd('${a[0]}',this.checked)"> ${a[1]}</label>`).join('')}</div>`:''}${WZ.seg==='drafting'?`<p class="hint">Stamp-paper orders use <a href="/stamp-paper/">LawBull's dedicated stamp-paper request</a>. Selecting an add-on here only requests a quote; it does not issue an e-stamp, execute e-Sign or arrange dispatch.</p>`:''}<p class="hint">LawBull confirms the scope, fee and delivery options before any payment.</p>`;
     } else if(WZ.step===4){
       let out='';
-      if(it.gen){out=`<pre id="wz-out" class="draftdoc">${esc(it.gen(WZ.v))}</pre>`;}
+      if(WZ.seg==='drafting' && WZ.method==='review'){out=`<div id="wz-out" class="draft-preview-explain"><h5>Professional review request</h5><p>You have selected review of an existing document. LawBull will collect the document through a suitable secure process after confirming the engagement.</p><p><b>Areas to review:</b> ${esc(WZ.v.review_brief||'')}</p></div>`;}
+      else if(WZ.seg==='drafting' && (WZ.method==='lawyer' || it.catalog)){out=`<div id="wz-out" class="draft-preview-explain"><h5>Custom drafting brief</h5><p>LawBull will arrange a qualified drafter to prepare this document after confirmation of scope and fees. The details below are your brief, not a completed legal instrument.</p><pre class="draftdoc">${esc(it.fields.map(f=>f[1]+': '+(WZ.v[f[0]]||'—')).join('\n'))}</pre></div>`;}
+      else if(it.gen){out=`<pre id="wz-out" class="draftdoc">${esc(it.gen(WZ.v))}</pre><p class="hint">This is an unreviewed working draft. It must be checked for your facts, state law, stamping, signing and registration requirements before use.</p>`;}
       else if(it.html){out=`<div id="wz-out">${it.html(WZ.v)}</div>`;}
       else {const lines=it.fields.map(f=>f[1]+': '+(WZ.v[f[0]]||'—')).join('\n');out=`<pre id="wz-out" class="draftdoc">${esc('REQUEST BRIEF — '+it.name+'\n\n'+lines)}</pre>`;}
       const notes=(it.notes||[]).length?`<div class="notes"><b>Important</b><ul>${it.notes.map(n=>`<li>${n}</li>`).join('')}</ul></div>`:'';
-      body=`<h4 class="wzh">Review: ${it.name}</h4>${notes}${out}<div class="wzact"><button class="btn-ghost btn-sm" onclick="wzCopy()">Copy text</button><span id="wz-copied" class="copied" style="display:none"></span></div>`;
+      body=`<h4 class="wzh">Review: ${it.name}</h4>${notes}${out}<div class="wzact">${WZ.seg==='drafting'&&WZ.method!=='self'?'':`<button class="btn-ghost btn-sm" onclick="wzCopy()">Copy text</button>`}<span id="wz-copied" class="copied" style="display:none"></span></div>`;
     } else {
       const m=c.methods&&WZ.method?c.methods.find(x=>x[0]===WZ.method):null;const adds=c.addons?c.addons.filter(a=>WZ.add[a[0]]).map(a=>a[1]):[];
       if(!WZ.done){
@@ -1481,9 +1524,9 @@ function segTools(id){
 }
 
 /* ===================== Segment content: flows, FAQs, comparisons ===================== */
-SEG.drafting.lead="Choose a document, answer a few questions, and get a structured draft immediately. Add a lawyer's review, e-stamp or e-sign when you need them.";
-SEG.drafting.offers.push(["Instant guided drafts","Rent, NDA, service, employment, partnership, loan, will and power of attorney drafts generated from your answers."],["Lawyer-drafted documents","Sale deeds, shareholder and founder agreements, franchise and master service agreements prepared by a lawyer from your brief."],["Review of your own draft","Share a document you already have and get the weak points marked."],["Stamp, sign and deliver","e-Stamp, e-Sign and doorstep delivery attached to the same file."]);
-SEG.drafting.flow=[["Choose the document","Pick from the catalogue or search by need."],["Answer the questions","Plain-language prompts, one set per document."],["Pick how it is prepared","Instant draft, lawyer-drafted, or review of your own."],["Add stamp or e-sign","Optional, attached to the same file."],["Pay securely","Fee confirmed before payment."],["Download or receive it","Digitally, or at your door."]];
+SEG.drafting.lead="Choose a document, answer tailored questions, preview a guided working draft, or request professional drafting and document review. LawBull confirms scope and fees before work begins.";
+SEG.drafting.offers.push(["Instant guided drafts","Rent, NDA, service, employment, partnership, loan, will and power of attorney drafts generated from your answers."],["Lawyer-drafted documents","Sale deeds, shareholder and founder agreements, franchise and master service agreements prepared by a lawyer from your brief."],["Review of an existing document","Describe the document and concerns first. LawBull arranges secure document collection and a professional review after scope is confirmed."],["Optional stamp, sign and delivery","Request separate quotes for stamp paper, e-sign or delivery; these services are not automatically included."]);
+SEG.drafting.flow=[["Choose the document","Pick from LawBull's original document catalogue or search by name."],["Enter your facts","Answer document-specific questions in plain language."],["Choose drafting method","Guided working draft, custom professional drafting or review request."],["Review your brief","Check the preview and optional service requests before submission."],["Send to LawBull","Your enquiry is recorded for review of scope and fee; nothing is charged now."],["Track delivery","Professional work, signing and stamping follow only after the approved process."]];
 SEG.drafting.faq.push(["Is the instant draft legally valid?","A properly completed, stamped and signed agreement is valid if it meets the legal requirements for that type of document. The instant draft is a structured starting point, and a lawyer can review it before you sign."],["Which documents must be registered or stamped?","It depends on the document and the state. Leases above a certain term, sale deeds and some powers of attorney usually need stamping and registration. We tell you what applies for your case."],["Can I change the draft?","Yes. Edit your answers and regenerate, or ask a lawyer to revise it."]);
 SEG.drafting.cmp={title:"Choosing how to draft",head:["","Free template","LawBull guided draft","Lawyer-drafted"],rows:[["Fits your facts","Generic","Built from your answers","Fully tailored"],["Plain explanations","Rarely","Yes","Yes"],["Lawyer review","No","Optional","Included"],["Stamp and e-sign","Separate","Add on","Add on"],["Best for","Low-risk, one-off","Standard deals","Complex or high-value deals"]]};
 
@@ -1812,6 +1855,16 @@ function segVisual(s,title){
   return `<div class="seal-wrap"><div class="factcard flowcard"><div class="fc-h">${title||'How it works'}</div><ol class="fc-steps">${steps.map(([t,d])=>`<li><b>${t}</b><span>${d}</span></li>`).join('')}</ol><p class="fc-note">Scope, fees and timelines are confirmed with you before any work starts.</p></div></div>`;
 }
 
+function draftingIntroHtml(){
+  const top=['rent-res','nda','service','employment','partnership','will','poa','c1'];
+  const picks=top.map(id=>WF.drafting.items.find(it=>it.id===id)).filter(Boolean);
+  return `<section class="drafting-intro" aria-labelledby="drafting-find-title">
+    <div class="drafting-intro-head"><div><span class="drafting-kicker">START ON LAWBULL</span><h2 id="drafting-find-title">Find the document you need</h2><p>Start with a popular document, or browse the full LawBull drafting catalogue below.</p></div><a class="btn-primary" href="#wz-sec">Browse every document &rarr;</a></div>
+    <div class="drafting-popular">${picks.map(it=>`<a class="drafting-popular-item" href="#/drafting/${encodeURIComponent(it.id)}"><span>${it.catalog?'PROFESSIONAL DRAFT':'GUIDED DRAFT'}</span><b>${esc(it.name)}</b><small>${esc(it.desc)}</small></a>`).join('')}</div>
+    <div class="drafting-steps"><span><b>01</b> Choose document</span><span><b>02</b> Enter details</span><span><b>03</b> Drafting method &amp; extras</span><span><b>04</b> Review</span><span><b>05</b> Submit to LawBull</span></div>
+    <p class="hint">Guided drafts are working templates, not approved legal advice. Optional professional review, stamping, signing and delivery are confirmed as separately quoted services.</p>
+  </section>`;
+}
 function egovCoverageHtml(){
  return `<section class="egov-intro"><div><span class="egov-eyebrow">ALL-INDIA E-GOV REQUEST DESK</span><h2>Public services, made easier to understand.</h2>
  <p>Choose from ${WF.egov.items.length} guided services. Select your state or union territory and receive a location-specific checklist and assistance review on LawBull.</p>
@@ -1842,7 +1895,7 @@ function segPage(id){
     <div class="actions" style="margin-top:20px"><a class="btn-primary" href="#/consult">Discuss my matter</a></div></div>
     ${visual}
   </div></section>
-  ${id==='egov'?egovCoverageHtml():serviceChoices('/'+id)}
+  ${id==='egov'?egovCoverageHtml():id==='drafting'?draftingIntroHtml():serviceChoices('/'+id)}
   ${id==='tax'?taxExtra():''}${segTools(id)}
   <section style="padding-top:0"><div class="sec-head"><h2 style="font-size:24px">What this covers</h2><p></p></div><div class="offer">${offers}</div></section>
   <section style="padding-top:0"><div class="sec-head"><h2 style="font-size:24px">Common questions</h2><p></p></div><div class="faq">${faq}</div></section>
@@ -2639,6 +2692,7 @@ function render(){
   if(parts[0]==='join' && parts[1]){const a=document.getElementById('apply'); if(a) setTimeout(()=>a.scrollIntoView({behavior:'smooth'}),50);}
   if(parts[0]) wzInit(parts[0]);
   if(parts[0]==='egov' && parts[1] && WF.egov.items.some(i=>i.id===parts[1])) wzPick(parts[1],'egov');
+  if(parts[0]==='drafting' && parts[1] && WF.drafting.items.some(i=>i.id===parts[1])) wzPick(parts[1],'drafting');
   modeSync(parts[0]);
   if(parts[0]==='vehicle' && parts[1]) vehInit(parts[1]);
   if(parts[0]==='checkout') void ckInit();
