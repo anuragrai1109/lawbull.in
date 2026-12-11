@@ -693,7 +693,7 @@ html{scroll-padding-top:112px}
   <div class="tabs" id="tabs">
     <a href="#/" class="homeTab" aria-label="Go to LawBull home page">Home</a><a href="#/drafting">Drafting</a><a href="#/consultation">Consultation</a><a href="#/registration">Registration</a>
     <a href="#/tax">Tax &amp; Compliance</a><a href="#/notices">Notices</a><a href="#/affidavit">Affidavit</a>
-    <a href="#/egov">eGov</a><a href="#/vehicle">Vehicle &amp; Challan</a><a href="#/global" class="globTab">LawBull Global</a><a href="#/advisory">Advisory</a><a href="#/software">Finance Software</a><a href="#/ai">LawBull AI</a><a href="#/services">All services</a><a href="#/tools">Calculators</a><a href="#/blog">Blog</a><a href="/about/">About</a><a href="#/join" class="joinTab">Join Us</a>
+    <a href="#/egov">eGov</a><a href="/challan/" target="_blank" rel="noopener noreferrer">Vehicle &amp; Challan</a><a href="#/global" class="globTab">LawBull Global</a><a href="#/advisory">Advisory</a><a href="#/software">Finance Software</a><a href="#/ai">LawBull AI</a><a href="#/services">All services</a><a href="#/tools">Calculators</a><a href="#/blog">Blog</a><a href="/about/">About</a><a href="#/join" class="joinTab">Join Us</a>
   </div>
   <button type="button" class="tabnav next" aria-hidden="true" tabindex="-1">&#8250;</button>
 </div></div>
@@ -3092,7 +3092,7 @@ window.goVehicle = function(inputId){
   const err=document.getElementById(inputId+'-err');
   if(!PLATE_RE.test(p)){ if(err){err.textContent='Enter a valid registration number, for example UP14AB1234.';err.style.display='block';} return; }
   if(err) err.style.display='none';
-  location.hash='#/vehicle/'+p;
+  window.open('/challan/#vehicle='+encodeURIComponent(p), '_blank', 'noopener,noreferrer');
 };
 function plateInput(id,ph){
   return `<div class="v-plate"><span class="v-ind"><i></i>IND</span><input id="${id}" maxlength="13" placeholder="${ph||'UP14 AB 1234'}" autocomplete="off" onkeydown="if(event.key==='Enter'){goVehicle('${id}')}"></div><div class="v-err" id="${id}-err"></div>`;
