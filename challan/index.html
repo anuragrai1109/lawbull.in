@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vehicle &amp; Fleet Challan Assistance | LawBull</title>
+<meta name="description" content="Find official traffic challan lookup links and request LawBull assistance for one vehicle or a fleet.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.lawbull.in/challan/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/challan/challan.css">
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
+<script defer src="/assets/js/lawbull-supabase-config.js"></script>
+<script defer src="/challan/import.js"></script>
+<script defer src="/challan/challan.js"></script>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/brand/logo-square.png" alt="">LawBull</a>
+  <div class="actions"><a class="btn" href="/#/vehicle">Vehicle &amp; Challan</a><a class="btn" href="/#/dashboard">My requests</a></div>
+</div></header>
+<div class="hero"><div class="wrap">
+  <div class="eyebrow">Vehicle &amp; Challan Centre</div>
+  <h1>Challan assistance for one vehicle or a fleet.</h1>
+  <p>Verify challans with the issuing authority, then request LawBull help with payment, a court matter, a notice or a registration restriction.</p>
+</div></div>
+<main class="wrap">
+  <nav class="steps" aria-label="Service steps">
+    <span aria-current="step"><b>1</b>Vehicle details</span>
+    <span><b>2</b>Review request</span>
+    <span><b>3</b>Track request</span>
+  </nav>
+  <div class="grid">
+    <section class="panel">
+      <form id="intake" class="stack">
+        <h2>Enter vehicle details</h2>
+        <div class="options" aria-label="Number of vehicles">
+          <button class="choice" type="button" data-mode="single" aria-pressed="true"><strong>Single vehicle</strong><small>One registration number</small></button>
+          <button class="choice" type="button" data-mode="fleet" aria-pressed="false"><strong>Fleet or bulk request</strong><small>Paste or import up to 100 registrations</small></button>
+        </div>
+        <label id="single-field">Vehicle registration number<input id="plate" maxlength="24" placeholder="e.g. UP16 AB 1234" autocomplete="off" spellcheck="false" autocapitalize="characters"></label>
+        <div id="fleet-fields" class="stack" hidden>
+          <div class="fields">
+            <label>Batch name <small>(optional)</small><input id="batch" maxlength="80" placeholder="e.g. December fleet review"></label>
+            <label>Registration state<select id="region">
+              <option value="">All states</option><option value="DL">Delhi</option><option value="MH">Maharashtra</option><option value="UP">Uttar Pradesh</option>
+            </select></label>
+          </div>
+          <label>Registrations<textarea id="plates" maxlength="6000" placeholder="One per line, or separate with commas" spellcheck="false"></textarea></label>
+          <div class="file"><label>Import CSV or Excel (.xlsx)<input id="upload" type="file" accept=".csv,.xlsx" aria-describedby="upload-status"></label>
+            <small id="upload-status" role="status">Use a vehicle_number column or the first column. Maximum file size 1 MB. Only registrations are included in the request.</small></div>
+        </div>
+        <div class="fields">
+          <label>What do you need help with?
+            <select id="service">
+              <option value="check">Check challan status</option><option value="pay">Pay a verified challan</option><option value="court">Court or Virtual Court</option>
+              <option value="lok-adalat">Lok Adalat eligibility review</option><option value="rto">NTBT / RTO restriction</option>
+              <option value="contest">Contest a challan</option><option value="notice">Reply to a traffic notice</option>
+            </select>
+          </label>
+          <label>Challan references <small>(optional)</small><input id="references" maxlength="300" placeholder="References from the official source" autocomplete="off"></label>
+        </div>
+        <label class="checks"><input id="permission" type="checkbox" required>I own these vehicles or have permission to request assistance for them.</label>
+        <p class="error" role="alert" id="intake-error" hidden></p>
+        <button class="btn primary" type="submit">Review request →</button>
+      </form>
+      <form id="review" class="stack" hidden>
+        <h2 tabindex="-1">Review your request</h2>
+        <dl class="summary" id="summary"></dl>
+        <div id="vehicle-list" class="vehicle-list"></div>
+        <div class="notice">LawBull will confirm the available next steps and any quote. Use the official source for the current fine or authority receipt.</div>
+        <div class="fields">
+          <label>Full name<input id="name" required maxlength="120" autocomplete="name"></label>
+          <label>Mobile number<input id="mobile" type="tel" required maxlength="24" autocomplete="tel"></label>
+        </div>
+        <label>Additional details <small>(optional)</small><textarea id="details" maxlength="1600" placeholder="Briefly describe the assistance you need"></textarea></label>
+        <label class="checks"><input type="checkbox" required id="consent"><span>I agree to LawBull storing these details to respond to my request. See the <a href="/privacy-policy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</span></label>
+        <p class="status" id="submit-status" aria-live="polite"></p>
+        <div class="actions"><button class="btn" type="button" id="edit">Edit vehicle details</button><a class="btn" id="signin" href="/#/login" target="_blank" rel="noopener noreferrer" hidden>Sign in ↗</a><button class="btn primary" type="submit">Send request →</button></div>
+      </form>
+      <section id="tracking" class="stack" hidden>
+        <h2 tabindex="-1">Request received</h2>
+        <p id="reference"></p>
+        <p>Follow your enquiry in your account. LawBull will contact you to confirm the scope and any fee. No payment was taken.</p>
+        <div class="actions"><a class="btn primary" href="/#/dashboard">View my requests →</a><button class="btn" id="restart" type="button">Start another request</button></div>
+      </section>
+    </section>
+    <aside class="panel stack">
+      <div><h2>Official checks</h2><p class="muted">Live challan records, amounts and payment receipts are available through the issuing authority. LawBull assistance starts with a request for review.</p></div>
+      <div>
+        <div class="source row"><strong>Traffic e-Challan</strong><a href="https://echallan.parivahan.gov.in/index/accused-challan" target="_blank" rel="noopener noreferrer">Parivahan ↗</a></div>
+        <div class="source row"><strong>Court-linked challans</strong><a href="https://vcourts.gov.in/virtualcourt/" target="_blank" rel="noopener noreferrer">Virtual Courts ↗</a></div>
+        <div class="source row"><strong>Vehicle registration</strong><a href="https://vahan.parivahan.gov.in/vahanservice/vahan/" target="_blank" rel="noopener noreferrer">VAHAN ↗</a></div>
+      </div>
+      <a href="/services/vehicle-challan-assistance/">Read the challan assistance guide →</a>
+    </aside>
+  </div>
+</main>
+<footer><div class="wrap"><strong>LawBull</strong><div class="actions"><a href="/privacy-policy/">Privacy</a><a href="/terms-of-service/">Terms</a><a href="/refund-policy/">Refund policy</a></div></div></footer>
+</body></html>

@@ -761,6 +761,7 @@ html{scroll-padding-top:112px}
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
+<script src="/assets/js/lawbull-supabase-config.js"></script>
 <script>
 const SEG = {
   drafting:{tab:'#2979ff',title:"Legal Document Drafting",tag:"Drafting",
@@ -1874,8 +1875,6 @@ window.quickStart = function(inputId, label){
   location.hash = '#/consult/'+encodeURIComponent(label+' '+val);
 };
 
-const LB_SUPABASE_URL = 'https://tsyqqzakgpnpjjtaeajq.supabase.co';
-const LB_SUPABASE_KEY = 'sb_publishable_4Ah7E-vJCgjqK5Te2GAouw_8IlthCVB';
 const lbSupabase = window.supabase.createClient(LB_SUPABASE_URL, LB_SUPABASE_KEY);
 let lbAuthSession = null;
 let lbAuthReady = false;
@@ -2373,6 +2372,15 @@ async function loadDashboard(){
   const viewTable=topRoutes.length?`<div style="overflow:auto"><table style="width:100%;text-align:left;border-collapse:collapse"><thead><tr><th>Page</th><th>Views (30 days)</th></tr></thead><tbody>${topRoutes.map(([route,count])=>`<tr><td>${esc(route)}</td><td>${count}</td></tr>`).join('')}</tbody></table></div>`:'<p>No page views recorded yet.</p>';
   const enquiries=enquiryResult.data||[];
   const enquiryTable=enquiries.length?`<div style="overflow:auto"><table style="width:100%;text-align:left;border-collapse:collapse"><thead><tr><th>Received</th><th>Type</th><th>Details</th><th>Status</th></tr></thead><tbody>${enquiries.map(item=>`<tr><td>${esc(formatDate(item.created_at))}</td><td>${esc(item.form_type)}</td><td>${esc(Object.entries(item.payload||{}).map(([key,value])=>`${key}: ${value}`).join(' · '))}</td><td>${esc(item.status)}</td></tr>`).join('')}</tbody></table></div>`:'<p>No enquiries yet.</p>';
+  const challanStatus={new:'Received',in_review:'In review',responded:'Response sent',closed:'Closed'};
+  const challanRequests=enquiries.filter(item=>item.form_type==='challan_assistance'&&(isStaff||item.user_id===user.id));
+  const challanRows=challanRequests.map(item=>{
+    const service=esc(item.payload?.['Challan assistance']||'Challan assistance');
+    const label=esc(challanStatus[item.status]||item.status);
+    const progress=isStaff?`<select aria-label="Status for ${esc(item.id)}" data-challan-status="${esc(item.id)}">${Object.entries(challanStatus).map(([value,name])=>`<option value="${value}" ${value===item.status?'selected':''}>${name}</option>`).join('')}</select>`:label;
+    return `<tr><td>${esc(formatDate(item.created_at))}</td><td>${service}<br><small>${esc(item.id)}</small></td><td>${progress}</td></tr>`;
+  }).join('');
+  const challanTable=challanRows?`<div style="overflow:auto"><table style="width:100%;text-align:left;border-collapse:collapse"><thead><tr><th>Received</th><th>Request</th><th>Status</th></tr></thead><tbody>${challanRows}</tbody></table></div>`:'<p>No challan requests yet.</p>';
   const orders=orderResult.data||[];
   const orderTable=orders.length?`<div style="overflow:auto"><table style="width:100%;text-align:left;border-collapse:collapse"><thead><tr><th>Created</th><th>Service</th><th>Amount</th><th>Payment</th></tr></thead><tbody>${orders.map(item=>`<tr><td>${esc(formatDate(item.created_at))}</td><td>${esc(item.service)}</td><td>${esc(item.amount==null?'—':'₹'+item.amount)}</td><td>${esc(item.payment_status)}</td></tr>`).join('')}</tbody></table></div>`:'<p>No orders yet. Service requests you send appear under your enquiries, and payment is arranged only after the fee is confirmed with you.</p>';
   const cases=caseResult.data||[];
@@ -2382,6 +2390,7 @@ async function loadDashboard(){
   const crmLink=(isStaff||profile.role==='sales')?`<p style="margin-bottom:20px"><a class="btn-primary" href="crm/">Open CRM: pipeline, quotations, invoicing, campaigns</a></p>`:'';
   content.innerHTML=`${crmLink}${metrics}${isStaff?`<section style="padding:18px 0"><h2 style="margin-bottom:12px">Website visits</h2>${viewTable}</section><section style="padding:18px 0"><h2 style="margin-bottom:12px">Enquiries</h2>${enquiryTable}</section>`:''}
     <section style="padding:18px 0"><h2 style="margin-bottom:12px">Service progress</h2><div style="overflow:auto"><table style="width:100%;text-align:left;border-collapse:collapse"><thead><tr><th>Service</th><th>Type</th><th>${isStaff?'Progress':'Status'}</th>${isStaff?'':'<th>Next step</th>'}<th>Updated</th></tr></thead><tbody>${caseRows(cases,isStaff)}</tbody></table></div>${createCase}</section>
+    <section style="padding:18px 0"><h2 style="margin-bottom:12px">Challan requests</h2>${challanTable}<p id="challan-status-message" role="status"></p></section>
     <section style="padding:18px 0"><h2 style="margin-bottom:12px">Orders and invoices</h2><div id="lb-erp-orders"><p class="hint">Loading your orders…</p></div>${orders.length?orderTable:''}</section>
     <button class="btn-ghost" id="lb-signout" type="button">Sign out</button>`;
   setupDashboardActions();
@@ -2389,6 +2398,23 @@ async function loadDashboard(){
 }
 
 function setupDashboardActions(){
+  document.querySelectorAll('[data-challan-status]').forEach(select=>{
+    let previous=select.value;
+    select.addEventListener('change',async()=>{
+      const next=select.value;
+      const message=document.getElementById('challan-status-message');
+      select.disabled=true;
+      try{
+        const result=await lbSupabase.from('enquiries').update({status:next}).eq('id',select.dataset.challanStatus).eq('form_type','challan_assistance').eq('status',previous).select('status').maybeSingle();
+        if(result.error||result.data?.status!==next) throw new Error('Status update not confirmed');
+        previous=next;
+        message.textContent='Challan request status updated.';
+      }catch{
+        select.value=previous;
+        message.textContent='Could not confirm the status update. Refresh before trying again.';
+      }finally{select.disabled=false;}
+    });
+  });
   const signout=document.getElementById('lb-signout');
   if(signout) signout.addEventListener('click',async()=>{
     const {error}=await lbSupabase.auth.signOut();
@@ -3017,7 +3043,7 @@ mountBot();
 /* ===================== Vehicle & Challan Centre ===================== */
 /* Prices below are PLACEHOLDERS. Government fees, fines and taxes are extra. */
 const VSERV = [
- {g:"Challans & fines",id:"egov-challan",icon:"🚦",name:"Pay a challan",desc:"We check the status, pay it on the official source and send you the receipt."},
+ {g:"Challans & fines",id:"egov-challan",icon:"🚦",name:"Pay a challan",desc:"Verify the fine with the issuing authority or ask LawBull for payment assistance."},
  {g:"Challans & fines",id:"veh-contest",icon:"⚖️",name:"Contest a challan",desc:"A lawyer reviews your proof and prepares the objection or court appearance.",price:1499,unit:"per challan",kw:["contest challan","dispute challan","wrong challan","challenge challan"]},
  {g:"Challans & fines",id:"veh-court",icon:"🏛️",name:"Court / virtual court settlement",desc:"Help with court-linked challans, including virtual court and Lok Adalat settlement.",price:999,unit:"per challan",kw:["court challan","virtual court","lok adalat","settlement challan"]},
  {g:"Challans & fines",id:"veh-notice",icon:"✉️",name:"Reply to a traffic notice",desc:"A written reply to an e-challan or traffic department notice.",price:799,unit:"per notice",kw:["traffic notice","challan notice","e-challan notice"]},
@@ -3091,7 +3117,9 @@ function stChip(s){const c={'Pending':'amber','Court-linked':'violet','Paid':'gr
 function vSvcCard(v){
   const s=SERV.find(x=>x.id===v.id);
   const price=s?`<span class="v-price">${money(s.price)} <i>${s.unit}</i></span>`:'';
-  const cta=s?`<a class="v-cta" href="#/checkout/${v.id}">Get started &rarr;</a>`:'';
+  const cta=v.g==='Challans & fines'
+    ? `<a class="v-cta" href="/challan/${({ 'egov-challan':'','veh-contest':'?service=contest','veh-court':'?service=court','veh-notice':'?service=notice' })[v.id]||''}" target="_blank" rel="noopener noreferrer">Open challan service ↗</a>`
+    : s?`<a class="v-cta" href="#/checkout/${v.id}">Get started &rarr;</a>`:'';
   return `<div class="v-svc"><span class="v-ico">${v.icon}</span><h4>${v.name}</h4><p>${v.desc}</p><div class="v-svcf">${price}${cta}</div></div>`;
 }
 function vSvcGrid(){
@@ -3102,10 +3130,10 @@ function vehicleHome(){
   const id='vh'+Math.random().toString(36).slice(2,6);
   return `<div class="vt"><div class="v-hero"><span class="v-tag">VEHICLE &amp; CHALLAN CENTRE</span><h1>Your vehicle’s paperwork and penalties, handled.</h1>
    <p>Enter a registration number to open your vehicle dashboard: challans, document renewals and every service you might need for it.</p>
-   <div class="v-heroform">${plateInput(id)}<button class="v-btn" onclick="goVehicle('${id}')">Open dashboard &rarr;</button></div></div>
+   <div class="v-heroform">${plateInput(id)}<button class="v-btn" onclick="goVehicle('${id}')">Open dashboard &rarr;</button></div><p><a class="v-cta" href="/challan/" target="_blank" rel="noopener noreferrer">Open challan service ↗</a></p></div>
    <h2 class="v-h2">Everything for your vehicle</h2>${vSvcGrid()}
    <h2 class="v-h2">How it works</h2><div class="v-steps">${[["Enter the number","Open the dashboard for your registration."],["See what is due","Challans, document expiries and reminders."],["Pick a service","Pay, contest, renew or transfer."],["We handle it","Paperwork, portals and follow-up."],["Receipt and records","Everything kept in one place."]].map((s,i)=>`<div><b>${i+1}</b><h4>${s[0]}</h4><p>${s[1]}</p></div>`).join('')}</div>
-   <p class="v-note">Live challan lookup is not available on LawBull yet. Check your challans on the official Parivahan e-challan portal; the dashboard below shows a clearly labelled sample so you can see how LawBull organises them.</p></div>`;
+   <p class="v-note">Live challan lookup is not available on LawBull yet. Open the dedicated challan service for official lookup links and to request LawBull assistance for one vehicle or a fleet.</p></div>`;
 }
 function vehiclePage(plate){
   if(!plate) return `<section style="padding-top:30px">${vehicleHome()}</section>`;
@@ -3123,7 +3151,7 @@ function vehRender(keepScroll){
   const sampleBar=VEH.sample?`<div class="v-banner warn"><b>SAMPLE DATA</b> — these challans are made-up examples and do not belong to ${esc(fmtPlate(VEH.plate))}. <button class="v-link" onclick="vehSample(false)">Hide sample</button></div>`:`<div class="v-banner"><b>Live lookup not available yet.</b> LawBull cannot fetch real challans for ${esc(fmtPlate(VEH.plate))}. <button class="v-link" onclick="vehSample(true)">Preview with sample data</button></div>`;
   if(VEH.tab==='overview'){
     body=`${sampleBar}<div class="v-stats"><div class="v-stat"><span>Challans found</span><b>${VEH.sample?ch.length:'—'}</b></div><div class="v-stat"><span>Amount outstanding</span><b>${VEH.sample?money(pendAmt):'—'}</b></div><div class="v-stat"><span>Court-linked</span><b>${VEH.sample?court.length:'—'}</b></div><div class="v-stat"><span>Settled</span><b>${VEH.sample?paid.length:'—'}</b></div></div>
-    <div class="v-two"><div class="v-card"><h4>Quick actions</h4><div class="v-qa"><a href="#/checkout/egov-challan">🚦 Pay a challan</a><a href="#/checkout/veh-contest">⚖️ Contest a challan</a><a href="#/checkout/veh-rc-transfer">🔁 RC transfer</a><a href="#/checkout/veh-insurance">🛡️ Renew insurance</a></div></div>
+    <div class="v-two"><div class="v-card"><h4>Quick actions</h4><div class="v-qa"><a href="/challan/" target="_blank" rel="noopener noreferrer">🚦 Challan assistance</a><a href="#/checkout/veh-contest">⚖️ Contest a challan</a><a href="#/checkout/veh-rc-transfer">🔁 RC transfer</a><a href="#/checkout/veh-insurance">🛡️ Renew insurance</a></div></div>
     <div class="v-card"><h4>Document health</h4>${docSummary()}<button class="v-link" onclick="vehTab('docs')">Update dates &rarr;</button></div></div>`;
   } else if(VEH.tab==='challans'){
     const fl=['All','Pending','Court-linked','Paid'];
