@@ -1,0 +1,12 @@
+/* LawBull eGov responsive enhancements */
+.egov-intro{display:grid;grid-template-columns:1fr 230px;gap:18px;align-items:center;background:linear-gradient(130deg,#102344,#264e86);color:#fff;border-radius:22px;padding:28px;margin-bottom:25px}
+.egov-intro h2{font-size:clamp(24px,3vw,34px);line-height:1.2;margin:8px 0;color:#fff}
+.egov-intro p{font-size:14px;line-height:1.6;color:#dce8f5}
+.egov-eyebrow{color:#f8ce83;font-size:11px;letter-spacing:.12em;font-weight:800}
+.egov-statrow{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0}.egov-statrow span{border:1px solid #ffffff45;border-radius:12px;padding:9px 12px;background:#ffffff12;font-size:12px}.egov-statrow strong{font-size:20px;color:#f8ce83}
+.egov-intro img{width:100%;height:auto;background:#ffffff12;padding:12px;border-radius:17px}.egov-intro .egov-note{grid-column:1/-1;font-size:12px;border-top:1px solid #ffffff35;padding-top:12px}
+.egov-main-cta{display:inline-flex;text-decoration:none}
+.egov-service-search{background:#f4f8ff;border:1px solid #d8e5f6;border-radius:14px;padding:16px;margin-bottom:17px}.egov-service-search label{display:block;font-weight:800;margin-bottom:8px}
+.egov-service-search input{font:inherit;width:100%;border:1px solid #c2d0e3;border-radius:8px;padding:11px 13px}.egov-service-search .hint{margin-top:8px}
+#wz .wzcard[hidden],#wz .wzgrp[hidden]{display:none!important}
+@media(max-width:650px){.egov-intro{grid-template-columns:1fr;padding:20px}.egov-intro img{display:none}.egov-intro .egov-note{grid-column:1}}

@@ -680,6 +680,7 @@ html{scroll-padding-top:112px}
 <style id="lb-auth-boot-style">
 #lb-auth-boot{position:fixed;inset:0;z-index:10001;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(15,23,42,.62);backdrop-filter:blur(5px)}#lb-auth-boot .lb-auth-boot__panel{width:min(100%,420px);padding:26px 24px;border-radius:18px;background:#fff;box-shadow:0 24px 80px rgba(0,0,0,.28);color:#111827;text-align:center}#lb-auth-boot .lb-auth-boot__mark{width:34px;height:34px;margin:0 auto 14px;border:3px solid #dbe5ef;border-top-color:#0b3b66;border-radius:50%;animation:lb-auth-spin .8s linear infinite}@keyframes lb-auth-spin{to{transform:rotate(360deg)}}#lb-auth-boot p{margin:0;color:#475467;font:14px/1.5 Arial,Helvetica,sans-serif}@media(prefers-reduced-motion:reduce){#lb-auth-boot .lb-auth-boot__mark{animation:none;border-top-color:#0b3b66}}
 </style>
+<link rel="stylesheet" href="/assets/css/egov.css">
 </head>
 <body>
 <div id="lb-auth-boot" role="status" aria-live="polite"><div class="lb-auth-boot__panel"><div class="lb-auth-boot__mark" aria-hidden="true"></div><p>Checking your LawBull account…</p></div></div>
@@ -1248,11 +1249,12 @@ WF.tax = {
  ]};
 
 /* ---------------- eGOV ---------------- */
+const EGOV_REGIONS = ["Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chhattisgarh","Goa","Gujarat","Haryana","Himachal Pradesh","Jharkhand","Karnataka","Kerala","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal","Andaman and Nicobar Islands","Chandigarh","Dadra and Nagar Haveli and Daman and Diu","Delhi (NCT)","Jammu and Kashmir","Ladakh","Lakshadweep","Puducherry"];
 function egItem(id,name,desc,docs,flow,extra){return {id:id,group:"Services",name:name,desc:desc,
-  fields:[["name","Your name",T],["phone","Mobile number",T],["state","State",T]].concat(extra||[]).concat([["note_o","Anything else we should know",A]]),
+  fields:[["name","Your name",T],["phone","Mobile number",T],["state","State / union territory",EGOV_REGIONS],["district_o","District / city (optional)",T]].concat(extra||[]).concat([["note_o","Additional details (do not include Aadhaar / PAN numbers)",A]]),
   html:v=>`<div class="plan"><h4>${esc(name)} — request summary</h4><p class="hint">For ${esc(v.name||'you')} &middot; ${esc(v.state||'')}</p><div class="plancols"><div><h5>Keep ready</h5><ul>${docs.map(d=>`<li>${d}</li>`).join('')}</ul></div><div><h5>What happens next</h5><ol>${flow.map(d=>`<li>${d}</li>`).join('')}</ol></div></div></div>`};}
 WF.egov = {
- title:"Start an eGov request", sub:"Choose the service. We collect the details, prepare the documents and handle the portal for you.",
+ title:"Start an eGov service request", sub:"Choose the service and your state or union territory. LawBull confirms availability, documents, professional fees and lawful submission options before work starts.",
  groups:["Services"],methods:null,addons:null,
  items:[
   egItem("e-stamp","e-Stamp paper","Stamp paper for agreements and affidavits.",["The document or its draft","Names of the parties","Stamp duty article or document type"],["We confirm the duty payable in your state for this document","You approve the amount","e-stamp is generated and linked to the document","Delivered digitally, with courier if you want it"],[["doc","Document to be stamped",T],["value","Value or consideration (₹), if any",N]]),
@@ -1304,6 +1306,11 @@ window.wzGo = function(n){
 };
 window.wzNext = function(){const c=WF[WZ.seg];const seq=wzSteps(c);const i=seq.indexOf(WZ.step);wzGo(seq[Math.min(i+1,seq.length-1)]);};
 window.wzBack = function(){const c=WF[WZ.seg];const seq=wzSteps(c);const i=seq.indexOf(WZ.step);wzGo(seq[Math.max(i-1,0)]);};
+window.egovFilter=function(query){
+ const word=String(query||'').trim().toLowerCase(),root=document.getElementById('wz');if(!root)return;
+ root.querySelectorAll('.wzcards .wzcard').forEach(btn=>{btn.hidden=!!word&&!btn.textContent.toLowerCase().includes(word);});
+ root.querySelectorAll('.wzgrp').forEach(heading=>{const cards=heading.nextElementSibling;heading.hidden=!!cards&&!Array.from(cards.querySelectorAll('.wzcard')).some(btn=>!btn.hidden);});
+};
 window.wzCopy = function(){
   const el=document.getElementById('wz-out');if(!el)return;const txt=el.innerText;const b=document.getElementById('wz-copied');
   const ok=()=>{if(b){b.textContent='Copied';b.style.display='inline';}};
@@ -1328,6 +1335,7 @@ window.wzSubmit = async function(){
   // phone/email detection cannot pick up an amount or a date from the brief by mistake.
   const payload={'Full name':name.slice(0,200),'Mobile number':phone,'Service':it.name.slice(0,200),
     'Details':it.fields.map(f=>f[1]+': '+(WZ.v[f[0]]||'—')).join('\n').slice(0,6000),
+    'Service code':it.id,
     'Service request consent':'yes','Service consent timestamp':new Date().toISOString(),
     'Consent text version':'service-enquiry-v1-2026-12-09'};
   if(email) payload['Email address']=email.slice(0,200);
@@ -1381,10 +1389,11 @@ function wzRender(){
   if(WZ.step===1){
     body=c.groups.map(g=>{const its=c.items.filter(i=>i.group===g);if(!its.length)return'';
       return `<h5 class="wzgrp">${g}</h5><div class="wzcards">${its.map(i=>`<button class="wzcard" onclick="wzPick('${i.id}')"><b>${i.name}</b><span>${i.desc}</span></button>`).join('')}</div>`}).join('');
+    if(WZ.seg==='egov')body=`<div class="egov-service-search"><label for="egov-service-filter">Find a service</label><input type="search" id="egov-service-filter" placeholder="Search birth, marriage, e-stamp, RTI…" oninput="egovFilter(this.value)" autocomplete="off"><p class="hint">Choose a service, then select your state or union territory. No government portal login is needed to submit this enquiry.</p></div>`+body;
   } else {
     const it=wzItem();
     if(WZ.step===2){
-      body=`<h4 class="wzh">${it.name}</h4>${it.catalog?'<p class="hint">This one is prepared by a lawyer. Share the brief and we will take it from here.</p>':''}<div class="fgrid2">${it.fields.map(fieldHtml).join('')}</div><div class="err" id="wz-err"></div>`;
+      body=`<h4 class="wzh">${it.name}</h4>${it.catalog?'<p class="hint">This one is prepared by a lawyer. Share the brief and we will take it from here.</p>':''}<div class="fgrid2">${it.fields.map(fieldHtml).join('')}</div>${WZ.seg==='egov'?'<p class="hint">Availability, statutory requirements and fees vary by state, district and authority. Your enquiry does not automatically submit an official application. Do not enter Aadhaar, PAN or passport numbers in the notes.</p>':''}<div class="err" id="wz-err"></div>`;
     } else if(WZ.step===3){
       body=`<h4 class="wzh">How should it be done?</h4><div class="opts">${c.methods.map(m=>`<label class="opt"><input type="radio" name="wzm" ${WZ.method===m[0]?'checked':''} onchange="wzMethod('${m[0]}')"><div><b>${m[1]}</b><span>${m[2]}</span></div></label>`).join('')}</div>${c.addons?`<h5 class="wzgrp">Add-ons</h5><div class="chkrow">${c.addons.map(a=>`<label class="chk"><input type="checkbox" ${WZ.add[a[0]]?'checked':''} onchange="wzAdd('${a[0]}',this.checked)"> ${a[1]}</label>`).join('')}</div>`:''}<p class="hint">The fee for your choices is confirmed with you before any payment.</p>`;
     } else if(WZ.step===4){
@@ -1470,7 +1479,7 @@ SEG.consultation.flow=[["Choose the expert","Lawyer, CA, CS, IP, finance or lega
 SEG.registration.flow=[["Choose the registration","Company, LLP, GST, trademark and more."],["Share the basics","Name, state, people and activity."],["Get your checklist","Documents and steps for your case."],["We prepare and file","Documents checked before filing."],["Track the status","Queries answered while it is pending."],["Certificate and next steps","Bank, GST, books and the first filings."]];
 SEG.registration.faq.push(["What if my name is rejected?","We prepare alternatives in advance and re-file the name application where needed."],["Do I need a physical office?","A company or LLP needs a registered office address with proof of right to use it. The proof depends on whether it is owned or rented."]);
 SEG.tax.flow=[["Tell us your entity","Company, LLP, partnership or proprietorship."],["Mark your registrations","GST, TDS, PF/ESI, advance tax."],["Get your calendar","Recurring due dates for your case."],["Assign owners","Each deadline gets an owner and a reminder."],["We file or review","Returns prepared and checked."],["Stay current","Rule changes reflected in your tracker."]];
-SEG.egov.flow=[["Choose the service","e-Stamp, e-Sign, certificates and more."],["Share details","A short form per service."],["We prepare","Documents and applications readied."],["We submit","On the right government portal."],["We track","Queries answered while pending."],["You receive it","Digitally, or by courier."]];
+SEG.egov.flow=[["Choose service and location","Select a service and state or union territory."],["Share initial details","Provide the relevant facts without disclosing sensitive identity numbers."],["Confirm availability","We check local authority, required documents and available submission routes."],["Approve scope and fees","Review an estimate before any paid work or statutory fee."],["Authorised filing","Where permitted and approved, we assist with the official application."],["Track results","LawBull shares acknowledgements and next steps as available."]];
 SEG.challan.flow=[["Enter the vehicle details","Number and, if you have it, the challan number."],["We check the status","Online or court-linked."],["You pay or contest","With proof where you contest."],["We handle follow-up","Receipt or order shared."]];
 
 const EXPERTS = [
@@ -1782,6 +1791,14 @@ function segVisual(s,title){
   return `<div class="seal-wrap"><div class="factcard flowcard"><div class="fc-h">${title||'How it works'}</div><ol class="fc-steps">${steps.map(([t,d])=>`<li><b>${t}</b><span>${d}</span></li>`).join('')}</ol><p class="fc-note">Scope, fees and timelines are confirmed with you before any work starts.</p></div></div>`;
 }
 
+function egovCoverageHtml(){
+ return `<section class="egov-intro"><div><span class="egov-eyebrow">ALL-INDIA E-GOV REQUEST DESK</span><h2>Public services, made easier to understand.</h2>
+ <p>Choose from ${WF.egov.items.length} guided services. Select your state or union territory and receive a location-specific checklist and assistance review on LawBull.</p>
+ <div class="egov-statrow"><span><strong>28</strong> states</span><span><strong>8</strong> union territories</span><span><strong>${WF.egov.items.length}</strong> request types</span></div>
+ <a class="btn-primary egov-main-cta" href="#wz-sec">Browse eGov services &rarr;</a></div>
+ <img src="/assets/illustrations/government.svg" width="220" height="220" loading="lazy" alt="">
+ <p class="egov-note">LawBull handles enquiries and authorised assistance. Government processing, issuance, official fees, and e-signing are subject to local authority and approved provider availability.</p></section>`;
+}
 function segPage(id){
   const s = SEG[id]; if(!s) return notFound();
   const offers = s.offers.map(([t,d])=>`<div class="offer-row"><h4>${t}</h4><p>${d}</p></div>`).join('');
@@ -1804,7 +1821,7 @@ function segPage(id){
     <div class="actions" style="margin-top:20px"><a class="btn-primary" href="#/consult">Discuss my matter</a></div></div>
     ${visual}
   </div></section>
-  ${serviceChoices('/'+id)}
+  ${id==='egov'?egovCoverageHtml():serviceChoices('/'+id)}
   ${id==='tax'?taxExtra():''}${segTools(id)}
   <section style="padding-top:0"><div class="sec-head"><h2 style="font-size:24px">What this covers</h2><p></p></div><div class="offer">${offers}</div></section>
   <section style="padding-top:0"><div class="sec-head"><h2 style="font-size:24px">Common questions</h2><p></p></div><div class="faq">${faq}</div></section>
@@ -2589,6 +2606,7 @@ function render(){
   if(parts[0]==='software' && parts[1]==='request'){const r=document.getElementById('req'); if(r) r.scrollIntoView({behavior:'smooth'});}
   if(parts[0]==='join' && parts[1]){const a=document.getElementById('apply'); if(a) setTimeout(()=>a.scrollIntoView({behavior:'smooth'}),50);}
   if(parts[0]) wzInit(parts[0]);
+  if(parts[0]==='egov' && parts[1] && WF.egov.items.some(i=>i.id===parts[1])) wzPick(parts[1],'egov');
   modeSync(parts[0]);
   if(parts[0]==='vehicle' && parts[1]) vehInit(parts[1]);
   if(parts[0]==='checkout') void ckInit();
@@ -3344,6 +3362,24 @@ WF.more={title:"Share your brief",sub:"Pick the area, describe your situation an
  ["e-rti","RTI application","Draft and file a right to information request.",["Details of the authority and information needed","ID proof","Application fee"],["We frame precise questions","Filed with the correct authority","We track the reply and appeal if needed"],[["auth","Authority and what you want to know",A]]],
  ["e-heir","Legal heir certificate","Certificate for succession and claims.",["Death certificate","Family details and ID proofs","Address proof"],["We confirm the authority for your area","We prepare the application and affidavit","Follow-up to issue"],[["dec","Name of the deceased and relationship",T]]]
 ].forEach(a=>WF.egov.items.push(egItem(a[0],a[1],a[2],a[3],a[4],a[5])));
+WF.egov.items.push(egItem("e-birth","Birth certificate assistance","New birth certificates and corrections.",["Birth registration or hospital records","Identity and address evidence as required","Additional documents required by the local authority"],["We check the competent authority, eligibility and local coverage","We confirm exact documents, lawful filing route and charges","LawBull prepares the request after customer approval","We track the official acknowledgement when one is issued"],[["purpose","Request type",T]]));
+WF.egov.items.push(egItem("e-death","Death certificate assistance","Death certificate applications and corrections.",["Death registration reference and relationship","Identity and address evidence as required","Additional documents required by the local authority"],["We check the competent authority, eligibility and local coverage","We confirm exact documents, lawful filing route and charges","LawBull prepares the request after customer approval","We track the official acknowledgement when one is issued"],[["purpose","Request type",T]]));
+WF.egov.items.push(egItem("e-marriage","Marriage certificate assistance","Marriage registration and certificate guidance.",["Marriage date, place and applicant details","Identity and address evidence as required","Additional documents required by the local authority"],["We check the competent authority, eligibility and local coverage","We confirm exact documents, lawful filing route and charges","LawBull prepares the request after customer approval","We track the official acknowledgement when one is issued"],[["purpose","Registration details",T]]));
+WF.egov.items.push(egItem("e-income","Income certificate assistance","State income certificate application support.",["Income and address proof","Identity and address evidence as required","Additional documents required by the local authority"],["We check the competent authority, eligibility and local coverage","We confirm exact documents, lawful filing route and charges","LawBull prepares the request after customer approval","We track the official acknowledgement when one is issued"],[["purpose","Certificate purpose",T]]));
+WF.egov.items.push(egItem("e-caste","Caste / community certificate","Eligibility and documentation for caste or community certificates.",["Applicant and family category records","Identity and address evidence as required","Additional documents required by the local authority"],["We check the competent authority, eligibility and local coverage","We confirm exact documents, lawful filing route and charges","LawBull prepares the request after customer approval","We track the official acknowledgement when one is issued"],[["purpose","Certificate category",T]]));
+WF.egov.items.push(egItem("e-domicile","Domicile / residence certificate","State or UT domicile certificate guidance.",["Residence and address records","Identity and address evidence as required","Additional documents required by the local authority"],["We check the competent authority, eligibility and local coverage","We confirm exact documents, lawful filing route and charges","LawBull prepares the request after customer approval","We track the official acknowledgement when one is issued"],[["purpose","Residence details",T]]));
+WF.egov.items.push(egItem("e-character","Character certificate assistance","Character certificate and police verification guidance.",["Identity and purpose of request","Identity and address evidence as required","Additional documents required by the local authority"],["We check the competent authority, eligibility and local coverage","We confirm exact documents, lawful filing route and charges","LawBull prepares the request after customer approval","We track the official acknowledgement when one is issued"],[["purpose","Purpose",T]]));
+WF.egov.items.push(egItem("e-affidavit","Affidavit assistance","Drafting, stamping and attestation guidance.",["Facts and intended authority","Identity and address evidence as required","Additional documents required by the local authority"],["We check the competent authority, eligibility and local coverage","We confirm exact documents, lawful filing route and charges","LawBull prepares the request after customer approval","We track the official acknowledgement when one is issued"],[["purpose","Affidavit purpose",T]]));
+WF.egov.items.push(egItem("e-court-status","Court case status / orders","Assistance with permitted court status and public order records.",["Court and case number, if known","Identity and address evidence as required","Additional documents required by the local authority"],["We check the competent authority, eligibility and local coverage","We confirm exact documents, lawful filing route and charges","LawBull prepares the request after customer approval","We track the official acknowledgement when one is issued"],[["purpose","Court or case reference",T]]));
+WF.egov.items.push(egItem("e-certified-copy","Certified court-copy request","Court document and certified copy application guidance.",["Case and document details","Identity and address evidence as required","Additional documents required by the local authority"],["We check the competent authority, eligibility and local coverage","We confirm exact documents, lawful filing route and charges","LawBull prepares the request after customer approval","We track the official acknowledgement when one is issued"],[["purpose","Document required",T]]));
+WF.egov.items.push(egItem("e-petition","Petition / e-filing support","Advocate-assisted preparation and permitted electronic court filing.",["Case facts and annexures","Identity and address evidence as required","Additional documents required by the local authority"],["We check the competent authority, eligibility and local coverage","We confirm exact documents, lawful filing route and charges","LawBull prepares the request after customer approval","We track the official acknowledgement when one is issued"],[["purpose","Petition type and court",T]]));
+WF.egov.items.push(egItem("e-succ","Succession certificate assistance","Court succession certificate guidance.",["Death certificate and family relationship documents","Identity and address evidence as required","Additional documents required by the local authority"],["We check the competent authority, eligibility and local coverage","We confirm exact documents, lawful filing route and charges","LawBull prepares the request after customer approval","We track the official acknowledgement when one is issued"],[["purpose","Succession purpose",T]]));
+WF.egov.items.push(egItem("e-voter","Voter ID update assistance","Voter enrolment, correction or address change guidance.",["Eligibility and current address proof","Identity and address evidence as required","Additional documents required by the local authority"],["We check the competent authority, eligibility and local coverage","We confirm exact documents, lawful filing route and charges","LawBull prepares the request after customer approval","We track the official acknowledgement when one is issued"],[["purpose","Type of update",T]]));
+WF.egov.items.push(egItem("e-other-cert","Other government certificate","Assistance for other state- or UT-specific certificates.",["Certificate type and issuing authority","Identity and address evidence as required","Additional documents required by the local authority"],["We check the competent authority, eligibility and local coverage","We confirm exact documents, lawful filing route and charges","LawBull prepares the request after customer approval","We track the official acknowledgement when one is issued"],[["purpose","Certificate name",T]]));
+const EGOV_SERVICE_GROUPS = [["Stamping, signatures and documents",["e-stamp","e-sign","e-notary","e-affidavit","e-prop","e-apost","e-gaz"]],["Certificates and civil records",["e-cert","e-birth","e-death","e-marriage","e-income","e-caste","e-domicile","e-character","e-heir","e-succ","e-other-cert"]],["Court, RTI and filings",["e-court","e-court-status","e-certified-copy","e-petition","e-rti","e-challan"]],["Identity and passport services",["e-pcc","e-pan","e-voter"]]];
+WF.egov.groups=EGOV_SERVICE_GROUPS.map(g=>g[0]);
+for (const [group, ids] of EGOV_SERVICE_GROUPS) for (const id of ids){ const item=WF.egov.items.find(i=>i.id===id); if(item)item.group=group; }
+
 [["gaz","Gazette name change",1999],["apost","Apostille and attestation",1499],["pcc","Passport and police clearance support",799],["pan","PAN and Aadhaar update",299],["notary","Notarisation",499],["rti","RTI application",499],["heir","Legal heir certificate",2499]].forEach(x=>SERV.push({id:'e-'+x[0].replace('gaz','gaz').replace('apost','apost'),name:x[1],price:x[2],unit:"professional fee",route:"/egov",desc:x[1]+" handled for you.",kw:[x[1].toLowerCase()]}));
 SERV.find(s=>s.id==='e-gaz').kw=["gazette","name change gazette","change my name"];SERV.find(s=>s.id==='e-apost').kw=["apostille","attestation","legalise","legalize"];SERV.find(s=>s.id==='e-pcc').kw=["passport","police clearance","pcc"];SERV.find(s=>s.id==='e-pan').kw=["pan correction","aadhaar update","aadhar update","pan update"];SERV.find(s=>s.id==='e-rti').kw=["rti","right to information"];SERV.find(s=>s.id==='e-heir').kw=["legal heir","heir certificate"];SERV.find(s=>s.id==='e-notary').kw=["notary","notarise","notarize"];
 NOCHECKOUT.push(
@@ -3719,7 +3755,7 @@ SEG.egov.offers.push(
 SEG.egov.faq.push(
   ["How do I choose the stamp value?","Stamp duty depends on the state and the document, and is sometimes a percentage of the amount involved. We confirm the right article and value before you pay."],
   ["Can I verify an e-stamp?","Yes. Each certificate has a unique number you can check on the official e-stamp portal. See Calculators and lookups."],
-  ["Is e-stamping available in my state?","Most states and union territories issue e-stamps, but a few still use other methods. We confirm availability for your state and document first."]);
+  ["Is e-stamping available in my state?","Available stamping methods depend on the state, document and approved provider. LawBull verifies availability before purchase."]);
 
 window.addEventListener('hashchange', render);
 render();
