@@ -14,7 +14,8 @@ test('Drafting confirmation opens LawBull checkout instead of inserting an enqui
   assert.match(site,/WZ\.seg==='drafting'\?'Continue to checkout/);
   assert.match(site,/WZ\.seg==='drafting' && s===5\?'Checkout'/);
   assert.match(draftLogic,/location\.hash='#\/checkout\/'\+code/);
-  assert.doesNotMatch(draftLogic,/\.from\('enquiries'\)/);
+  const submit=sourceBetween('window.wzDraftCheckout=function(){','window.wzSubmit = async function(){');
+  assert.doesNotMatch(submit,/lbDraftQuoteFallback|\.from\('enquiries'\)/);
 });
 test('Draft choices map to the matching ERP services',()=>{
   const mapping=sourceBetween('function lbDraftCheckoutCode(', 'function lbDraftCheckoutContext(');
