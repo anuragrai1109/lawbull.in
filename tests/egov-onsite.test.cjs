@@ -4,7 +4,7 @@ const html=fs.readFileSync('index.html','utf8');
 test('LawBull is the customer-facing eGov provider without claiming government/law-firm status',()=>{
   assert.match(html,/LawBull is the customer-facing service provider/);
   assert.match(html,/LawBull manages requests and service delivery/);
-  assert.match(html,/authorised work and updates are handled through the LawBull service desk/);
+  assert.match(html,/LawBull manages your service request/);
   assert.match(html,/LawBull is not a law firm/);
 });
 test('No WhatsApp customer handoff from login or assistant',()=>{
