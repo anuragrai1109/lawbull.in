@@ -1011,6 +1011,7 @@ function advisorySection(full){
 }
 function advisoryPage(){
   return `<section style="padding-top:30px">${advisorySection(true)}</section>
+  ${serviceChoices('/advisory')}
   <section style="padding-top:0"><div class="sec-head"><h2 style="font-size:24px">Book an advisory session</h2><p>The team will review your enquiry and contact you about availability and next steps.</p></div>
   <form class="form"><select required aria-label="Service"><option value="">Advisory type</option><option>Finance advisory</option><option>Legal advisory</option><option>Both finance and legal</option></select>
   <input required placeholder="Full name"><input required type="tel" placeholder="Mobile number"><input type="email" placeholder="Email address">
@@ -1802,6 +1803,7 @@ function segPage(id){
     <div class="actions" style="margin-top:20px"><a class="btn-primary" href="#/consult">Discuss my matter</a></div></div>
     ${visual}
   </div></section>
+  ${serviceChoices('/'+id)}
   ${id==='tax'?taxExtra():''}${segTools(id)}
   <section style="padding-top:0"><div class="sec-head"><h2 style="font-size:24px">What this covers</h2><p></p></div><div class="offer">${offers}</div></section>
   <section style="padding-top:0"><div class="sec-head"><h2 style="font-size:24px">Common questions</h2><p></p></div><div class="faq">${faq}</div></section>
@@ -2637,7 +2639,8 @@ function lbLoadCatalog(){
       data.services.forEach(c=>{const s=servById(c.code);if(s){s.price=Number(c.price);if(c.unit)s.unit=c.unit;s.erp=c;}});
       return data;
     })
-    .catch(()=>null);
+    .catch(()=>null)
+    .then(data=>{if(!data)lbCatalogPromise=null;return data;});
   return lbCatalogPromise;
 }
 lbLoadCatalog();
@@ -2656,9 +2659,15 @@ function lbSteps(active){
   return `<ol class="lbsteps">${names.map((n,i)=>`<li class="${i<active?'done':i===active?'on':''}"><span>${i+1}</span>${n}</li>`).join('')}</ol>`;
 }
 
+function serviceChoices(route){
+  const services=route?SERV.filter(s=>s.route===route):SERV;
+  if(!services.length) return '';
+  return `<section><div class="sec-head"><h2>Choose a service to order</h2></div><div class="wzcards">${services.map(s=>`<a class="wzcard" href="#/checkout/${esc(s.id)}"><b>${esc(s.name)}</b><span>${esc(s.desc)}</span></a>`).join('')}</div></section>`;
+}
+
 function checkoutPage(id){
   const s=servById(id);
-  if(!s) return `<section><div class="sec-head"><h1>Choose a service</h1><p>Pick one below, or ask the assistant.</p></div><div class="wzcards">${SERV.slice(0,12).map(x=>`<a class="wzcard" href="#/checkout/${x.id}"><b>${x.name}</b><span>${priceOf(x)}</span></a>`).join('')}</div></section>`;
+  if(!s) return serviceChoices();
   // Rendered while the price list loads; ckInit swaps in the order dashboard or the request form.
   return `<section style="padding-top:30px" id="ckroot" data-service="${esc(s.id)}"><div class="sec-head"><h1>${esc(s.name)}</h1><p>Loading the latest price…</p></div></section>`;
 }
@@ -2714,16 +2723,18 @@ async function ckInit(){
   await lbLoadCatalog();
   if(!document.body.contains(root)) return;
   const c=lbCatalogItem(s.id);
-  const canPayOnline=!!(LB_CATALOG&&c&&c.online_checkout&&(LB_CATALOG.payment_methods||[]).length);
-  if(!canPayOnline||!lbAuthSession){
+  if(!LB_CATALOG || (c && c.online_checkout && !(LB_CATALOG.payment_methods||[]).some(m=>LB_PAY_LABEL[m]))){
+    root.innerHTML=`<div class="sec-head"><h1>${esc(s.name)}</h1><p role="status">Checkout is temporarily unavailable. No order has been placed.</p><button class="btn-primary" type="button">Retry checkout</button></div>`;
+    root.querySelector('button').onclick=()=>{lbCatalogPromise=null;LB_CATALOG=null;root.innerHTML='<p role="status">Checking availability…</p>';void ckInit();};
+    return;
+  }
+  if(c && c.online_checkout && !lbAuthSession){
+    root.innerHTML=`<div class="sec-head"><h1>${esc(c.name)}</h1><p>Professional fee ${lbMoney(c.price)}. Sign in to review the total and place your order.</p><a class="btn-primary" href="#/login">Sign in to continue checkout</a></div>`;
+    root.querySelector('a').onclick=()=>{try{sessionStorage.setItem('lb_auth_return_to',location.hash);}catch(e){}};
+    return;
+  }
+  if(!c || !c.online_checkout){
     root.innerHTML=ckRequestHtml(s);
-    if(canPayOnline){
-      // Guests can still send a request; an account is needed only to pay and keep the invoice.
-      const head=root.querySelector('.sec-head p');
-      if(head) head.insertAdjacentHTML('beforeend',` Prefer to pay now and get your GST invoice instantly? <a href="#/login" id="ck-signin">Sign in to order and pay online</a> (${lbMoney(Number(c.price))} + GST).`);
-      const link=document.getElementById('ck-signin');
-      if(link) link.addEventListener('click',()=>{try{sessionStorage.setItem('lb_auth_return_to',location.hash);}catch(e){}});
-    }
     const ck=document.getElementById('ckform');if(ck)ck.addEventListener('submit',e=>{e.preventDefault();ckDone(ck);});
     return;
   }
@@ -2949,7 +2960,7 @@ function addMsg(role,text,actions){
   const d=document.createElement('div');d.className='lbm '+role;const p=document.createElement('div');p.className='lbt';p.textContent=text;d.appendChild(p);
   if(actions&&actions.length){const a=document.createElement('div');a.className='lba';actions.forEach(x=>{
     const b=document.createElement('a');
-    if(x.type==='pay'){const s=servById(x.id);if(!s)return;b.className='lbpay';b.href='#/checkout/'+s.id;b.textContent='Request '+s.name+' · from '+rupee(s.price);}
+    if(x.type==='pay'){const s=servById(x.id);if(!s)return;b.className='lbpay';b.href='#/checkout/'+s.id;b.textContent='Select '+s.name+' · from '+rupee(s.price);}
     else {b.className='lbgo';b.href='#'+x.path;b.textContent='Open '+x.path.replace('/','').replace(/^\w/,c=>c.toUpperCase());}
     b.addEventListener('click',()=>{toggleBot(false)});a.appendChild(b);});d.appendChild(a);}
   box.appendChild(d);box.scrollTop=box.scrollHeight;return p;
@@ -3570,6 +3581,7 @@ function servicesPage(){
   const cats = DIR.map(c=>`<div class="dircat" id="dir-${c.id}"><h2>${esc(c.title)}</h2><p>${esc(c.lead)}</p><div class="dirgrid">${c.items.map(dirCard).join('')}</div></div>`).join('');
   const total = DIR.reduce((a,c)=>a+c.items.length,0);
   return `<section style="padding-top:30px"><div class="sec-head"><h1>Every LawBull service</h1><p>${total} services across legal, tax, compliance, registrations and eGov. Fees for services without a listed price are confirmed after we understand your case.</p></div>
+  <a class="btn-primary" href="#/checkout">Choose a service to order</a>
   <input class="dirsearch" id="dirq" type="search" placeholder="Search, e.g. trademark objection, FSSAI, GSTR-9" oninput="dirFilter(this.value)">
   <div class="dirnav">${nav}<a href="#/tools">Calculators and lookups</a></div>${cats}
   <p class="hint" id="dirnone" hidden>No service matches that search. <a href="#/consult">Tell us what you need</a> and we will route it.</p></section>`;
