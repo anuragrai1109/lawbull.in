@@ -38,6 +38,8 @@ jobs:
           node --test tests/egov-catalogue.test.cjs
           node --test tests/egov-submission.test.cjs
           node --test tests/egov-onsite.test.cjs
+          node --check stamp-paper/stamp-paper.js
+          node --test tests/stamp-paper.test.cjs
 
       - name: Validate repository JSON configuration
         run: node -e "for (const file of ['vercel.json', '.vscode/extensions.json']) JSON.parse(require('node:fs').readFileSync(file, 'utf8'));"
