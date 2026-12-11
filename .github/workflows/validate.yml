@@ -39,6 +39,7 @@ jobs:
           node --test tests/egov-submission.test.cjs
           node --test tests/egov-onsite.test.cjs
           node --test tests/drafting-workflow.test.cjs
+          node --test tests/drafting-checkout.test.cjs
           node --check stamp-paper/stamp-paper.js
           node --test tests/stamp-paper.test.cjs
 

@@ -1369,6 +1369,84 @@ window.wzCopy = function(){
   catch(e){selAll(el);if(b){b.textContent='Press Ctrl/Cmd+C to copy';b.style.display='inline';}}
 };
 function selAll(el){try{const r=document.createRange();r.selectNodeContents(el);const s=window.getSelection();s.removeAllRanges();s.addRange(r);}catch(e){}}
+/* Drafting passes a consented, short-lived brief to first-party LawBull checkout.
+   Neither a lead nor a paid order is created until the ERP accepts an order. */
+const LB_DRAFT_CHECKOUT_KEY='lawbull_drafting_checkout_v1';
+function lbDraftCheckoutCode(method, item){
+  if(!item)return null;
+  if(item.catalog || method==='lawyer')return 'draft-lawyer';
+  if(method==='review')return 'draft-review';
+  return 'draft-instant';
+}
+async function lbDraftQuoteFallback(code){
+  const ctx=lbDraftCheckoutContext(code);
+  const msg=document.getElementById('draft-quote-status');
+  const btn=document.getElementById('draft-quote-fallback');
+  if(!msg||!btn||!ctx)return;
+  btn.disabled=true;
+  msg.textContent='Sending your quotation request to LawBull…';
+  try{
+    const {error}=await lbSupabase.from('enquiries').insert({
+      user_id:lbAuthSession?.user?.id||null,
+      form_type:'wizard_drafting',
+      payload:{
+        'Full name':ctx.name,'Mobile number':ctx.phone,'Email address':ctx.email||'',
+        'Service':ctx.document_name,'Service code':ctx.document_code,
+        'Drafting method':ctx.method,'Details':ctx.brief,
+        'Quote request':'Customer explicitly requested a quotation because online checkout was unavailable',
+        'Service request consent':'yes','Service consent timestamp':new Date().toISOString()
+      },
+      session_id:crypto.randomUUID()
+    });
+    if(error)throw error;
+    msg.textContent='Your quotation request was received. No order or payment has been created. LawBull will confirm the scope and fees.';
+    btn.hidden=true;
+  }catch(e){
+    msg.textContent='Could not confirm the quotation request. No payment was taken. Please contact LawBull support before retrying to avoid duplicate requests.';
+    btn.disabled=false;
+  }
+}
+function lbDraftCheckoutContext(code){
+  if(!['draft-instant','draft-lawyer','draft-review'].includes(code))return null;
+  try{
+    const raw=JSON.parse(sessionStorage.getItem(LB_DRAFT_CHECKOUT_KEY)||'null');
+    if(!raw || raw.code!==code || !Number.isFinite(raw.created_at) || Date.now()-raw.created_at>30*60*1000){
+      sessionStorage.removeItem(LB_DRAFT_CHECKOUT_KEY);
+      return null;
+    }
+    return raw;
+  }catch(e){return null;}
+}
+window.wzDraftCheckout=function(){
+  const g=id=>document.getElementById(id);
+  const say=(message)=>{const el=g('wz-msg');if(el){el.textContent=message;el.style.display='block';el.style.color='#b42318';}};
+  if(WZ.seg!=='drafting' || !WZ.item)return;
+  const item=wzItem();
+  const method=item.catalog?'lawyer':WZ.method;
+  const code=lbDraftCheckoutCode(method,item);
+  if(!code){say('Choose a drafting method first.');return;}
+  const name=String(g('wzc-name')?.value||'').trim();
+  const phone=lbNormalizePhone(g('wzc-phone')?.value||'');
+  const email=String(g('wzc-email')?.value||'').trim();
+  if(!name || name.length>200){say('Enter your full name.');return;}
+  if(!phone){say('Enter a valid Indian mobile number.');return;}
+  if(email&&!lbIsEmail(email)){say('Check the email address.');return;}
+  if(!g('wzc-consent')?.checked){say('Accept the service terms and data handling consent before continuing.');return;}
+  if(method==='review' && String(WZ.v.review_brief||'').trim().length<20){say('Describe what should be reviewed in at least 20 characters.');return;}
+  const details=item.fields.map(f=>f[1]+': '+String(WZ.v[f[0]]||'—')).join('\n');
+  const addons=(WF.drafting.addons||[]).filter(a=>WZ.add[a[0]]).map(a=>a[1]);
+  const brief=['Document: '+item.name,'Drafting method: '+(method==='self'?'Guided working draft':method==='lawyer'?'Qualified professional drafting':'Review existing document'),details,
+    method==='review'?'Review requirements: '+String(WZ.v.review_brief||'').slice(0,900):'',
+    addons.length?'Optional services for a separate quote: '+addons.join(', '):''].filter(Boolean).join('\n').slice(0,2000);
+  try{
+    sessionStorage.setItem(LB_DRAFT_CHECKOUT_KEY,JSON.stringify({
+      code,created_at:Date.now(),document_code:item.id,document_name:item.name,method,
+      name:name.slice(0,200),phone,email:email.slice(0,200),brief
+    }));
+  }catch(e){say('Could not preserve your request details. Check browser storage settings and retry.');return;}
+  // First-party hash navigation: no customer redirection to another provider.
+  location.hash='#/checkout/'+code;
+};
 window.wzSubmit = async function(){
   const g=id=>document.getElementById(id);
   const say=(t,err)=>{const el=g('wz-msg');if(el){el.textContent=t;el.style.display='block';el.style.color=err?'#b42318':'#067647';}};
@@ -1445,7 +1523,7 @@ function trackerFor(id,method){
 function wzRender(){
   const el=document.getElementById('wz');if(!el||!WZ.seg)return;
   const c=WF[WZ.seg];const seq=wzSteps(c);
-  const bar=`<ol class="wzbar">${seq.map((s,i)=>`<li class="${s===WZ.step?'on':''} ${seq.indexOf(WZ.step)>i?'past':''}"><b>${i+1}</b>${STEPN[s-1]}</li>`).join('')}</ol>`;
+  const bar=`<ol class="wzbar">${seq.map((s,i)=>`<li class="${s===WZ.step?'on':''} ${seq.indexOf(WZ.step)>i?'past':''}"><b>${i+1}</b>${WZ.seg==='drafting' && s===5?'Checkout':STEPN[s-1]}</li>`).join('')}</ol>`;
   let body='';
   if(WZ.step===1){
     body=c.groups.map(g=>{const its=c.items.filter(i=>i.group===g);if(!its.length)return'';
@@ -1471,13 +1549,13 @@ function wzRender(){
       const m=c.methods&&WZ.method?c.methods.find(x=>x[0]===WZ.method):null;const adds=c.addons?c.addons.filter(a=>WZ.add[a[0]]).map(a=>a[1]):[];
       if(!WZ.done){
         const me=lbAuthSession&&lbAuthSession.user?lbAuthSession.user:null;
-        body=`<h4 class="wzh">Confirm your request</h4><dl class="sum"><dt>Service</dt><dd>${it.name}</dd>${m?`<dt>Method</dt><dd>${m[1]}</dd>`:''}${adds.length?`<dt>Add-ons</dt><dd>${adds.join(', ')}</dd>`:''}</dl>
+        body=`<h4 class="wzh">${WZ.seg==='drafting'?'Review order details':'Confirm your request'}</h4><dl class="sum"><dt>Service</dt><dd>${it.name}</dd>${m?`<dt>Method</dt><dd>${m[1]}</dd>`:''}${adds.length?`<dt>Add-ons</dt><dd>${adds.join(', ')}</dd>`:''}</dl>
         <div class="fgrid2 wzcontact"><div class="fld"><label for="wzc-name">Full name <i>*</i></label><input id="wzc-name" autocomplete="name" maxlength="200" value="${esc((me&&me.user_metadata&&me.user_metadata.full_name)||'')}"></div>
         <div class="fld"><label for="wzc-phone">Mobile number <i>*</i></label><input id="wzc-phone" type="tel" autocomplete="tel" placeholder="98765 43210" value="${esc((me&&me.phone)?'+'+String(me.phone).replace(/^\+/,''):'')}"></div>
         <div class="fld wide"><label for="wzc-email">Email address</label><input id="wzc-email" type="email" autocomplete="email" value="${esc((me&&me.email)||'')}"></div>
         <label class="chk wide" style="grid-column:1/-1"><input type="checkbox" id="wzc-consent"> I agree to LawBull storing these details, and the pages I viewed on this visit, to respond to my request.</label>
         <label class="chk wide" style="grid-column:1/-1"><input type="checkbox" id="wzc-marketing"> Optional: email me LawBull guides, product updates and offers. I can unsubscribe at any time.</label></div>
-        <p class="hint">Nothing is charged now. The LawBull team will confirm the scope and the final fee with you before any payment.</p><button class="btn-primary" id="wz-send" onclick="wzSubmit()">Send request</button><div class="confirm" id="wz-msg" role="status" aria-live="polite"></div>`;
+        <p class="hint">${WZ.seg==='drafting'?'Continue to LawBull checkout to review the ERP-approved price, available payment methods and invoice details. Nothing is charged before you place an order. If payment is not enabled, LawBull will show this clearly rather than creating an enquiry or pretending payment succeeded.':'Nothing is charged now. The LawBull team will confirm the scope and the final fee with you before any payment.'}</p><button class="btn-primary" id="wz-send" onclick="${WZ.seg==='drafting'?'wzDraftCheckout()':'wzSubmit()'}">${WZ.seg==='drafting'?'Continue to checkout &rarr;':'Send request'}</button><div class="confirm" id="wz-msg" role="status" aria-live="polite"></div>`;
       } else {
         body=`<div class="okbox"><h4>Request sent</h4><p>Thank you. The LawBull team will contact you on ${esc(WZ.sentTo||'the number you gave')} to confirm the scope and fee. Here is how your request will move:</p>${trackerFor(WZ.seg,WZ.method)}<button class="btn-ghost btn-sm" onclick="wzInit('${WZ.seg}')">Start another</button></div>`;
       }
@@ -2821,9 +2899,11 @@ function ckOrderHtml(s,c){
   const user=lbAuthSession&&lbAuthSession.user||{};
   const meta=user.user_metadata||{};
   const methods=(LB_CATALOG.payment_methods||[]).filter(m=>LB_PAY_LABEL[m]);
+  const draftContext=lbDraftCheckoutContext(s.id);
+  const draftSummary=draftContext?`<p class="hint"><b>Selected document:</b> ${esc(draftContext.document_name)} · ${esc(draftContext.method)}. Draft details have been carried into the order notes. Stamp, e-sign and delivery assistance are quoted separately.</p>`:'';
   const rate=Number(c.gst_rate||0), fee=Number(c.price), gst=Math.round(fee*rate)/100;
   return `${lbSteps(1)}<div class="sec-head" style="margin-top:8px"><h1>${esc(c.name)}</h1><p>${esc(c.description||s.desc)}</p></div>
-  <div class="ckgrid"><div class="ckcard"><h4>Your details</h4>
+  <div class="ckgrid"><div class="ckcard"><h4>Your details</h4>${draftSummary}
    <form class="form" id="ckorder" novalidate>
     <input name="name" required maxlength="200" autocomplete="name" placeholder="Full name (as on the invoice)" value="${esc(meta.full_name||meta.name||'')}">
     <input name="phone" type="tel" maxlength="20" autocomplete="tel" placeholder="Mobile number" value="${esc(user.phone?'+'+String(user.phone).replace(/^\+/,''):'')}">
@@ -2831,7 +2911,7 @@ function ckOrderHtml(s,c){
     <select name="state_code" required aria-label="Your state"><option value="">Your state (for GST)</option>${LB_STATES.map(([v,n])=>`<option value="${v}">${esc(n)}</option>`).join('')}</select>
     <input name="gstin" maxlength="15" placeholder="GSTIN (optional, for a business invoice)" style="text-transform:uppercase">
     <input name="quantity" type="number" min="1" max="50" value="1" aria-label="Quantity" title="Quantity">
-    <textarea name="notes" maxlength="2000" placeholder="Anything we should know (optional)"></textarea>
+    <label class="hint" for="ck-notes">Order details (review before payment)</label><textarea id="ck-notes" name="notes" maxlength="2000" placeholder="Document particulars, any special conditions or other instructions"></textarea>
     <fieldset class="ckpay" style="grid-column:1/-1"><legend>Payment</legend>${methods.length?methods.map((m,i)=>`<label class="chk"><input type="radio" name="payment_method" value="${m}" ${i===0?'checked':''}> ${esc(LB_PAY_LABEL[m])}</label>`).join(''):'<p class="hint">Online payment is not switched on yet.</p>'}</fieldset>
     <label class="chk" style="grid-column:1/-1;font-size:12px;line-height:1.5"><input type="checkbox" required name="consent"> I agree to the <a href="/terms-of-service/" target="_blank" rel="noopener">terms</a> and <a href="/refund-policy/" target="_blank" rel="noopener">refund policy</a>, and to LawBull storing these details to deliver this order.</label>
     <button class="btn-primary" type="submit" ${methods.length?'':'disabled'}>Place order</button>
@@ -2853,6 +2933,15 @@ async function ckInit(){
   await lbLoadCatalog();
   if(!document.body.contains(root)) return;
   const c=lbCatalogItem(s.id);
+  const draftContext=lbDraftCheckoutContext(s.id);
+  const draftingService=s.route==='/drafting';
+  if(draftingService && (!LB_CATALOG || !c || !c.online_checkout || !(LB_CATALOG.payment_methods||[]).some(m=>LB_PAY_LABEL[m]))){
+    // Do not conceal a missing production ERP schema behind an enquiry-success screen.
+    root.innerHTML=`<div class="sec-head"><h1>${esc(s.name)}</h1><p role="status">LawBull online checkout is not available for this drafting option. No payment or order has been created.</p><p class="hint">Your document choice is preserved for this browser session. Payment is offered only after ERP ordering and an approved payment method are active. You can retry payment availability or explicitly request a quotation instead.</p><button class="btn-primary" type="button" id="retry-draft-checkout">Retry checkout</button>${draftContext?'<button class="btn-ghost btn-sm" type="button" id="draft-quote-fallback">Request a quote instead</button>':''}<a class="btn-ghost btn-sm" href="#/drafting">View drafting services</a><div id="draft-quote-status" role="status" aria-live="polite"></div></div>`;
+    root.querySelector('#retry-draft-checkout').onclick=()=>{lbCatalogPromise=null;LB_CATALOG=null;root.innerHTML='<p role="status">Checking checkout availability…</p>';void ckInit();};
+    if(draftContext)root.querySelector('#draft-quote-fallback').onclick=()=>lbDraftQuoteFallback(s.id);
+    return;
+  }
   if(!LB_CATALOG || (c && c.online_checkout && !(LB_CATALOG.payment_methods||[]).some(m=>LB_PAY_LABEL[m]))){
     root.innerHTML=`<div class="sec-head"><h1>${esc(s.name)}</h1><p role="status">Checkout is temporarily unavailable. No order has been placed.</p><button class="btn-primary" type="button">Retry checkout</button></div>`;
     root.querySelector('button').onclick=()=>{lbCatalogPromise=null;LB_CATALOG=null;root.innerHTML='<p role="status">Checking availability…</p>';void ckInit();};
@@ -2870,6 +2959,13 @@ async function ckInit(){
   }
   root.innerHTML=ckOrderHtml(s,c);
   const form=document.getElementById('ckorder');
+  if(draftContext){
+    const f=form.elements;
+    if(f.namedItem('name'))f.namedItem('name').value=draftContext.name||'';
+    if(f.namedItem('phone'))f.namedItem('phone').value=draftContext.phone||'';
+    if(f.namedItem('email'))f.namedItem('email').value=draftContext.email||'';
+    if(f.namedItem('notes'))f.namedItem('notes').value=draftContext.brief||'';
+  }
   const qty=form.querySelector('[name=quantity]');
   const recalc=()=>{const q=Math.max(1,Math.min(50,parseInt(qty.value,10)||1)),fee=Number(c.price)*q,gst=Math.round(fee*Number(c.gst_rate||0))/100;
     document.getElementById('ck-fee').textContent=lbMoney(fee);const g=document.getElementById('ck-gst');if(g)g.textContent=lbMoney(gst);document.getElementById('ck-total').textContent=lbMoney(fee+gst);};
