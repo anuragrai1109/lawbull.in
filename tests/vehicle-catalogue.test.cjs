@@ -46,7 +46,7 @@ test('Vehicle services stay on LawBull and use the existing request flow', () =>
 test('Lookup-first layout keeps all services below the request form', () => {
   assert.ok(html.indexOf('id="request"') < html.indexOf('id="vehicle-services"'));
   assert.ok(html.indexOf('id="lookup"') < html.indexOf('id="vehicle-services"'));
-  assert.match(html, /class="hero-layout"/);
+  assert.match(html, /class="wrap hero-layout"/);
   assert.match(html, /href="#request"/);
   assert.match(html, /class="journey-section"/);
   assert.match(html, /class="faq-section"/);
