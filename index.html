@@ -1251,8 +1251,8 @@ WF.tax = {
 /* ---------------- eGOV ---------------- */
 const EGOV_REGIONS = ["Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chhattisgarh","Goa","Gujarat","Haryana","Himachal Pradesh","Jharkhand","Karnataka","Kerala","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal","Andaman and Nicobar Islands","Chandigarh","Dadra and Nagar Haveli and Daman and Diu","Delhi (NCT)","Jammu and Kashmir","Ladakh","Lakshadweep","Puducherry"];
 function egItem(id,name,desc,docs,flow,extra){return {id:id,group:"Services",name:name,desc:desc,
-  fields:[["name","Your name",T],["phone","Mobile number",T],["state","State / union territory",EGOV_REGIONS],["district_o","District / city (optional)",T]].concat(extra||[]).concat([["note_o","Additional details (do not include Aadhaar / PAN numbers)",A]]),
-  html:v=>`<div class="plan"><h4>${esc(name)} — request summary</h4><p class="hint">For ${esc(v.name||'you')} &middot; ${esc(v.state||'')}</p><div class="plancols"><div><h5>Keep ready</h5><ul>${docs.map(d=>`<li>${d}</li>`).join('')}</ul></div><div><h5>What happens next</h5><ol>${flow.map(d=>`<li>${d}</li>`).join('')}</ol></div></div></div>`};}
+  fields:[["state","State / union territory",EGOV_REGIONS],["district_o","District / city (optional)",T]].concat(extra||[]).concat([["note_o","Additional details (do not include Aadhaar / PAN numbers)",A]]),
+  html:v=>`<div class="plan"><h4>${esc(name)} — request summary</h4><p class="hint">Location: ${esc(v.state||'Not selected')}${v.district_o?' · '+esc(v.district_o):''}</p><div class="plancols"><div><h5>Keep ready</h5><ul>${docs.map(d=>`<li>${d}</li>`).join('')}</ul></div><div><h5>What happens next</h5><ol>${flow.map(d=>`<li>${d}</li>`).join('')}</ol></div></div></div>`};}
 WF.egov = {
  title:"Start an eGov service request", sub:"Choose the service and your state or union territory. LawBull confirms availability, documents, professional fees and lawful submission options before work starts.",
  groups:["Services"],methods:null,addons:null,
@@ -1329,6 +1329,10 @@ window.wzSubmit = async function(){
   if(email&&!lbIsEmail(email)){say('Check the email address.',true);return;}
   if(!(g('wzc-consent')&&g('wzc-consent').checked)){say('Please tick the box so we can store your details and respond.',true);return;}
   const c=WF[WZ.seg],it=wzItem();
+  if(WZ.seg==='egov' && !EGOV_REGIONS.includes(WZ.v.state)){
+    say('Select a valid Indian state or union territory before submitting.',true);
+    return;
+  }
   const m=c.methods&&WZ.method?c.methods.find(x=>x[0]===WZ.method):null;
   const adds=c.addons?c.addons.filter(a=>WZ.add[a[0]]).map(a=>a[1]):[];
   // Contact details stay in named keys; the matter details go into one text field so CRM
@@ -1336,6 +1340,7 @@ window.wzSubmit = async function(){
   const payload={'Full name':name.slice(0,200),'Mobile number':phone,'Service':it.name.slice(0,200),
     'Details':it.fields.map(f=>f[1]+': '+(WZ.v[f[0]]||'—')).join('\n').slice(0,6000),
     'Service code':it.id,
+    ...(WZ.seg==='egov'?{'Jurisdiction':WZ.v.state}:{}),
     'Service request consent':'yes','Service consent timestamp':new Date().toISOString(),
     'Consent text version':'service-enquiry-v1-2026-12-09'};
   if(email) payload['Email address']=email.slice(0,200);
@@ -1352,9 +1357,13 @@ window.wzSubmit = async function(){
   try{
     const {error}=await lbSupabase.from('enquiries').insert({user_id:lbAuthSession?.user?.id||null,form_type:('wizard_'+WZ.seg).slice(0,80),payload,session_id:sessionId});
     if(error) throw error;
-    await recordWebsiteEvent('form_submit','wizard_'+WZ.seg);
-    if(window.lbGaEvent) window.lbGaEvent('generate_lead',{form_id:('wizard_'+WZ.seg).slice(0,80),service_area:String(WZ.seg).slice(0,80)});
+    // Successful DB insertion is authoritative. Optional analytics cannot turn
+    // a saved request into a false failure (which encourages duplicate submissions).
     WZ.sentTo=phone;WZ.done=true;wzRender();
+    try{await recordWebsiteEvent('form_submit','wizard_'+WZ.seg);}
+    catch(analyticsError){console.warn('LawBull wizard analytics unavailable');}
+    try{if(window.lbGaEvent) window.lbGaEvent('generate_lead',{form_id:('wizard_'+WZ.seg).slice(0,80),service_area:String(WZ.seg).slice(0,80)});}
+    catch(analyticsError){console.warn('LawBull lead analytics unavailable');}
   }catch(error){
     console.error('LawBull wizard request failed:',error&&error.message);
     say('We could not send your request. Please try again, or message us on WhatsApp at +91 91516 70445.',true);
