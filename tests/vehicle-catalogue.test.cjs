@@ -27,3 +27,18 @@ test('Lookup is only advertised for challan choices', () => {
   assert.equal((html.match(/data-lookup="false"/g)||[]).length,16);
   assert.match(js,/find\('#lookup'\)\.hidden = !selection\.lookup/);
 });
+
+test('Vehicle services stay on LawBull and use the existing request flow', () => {
+  const site = readFileSync('index.html', 'utf8');
+  const guide = readFileSync('services/vehicle-challan-assistance/index.html', 'utf8');
+  assert.match(site, /href="\/challan\/\?service=\$\{encodeURIComponent\(serviceCode\)\}"/);
+  for (const code of ['contest','veh-rc-transfer','veh-insurance','veh-consult']) {
+    assert.ok(site.includes('href="/challan/?service=' + code + '"'), code);
+  }
+  assert.match(site, /href="\/challan\/\?service=\$\{sid\}"/);
+  assert.doesNotMatch(guide, /href="https:\/\/wa\.me\//);
+  assert.doesNotMatch(guide, /href="\/#\/checkout\/egov-challan"/);
+  assert.match(guide, /href="\/challan\/\?service=pay"/);
+  assert.match(html, /src="\/assets\/vendor\/supabase-js-2\.120\.0\.js"/);
+  assert.doesNotMatch(html, /cdn\.jsdelivr\.net/);
+});
