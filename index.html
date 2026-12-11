@@ -1378,6 +1378,34 @@ function lbDraftCheckoutCode(method, item){
   if(method==='review')return 'draft-review';
   return 'draft-instant';
 }
+async function lbDraftQuoteFallback(code){
+  const ctx=lbDraftCheckoutContext(code);
+  const msg=document.getElementById('draft-quote-status');
+  const btn=document.getElementById('draft-quote-fallback');
+  if(!msg||!btn||!ctx)return;
+  btn.disabled=true;
+  msg.textContent='Sending your quotation request to LawBull…';
+  try{
+    const {error}=await lbSupabase.from('enquiries').insert({
+      user_id:lbAuthSession?.user?.id||null,
+      form_type:'wizard_drafting',
+      payload:{
+        'Full name':ctx.name,'Mobile number':ctx.phone,'Email address':ctx.email||'',
+        'Service':ctx.document_name,'Service code':ctx.document_code,
+        'Drafting method':ctx.method,'Details':ctx.brief,
+        'Quote request':'Customer explicitly requested a quotation because online checkout was unavailable',
+        'Service request consent':'yes','Service consent timestamp':new Date().toISOString()
+      },
+      session_id:crypto.randomUUID()
+    });
+    if(error)throw error;
+    msg.textContent='Your quotation request was received. No order or payment has been created. LawBull will confirm the scope and fees.';
+    btn.hidden=true;
+  }catch(e){
+    msg.textContent='Could not confirm the quotation request. No payment was taken. Please contact LawBull support before retrying to avoid duplicate requests.';
+    btn.disabled=false;
+  }
+}
 function lbDraftCheckoutContext(code){
   if(!['draft-instant','draft-lawyer','draft-review'].includes(code))return null;
   try{
@@ -2909,8 +2937,9 @@ async function ckInit(){
   const draftingService=s.route==='/drafting';
   if(draftingService && (!LB_CATALOG || !c || !c.online_checkout || !(LB_CATALOG.payment_methods||[]).some(m=>LB_PAY_LABEL[m]))){
     // Do not conceal a missing production ERP schema behind an enquiry-success screen.
-    root.innerHTML=`<div class="sec-head"><h1>${esc(s.name)}</h1><p role="status">LawBull online checkout is not available for this drafting option. No payment or order has been created.</p><p class="hint">Your document choice is preserved for this browser session. Payment will be offered only after the ERP service catalogue, secure ordering and approved payment method are active.</p><button class="btn-primary" type="button" id="retry-draft-checkout">Retry checkout</button><a class="btn-ghost btn-sm" href="#/drafting">View drafting services</a></div>`;
+    root.innerHTML=`<div class="sec-head"><h1>${esc(s.name)}</h1><p role="status">LawBull online checkout is not available for this drafting option. No payment or order has been created.</p><p class="hint">Your document choice is preserved for this browser session. Payment is offered only after ERP ordering and an approved payment method are active. You can retry payment availability or explicitly request a quotation instead.</p><button class="btn-primary" type="button" id="retry-draft-checkout">Retry checkout</button>${draftContext?'<button class="btn-ghost btn-sm" type="button" id="draft-quote-fallback">Request a quote instead</button>':''}<a class="btn-ghost btn-sm" href="#/drafting">View drafting services</a><div id="draft-quote-status" role="status" aria-live="polite"></div></div>`;
     root.querySelector('#retry-draft-checkout').onclick=()=>{lbCatalogPromise=null;LB_CATALOG=null;root.innerHTML='<p role="status">Checking checkout availability…</p>';void ckInit();};
+    if(draftContext)root.querySelector('#draft-quote-fallback').onclick=()=>lbDraftQuoteFallback(s.id);
     return;
   }
   if(!LB_CATALOG || (c && c.online_checkout && !(LB_CATALOG.payment_methods||[]).some(m=>LB_PAY_LABEL[m]))){
