@@ -35,6 +35,7 @@ jobs:
           node --check challan/challan.js
           node --check challan/import.js
           node --test tests/vehicle-catalogue.test.cjs
+          node --test tests/egov-catalogue.test.cjs
 
       - name: Validate repository JSON configuration
         run: node -e "for (const file of ['vercel.json', '.vscode/extensions.json']) JSON.parse(require('node:fs').readFileSync(file, 'utf8'));"
