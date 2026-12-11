@@ -42,3 +42,15 @@ test('Vehicle services stay on LawBull and use the existing request flow', () =>
   assert.match(html, /src="\/assets\/vendor\/supabase-js-2\.120\.0\.js"/);
   assert.doesNotMatch(html, /cdn\.jsdelivr\.net/);
 });
+
+test('Lookup-first layout keeps all services below the request form', () => {
+  assert.ok(html.indexOf('id="request"') < html.indexOf('id="vehicle-services"'));
+  assert.ok(html.indexOf('id="lookup"') < html.indexOf('id="vehicle-services"'));
+  assert.match(html, /class="hero-layout"/);
+  assert.match(html, /href="#request"/);
+  assert.match(html, /class="journey-section"/);
+  assert.match(html, /class="faq-section"/);
+  assert.match(html, /class="mobile-action"/);
+  assert.match(html, /src="\/assets\/illustrations\/government\.svg"/);
+  assert.doesNotMatch(html, /youtube\.com|<video.*autoplay/i);
+});
