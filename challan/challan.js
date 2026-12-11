@@ -17,6 +17,18 @@ let imported = [];
 let reading = false;
 let pending;
 
+const lookupButton = find('#lookup');
+const lookupStatus = find('#lookup-status');
+const lookupResults = find('#lookup-results');
+const lookupSignIn = find('#lookup-signin');
+let lookupVersion = 0;
+
+const incomingPlate = new URLSearchParams(location.hash.slice(1)).get('vehicle');
+if (registrationPattern.test(incomingPlate || '')) {
+  find('#plate').value = incomingPlate;
+  history.replaceState(null, '', location.pathname + location.search);
+}
+
 const preferredService = new URLSearchParams(location.search).get('service');
 if ([...find('#service').options].some(option => option.value === preferredService)) {
   find('#service').value = preferredService;
@@ -38,6 +50,7 @@ function showError(message) {
 
 function setMode(nextMode) {
   mode = nextMode;
+  clearLookup();
   find('#single-field').hidden = mode !== 'single';
   find('#fleet-fields').hidden = mode !== 'fleet';
   intake.querySelectorAll('[data-mode]').forEach(button => {
@@ -51,6 +64,7 @@ intake.querySelectorAll('[data-mode]').forEach(button => {
 });
 
 upload.addEventListener('change', async () => {
+  clearLookup();
   imported = [];
   showError('');
   const file = upload.files[0];
@@ -95,6 +109,14 @@ intake.addEventListener('submit', event => {
     showError(selected.length ? 'Select up to 100 registrations per request.' : 'No registration matches the selected state.');
     return;
   }
+  if (event.submitter === lookupButton) {
+    if (selected.length > 10) {
+      showError('Check up to 10 registrations at a time, or send the full list as a request.');
+      return;
+    }
+    void checkChallans(selected);
+    return;
+  }
   const service = find('#service').selectedOptions[0].textContent;
   const summary = {
     'Request type': mode === 'fleet' ? 'Fleet' : 'Single vehicle',
@@ -117,6 +139,86 @@ intake.addEventListener('submit', event => {
   signIn.hidden = true;
   showStep(1);
 });
+
+function clearLookup() {
+  lookupVersion++;
+  lookupButton.disabled = false;
+  lookupResults.hidden = true;
+  lookupResults.replaceChildren();
+  lookupStatus.textContent = '';
+  lookupSignIn.hidden = true;
+}
+
+for (const selector of ['#plate', '#plates', '#region', '#permission']) {
+  find(selector).addEventListener('input', clearLookup);
+}
+
+function displayResults(results) {
+  const format = new Intl.NumberFormat('en-IN', {style:'currency',currency:'INR'});
+  const view = document.createDocumentFragment();
+  for (const result of results) {
+    const card = document.createElement('article');
+    card.className = 'vehicle-list';
+    const title = document.createElement('h3');
+    title.textContent = result.registration;
+    card.append(title);
+    if (!result.available || !result.records.length) {
+      const notice = document.createElement('p');
+      notice.textContent = result.available ? 'No challans returned by the source.' : 'Lookup unavailable for this registration.';
+      card.append(notice);
+    } else {
+      const list = document.createElement('ul');
+      for (const record of result.records) {
+        const item = document.createElement('li');
+        item.textContent = [record.number, record.offence, record.date, record.status,
+          record.amount === null ? 'Amount unavailable' : format.format(record.amount)].filter(Boolean).join(' · ');
+        list.append(item);
+      }
+      card.append(list);
+    }
+    view.append(card);
+  }
+  lookupResults.replaceChildren(view);
+  lookupResults.hidden = false;
+}
+
+async function checkChallans(registrations) {
+  clearLookup();
+  const version = lookupVersion;
+  lookupButton.disabled = true;
+  lookupStatus.textContent = 'Checking challans…';
+  try {
+    if (!client) throw new Error('Account service unavailable');
+    const {data, error: sessionError} = await client.auth.getSession();
+    if (version !== lookupVersion) return;
+    if (sessionError) throw sessionError;
+    const token = data.session?.access_token;
+    if (!token) {
+      lookupSignIn.hidden = false;
+      lookupStatus.textContent = 'Sign in to LawBull, then return to this tab and check again.';
+      return;
+    }
+    const response = await fetch('/api/challan-lookup', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json', Authorization:'Bearer ' + token},
+      body: JSON.stringify({registrations, authorised:true}),
+      signal: AbortSignal.timeout(18000)
+    });
+    const dataResult = await response.json();
+    if (version !== lookupVersion) return;
+    if (!response.ok) {
+      lookupSignIn.hidden = response.status !== 401;
+      lookupStatus.textContent = dataResult.error || 'Lookup unavailable. Try again or request assistance.';
+      return;
+    }
+    displayResults(dataResult.results);
+    lookupStatus.textContent = '';
+  } catch {
+    if (version === lookupVersion) lookupStatus.textContent = 'Live lookup is unavailable. Try again or request LawBull assistance.';
+  } finally {
+    if (version === lookupVersion) lookupButton.disabled = false;
+  }
+}
 
 review.addEventListener('submit', async event => {
   event.preventDefault();

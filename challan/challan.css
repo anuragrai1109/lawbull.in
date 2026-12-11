@@ -50,14 +50,15 @@ textarea { min-height:90px; resize:vertical }
 .checks input { margin-top:4px; accent-color:var(--blue) }
 .btn { display:inline-flex; align-items:center; justify-content:center; padding:10px 14px; border:1px solid var(--line); border-radius:9px; background:white; text-decoration:none; color:var(--ink); font-weight:700; font-size:13px }
 .btn.primary { background:var(--blue); border-color:var(--blue); color:white }
-.notice,.error,.status,.source { font-size:13px }
+.notice,.error,.status { font-size:13px }
 .notice { padding:10px 13px; border-radius:9px; background:#fff5dc; color:#624105 }
 .error { color:#9d2535; font-weight:700 }
 .status:empty { display:none }
-.source { padding:11px 0; border-top:1px solid var(--line); justify-content:space-between }
 .summary { display:grid; grid-template-columns:1fr 2fr; gap:8px 12px }
 .summary dt { font-weight:700 }
 .summary dd { margin:0; overflow-wrap:anywhere }
+.vehicle-list h3 { margin:0 }
+.vehicle-list ul { margin:7px 0; padding-left:20px }
 .vehicle-list { max-height:150px; overflow:auto; padding:8px 12px; border:1px solid var(--line); border-radius:9px; overflow-wrap:anywhere }
 @media(max-width:760px) {
   .wrap { width:calc(100% - 26px) }

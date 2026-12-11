@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vehicle &amp; Fleet Challan Assistance | LawBull</title>
-<meta name="description" content="Find official traffic challan lookup links and request LawBull assistance for one vehicle or a fleet.">
+<meta name="description" content="Check traffic challans and request LawBull assistance for one vehicle or a fleet.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://www.lawbull.in/challan/">
 <link rel="icon" href="/favicon.ico">
@@ -22,7 +22,7 @@
 <div class="hero"><div class="wrap">
   <div class="eyebrow">Vehicle &amp; Challan Centre</div>
   <h1>Challan assistance for one vehicle or a fleet.</h1>
-  <p>Verify challans with the issuing authority, then request LawBull help with payment, a court matter, a notice or a registration restriction.</p>
+  <p>Check challans on LawBull, then request help with payment, a court matter, a notice or a registration restriction.</p>
 </div></div>
 <main class="wrap">
   <nav class="steps" aria-label="Service steps">
@@ -58,17 +58,23 @@
               <option value="contest">Contest a challan</option><option value="notice">Reply to a traffic notice</option>
             </select>
           </label>
-          <label>Challan references <small>(optional)</small><input id="references" maxlength="300" placeholder="References from the official source" autocomplete="off"></label>
+          <label>Challan references <small>(optional)</small><input id="references" maxlength="300" placeholder="Known challan references" autocomplete="off"></label>
         </div>
         <label class="checks"><input id="permission" type="checkbox" required>I own these vehicles or have permission to request assistance for them.</label>
         <p class="error" role="alert" id="intake-error" hidden></p>
-        <button class="btn primary" type="submit">Review request →</button>
+        <div class="actions">
+          <button class="btn primary" type="submit" id="lookup">Check challans</button>
+          <button class="btn" type="submit">Review request →</button>
+          <a class="btn" id="lookup-signin" href="/#/login" target="_blank" rel="noopener noreferrer" hidden>Sign in ↗</a>
+        </div>
+        <p class="status" id="lookup-status" role="status"></p>
+        <section class="stack" id="lookup-results" aria-label="Challan results" hidden></section>
       </form>
       <form id="review" class="stack" hidden>
         <h2 tabindex="-1">Review your request</h2>
         <dl class="summary" id="summary"></dl>
         <div id="vehicle-list" class="vehicle-list"></div>
-        <div class="notice">LawBull will confirm the available next steps and any quote. Use the official source for the current fine or authority receipt.</div>
+        <div class="notice">LawBull will confirm the available next steps and any quote. If a fine or receipt is unavailable, include the known challan reference for review.</div>
         <div class="fields">
           <label>Full name<input id="name" required maxlength="120" autocomplete="name"></label>
           <label>Mobile number<input id="mobile" type="tel" required maxlength="24" autocomplete="tel"></label>
@@ -86,12 +92,7 @@
       </section>
     </section>
     <aside class="panel stack">
-      <div><h2>Official checks</h2><p class="muted">Live challan records, amounts and payment receipts are available through the issuing authority. LawBull assistance starts with a request for review.</p></div>
-      <div>
-        <div class="source row"><strong>Traffic e-Challan</strong><a href="https://echallan.parivahan.nic.in/challan/challan-services" target="_blank" rel="noopener noreferrer">Parivahan ↗</a></div>
-        <div class="source row"><strong>Court-linked challans</strong><a href="https://vcourts.gov.in/virtualcourt/" target="_blank" rel="noopener noreferrer">Virtual Courts ↗</a></div>
-        <div class="source row"><strong>Vehicle registration</strong><a href="https://vahan.parivahan.gov.in/vahanservice/vahan/" target="_blank" rel="noopener noreferrer">VAHAN ↗</a></div>
-      </div>
+      <div><h2>Check and follow up</h2><p class="muted">Look up to 10 registrations at a time. Review the reported challan reference, offence, amount and status here, or send a request for a fleet of up to 100 vehicles.</p></div>
       <a href="/services/vehicle-challan-assistance/">Read the challan assistance guide →</a>
     </aside>
   </div>
