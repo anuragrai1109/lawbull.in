@@ -1495,7 +1495,7 @@ function trackerFor(id,method){
 function wzRender(){
   const el=document.getElementById('wz');if(!el||!WZ.seg)return;
   const c=WF[WZ.seg];const seq=wzSteps(c);
-  const bar=`<ol class="wzbar">${seq.map((s,i)=>`<li class="${s===WZ.step?'on':''} ${seq.indexOf(WZ.step)>i?'past':''}"><b>${i+1}</b>${STEPN[s-1]}</li>`).join('')}</ol>`;
+  const bar=`<ol class="wzbar">${seq.map((s,i)=>`<li class="${s===WZ.step?'on':''} ${seq.indexOf(WZ.step)>i?'past':''}"><b>${i+1}</b>${WZ.seg==='drafting' && s===5?'Checkout':STEPN[s-1]}</li>`).join('')}</ol>`;
   let body='';
   if(WZ.step===1){
     body=c.groups.map(g=>{const its=c.items.filter(i=>i.group===g);if(!its.length)return'';
