@@ -30,8 +30,8 @@ test('Brief stays on LawBull, is time-limited, and is not added to URL',()=>{
   assert.match(draftLogic,/sessionStorage\.setItem\(LB_DRAFT_CHECKOUT_KEY/);
   assert.match(draftLogic,/Date\.now\(\)-raw\.created_at>30\*60\*1000/);
   assert.match(draftLogic,/\.slice\(0,2000\)/);
-  assert.match(draftLogic,/encodeURIComponent/===false? /LawBull/: /location\.hash='#\/checkout\/'/);
-  assert.match(draftLogic,/get\('wzc-consent'\)\?\.checked/);
+  assert.doesNotMatch(draftLogic,/encodeURIComponent\(brief\)/);
+  assert.match(draftLogic,/g\('wzc-consent'\)\?\.checked/);
   assert.match(draftLogic,/String\(WZ\.v\.review_brief/);
 });
 test('Checkout retains document description and contact without browser-provided prices',()=>{
