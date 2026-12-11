@@ -7,7 +7,7 @@ Updated 11 Dec 2026. Customer screenshot showed a completed drafting wizard endi
 - Routes standard guided draft to `draft-instant`, professional draft to `draft-lawyer`, and lawyer review to `draft-review`. Professional-only catalogue items cannot become guided drafts.
 - Preserves document code, name, customer contact, selected method, document-specific answers and any optional add-on requests in a browser-session-only record (30-minute expiry). Navigates via `/#/checkout/<service-code>` without sending details or PII in a URL or to any external company.
 - The existing checkout pulls authoritative prices and permitted methods from LawBull ERP, prefills the buyer fields and up to 2,000 characters of draft notes, and submits an actual authenticated order only after customer confirmation. The browser never picks a payable amount.
-- If the ERP catalogue, service permission or payment method is unavailable, the **drafting** checkout shows a truthful unavailable/retry state, NOT a "Request sent" success or a dummy payment page. No provider checkout or external navigation is added.
+- If the ERP catalogue, service permission or payment method is unavailable, the **drafting** checkout shows a truthful unavailable/retry state, NOT a "Request sent" success or a dummy payment page. When checkout is offline, users can optionally click **Request a quote instead**; only that explicit action writes a `wizard_drafting` enquiry, and no order or payment is claimed. No provider checkout or external navigation is added.
 - Existing paid-order, invoice and webhook logic from the ERP source remains unchanged.
 
 ## Production blocker independently verified (read-only)

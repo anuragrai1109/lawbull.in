@@ -55,3 +55,13 @@ test('Other enquiry wizards and original guided drafts are preserved',()=>{
   assert.match(site,/WF\.drafting =/);
   assert.match(site,/function ckRazorpay\(/);
 });
+
+test('Quotation fallback is optional and can only report success after CRM insert',()=>{
+  const func=sourceBetween('async function lbDraftQuoteFallback(', 'function lbDraftCheckoutContext(');
+  assert.match(func,/form_type:'wizard_drafting'/);
+  assert.match(func,/await lbSupabase\.from\('enquiries'\)\.insert/);
+  assert.match(func,/if\(error\)throw error/);
+  assert.match(func,/btn\.hidden=true/);
+  assert.match(site,/Request a quote instead/);
+  assert.match(site,/No payment or order has been created/);
+});
