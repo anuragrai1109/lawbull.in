@@ -19,7 +19,7 @@ test('Service request page supports optional registration and route-safe selecti
   assert.match(html,/data-service="veh-rc-transfer" data-requires-registration="true"/);
   assert.match(js,/serviceIndex\.has\(preferredService\)/);
   assert.match(js,/selectedService\.requiresRegistration/);
-  assert.match(js,/pending\.fields\['Service code'\]/);
+  assert.match(js,/'Service code': serviceSelect\.value/);
   assert.match(html,/href="\/#\/dashboard"/);
 });
 test('Lookup is only advertised for challan choices', () => {
