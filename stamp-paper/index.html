@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Order Stamp Paper Online | LawBull</title>
+<meta name="description" content="Place your stamp paper request on LawBull. Enter first and second party, purpose, state, consideration and additional instructions. Confirm fees before payment.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.lawbull.in/stamp-paper/">
+<meta property="og:title" content="Stamp Paper Order Request | LawBull"><meta property="og:description" content="A guided LawBull stamp paper order request with party details, consideration, state selection and review.">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/stamp-paper/stamp-paper.css">
+<script defer src="/assets/vendor/supabase-js-2.120.0.js"></script>
+<script defer src="/assets/js/lawbull-supabase-config.js"></script>
+<script defer src="/stamp-paper/stamp-paper.js"></script>
+</head>
+<body>
+<a class="skip" href="#order">Skip to stamp-paper request</a>
+<header class="topbar"><div class="wrap topbar-inner"><a class="logo" href="/"><img src="/assets/brand/logo-square.png" alt="" width="38" height="38">LawBull</a><nav aria-label="Main navigation"><a href="/#/egov">All eGov Services</a><a href="/#/dashboard">My Requests</a><a href="/#/consult">Support</a></nav></div></header>
+<section class="hero"><div class="wrap hero-inner">
+  <div class="hero-copy"><span class="eyebrow">LAWBULL · STAMP PAPER DESK</span><h1>Order stamp paper.<br><em>Everything in one place.</em></h1>
+  <p>Submit your parties' details, purpose, state and consideration. LawBull reviews the stamp duty and availability, confirms a quote and manages the next steps with you.</p>
+  <div class="hero-tags"><span>✓ On LawBull</span><span>✓ State-aware review</span><span>✓ Quote before payment</span></div></div>
+  <div class="hero-art"><img src="/assets/illustrations/government.svg" width="180" height="155" alt="" loading="eager"><strong>Stamp paper request</strong><span>Details → Review → LawBull follow-up</span><div class="hero-paper">1st party <b>·</b> 2nd party<br>State <b>·</b> Purpose<br>Consideration <b>·</b> Notes</div></div>
+</div></section>
+<main class="wrap">
+  <div class="intro"><div><span class="kicker">REQUEST · REVIEW · CONFIRM</span><h2 id="order">Start your stamp-paper request</h2><p>Complete the details below. Nothing is charged at this stage, and no stamp paper is issued until the required verification, approved fulfilment and payment steps are complete.</p></div><a class="back" href="/#/egov">Browse other eGov services</a></div>
+  <ol class="stepbar" aria-label="Stamp paper order request stages"><li class="active" data-step="entry"><b>1</b> Details</li><li data-step="review"><b>2</b> Review</li><li data-step="complete"><b>3</b> Request received</li></ol>
+  <div class="content-grid">
+    <div class="card main-card">
+      <form id="stamp-form" novalidate>
+        <section aria-labelledby="stamp-parties-heading"><div class="section-head"><span class="section-icon">01</span><div><h3 id="stamp-parties-heading">Parties and purpose</h3><p>Enter the names as they should appear in the document.</p></div></div>
+          <div class="fields two"><label>First party name <span>*</span><input name="first_party" autocomplete="off" required maxlength="180" placeholder="Full legal name of first party"></label>
+          <label>Second party name <span>*</span><input name="second_party" autocomplete="off" required maxlength="180" placeholder="Full legal name of second party"></label></div>
+          <div class="fields"><label>Purpose of stamp paper <span>*</span><textarea name="purpose" required maxlength="800" rows="3" placeholder="For example, rent agreement, affidavit, sale agreement, indemnity bond…"></textarea></label></div>
+        </section>
+        <section aria-labelledby="stamp-state-heading"><div class="section-head"><span class="section-icon">02</span><div><h3 id="stamp-state-heading">State and consideration</h3><p>The appropriate stamp duty depends on the jurisdiction and instrument.</p></div></div>
+          <div class="fields two"><label>State / union territory <span>*</span><select name="state" required><option value="">Select state or UT</option><option value="Andhra Pradesh">Andhra Pradesh</option>
+<option value="Arunachal Pradesh">Arunachal Pradesh</option>
+<option value="Assam">Assam</option>
+<option value="Bihar">Bihar</option>
+<option value="Chhattisgarh">Chhattisgarh</option>
+<option value="Goa">Goa</option>
+<option value="Gujarat">Gujarat</option>
+<option value="Haryana">Haryana</option>
+<option value="Himachal Pradesh">Himachal Pradesh</option>
+<option value="Jharkhand">Jharkhand</option>
+<option value="Karnataka">Karnataka</option>
+<option value="Kerala">Kerala</option>
+<option value="Madhya Pradesh">Madhya Pradesh</option>
+<option value="Maharashtra">Maharashtra</option>
+<option value="Manipur">Manipur</option>
+<option value="Meghalaya">Meghalaya</option>
+<option value="Mizoram">Mizoram</option>
+<option value="Nagaland">Nagaland</option>
+<option value="Odisha">Odisha</option>
+<option value="Punjab">Punjab</option>
+<option value="Rajasthan">Rajasthan</option>
+<option value="Sikkim">Sikkim</option>
+<option value="Tamil Nadu">Tamil Nadu</option>
+<option value="Telangana">Telangana</option>
+<option value="Tripura">Tripura</option>
+<option value="Uttar Pradesh">Uttar Pradesh</option>
+<option value="Uttarakhand">Uttarakhand</option>
+<option value="West Bengal">West Bengal</option>
+<option value="Andaman and Nicobar Islands">Andaman and Nicobar Islands</option>
+<option value="Chandigarh">Chandigarh</option>
+<option value="Dadra and Nagar Haveli and Daman and Diu">Dadra and Nagar Haveli and Daman and Diu</option>
+<option value="Delhi (NCT)">Delhi (NCT)</option>
+<option value="Jammu and Kashmir">Jammu and Kashmir</option>
+<option value="Ladakh">Ladakh</option>
+<option value="Lakshadweep">Lakshadweep</option>
+<option value="Puducherry">Puducherry</option></select></label>
+          <label>Consideration amount (₹) <span>*</span><input name="consideration" type="number" min="0" max="999999999999" step="0.01" inputmode="decimal" required placeholder="Enter 0 if no consideration"></label></div>
+          <p class="field-hint">Consideration is the amount involved in the underlying transaction. It is <strong>not</strong> the stamp duty or LawBull service fee.</p>
+          <div class="fields two"><label>Document category (optional)<select name="document_type"><option value="">Select category</option><option>Rent / lease agreement</option><option>Affidavit</option><option>Sale / purchase agreement</option><option>Loan / indemnity bond</option><option>Power of attorney</option><option>Service / employment agreement</option><option>Other agreement</option></select></label>
+          <label>Preferred stamp value (optional) <input name="stamp_value" type="number" min="0" max="999999999999" step="0.01" inputmode="decimal" placeholder="Only if known"></label></div>
+        </section>
+        <section aria-labelledby="stamp-contact-heading"><div class="section-head"><span class="section-icon">03</span><div><h3 id="stamp-contact-heading">Contact and instructions</h3><p>LawBull uses these details to review and follow up on your request.</p></div></div>
+          <div class="fields"><label>Comments / any other details<textarea name="comments" maxlength="1500" rows="3" placeholder="Document requirements, district or city, urgency or special instructions (optional)"></textarea></label></div>
+          <div class="fields two"><label>Contact name <span>*</span><input name="contact_name" autocomplete="name" maxlength="180" required placeholder="Your name"></label><label>Mobile number <span>*</span><input name="mobile" type="tel" inputmode="tel" autocomplete="tel" maxlength="18" required placeholder="10-digit Indian mobile number"></label></div>
+          <div class="fields"><label>Email (optional)<input name="email" type="email" autocomplete="email" maxlength="200" placeholder="you@example.com"></label></div>
+          <label class="consent"><input name="consent" type="checkbox" required> <span>I agree to LawBull storing these details to respond to this stamp-paper request, as described in the <a href="/privacy-policy/">Privacy Policy</a>.</span></label>
+        </section>
+        <div id="form-error" class="error" role="alert" hidden></div>
+        <button class="btn primary" type="submit">Review stamp-paper request →</button>
+      </form>
+      <section id="review" aria-labelledby="review-title" hidden>
+        <span class="kicker">STEP 02 · VERIFY YOUR DETAILS</span><h3 id="review-title" tabindex="-1">Review your request</h3><p class="muted">Check spellings carefully. LawBull will confirm eligibility, charges and availability before accepting payment.</p>
+        <dl id="review-list" class="review-grid"></dl>
+        <p class="review-notice">Submitting creates a <strong>pending order request</strong>, not a paid order or issued e-stamp certificate.</p>
+        <div class="review-actions"><button type="button" id="edit" class="btn secondary">← Edit details</button><button type="button" id="confirm" class="btn primary">Submit request to LawBull →</button></div>
+        <p id="submit-message" role="status" aria-live="polite"></p>
+      </section>
+      <section id="complete" tabindex="-1" aria-labelledby="complete-title" hidden>
+        <div class="checkmark">✓</div><span class="kicker">REQUEST SAVED ON LAWBULL</span>
+        <h3 id="complete-title">Stamp-paper request received</h3>
+        <p>LawBull will review the state-specific stamp duty, document requirements and availability before confirming a quotation and any payment.</p>
+        <p class="reference">Your request reference: <strong id="request-reference"></strong></p>
+        <div class="review-actions"><a class="btn primary" href="/#/dashboard">My LawBull requests</a><a class="btn secondary" href="/stamp-paper/">New request</a></div>
+      </section>
+    </div>
+    <aside class="side"><div class="card explainer"><span class="kicker">HOW IT WORKS</span><h3>LawBull handles the process</h3>
+    <ol><li><b>Share details</b><p>Provide the parties, purpose, state and consideration.</p></li><li><b>Review &amp; quotation</b><p>LawBull checks the appropriate instrument, stamp duty and availability.</p></li><li><b>Payment &amp; fulfilment</b><p>Proceed only after confirmation. Any verified certificate and status is shared through LawBull.</p></li></ol></div>
+    <div class="card note"><strong>Important</strong><p>Some states and document types use different stamping procedures. This form does not itself buy stamp duty, issue a certificate or complete registration. LawBull will inform you if a lawful identity-verification or in-person step is mandatory.</p></div></aside>
+  </div>
+  <section class="faq"><h2>Stamp-paper questions</h2><details><summary>Is consideration the same as the stamp amount?</summary><p>No. Consideration describes the value of the transaction. Stamp duty depends on the document category, location and applicable rules.</p></details><details><summary>Can I place a request for any Indian state?</summary><p>You can send an assistance request for any state or union territory. LawBull confirms whether and how the particular document can be stamped in that jurisdiction.</p></details><details><summary>Does submitting this form pay the stamp duty?</summary><p>No. The request is reviewed first, and LawBull confirms statutory charges, service fees and authorised fulfilment before payment.</p></details></section>
+</main><footer class="footer"><div class="wrap"><b>LawBull</b> · Legal, Tax, Financial &amp; Compliance Services<br><a href="/privacy-policy/">Privacy</a> · <a href="/terms-of-service/">Terms</a> · <a href="/#/consult">Support</a><p>LAWBULL PRIVATE LIMITED. Not a government portal or a law firm. Regulated services involve qualified professionals where required.</p></div></footer>
+</body></html>
