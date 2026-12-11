@@ -681,6 +681,14 @@ html{scroll-padding-top:112px}
 #lb-auth-boot{position:fixed;inset:0;z-index:10001;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(15,23,42,.62);backdrop-filter:blur(5px)}#lb-auth-boot .lb-auth-boot__panel{width:min(100%,420px);padding:26px 24px;border-radius:18px;background:#fff;box-shadow:0 24px 80px rgba(0,0,0,.28);color:#111827;text-align:center}#lb-auth-boot .lb-auth-boot__mark{width:34px;height:34px;margin:0 auto 14px;border:3px solid #dbe5ef;border-top-color:#0b3b66;border-radius:50%;animation:lb-auth-spin .8s linear infinite}@keyframes lb-auth-spin{to{transform:rotate(360deg)}}#lb-auth-boot p{margin:0;color:#475467;font:14px/1.5 Arial,Helvetica,sans-serif}@media(prefers-reduced-motion:reduce){#lb-auth-boot .lb-auth-boot__mark{animation:none;border-top-color:#0b3b66}}
 </style>
 <link rel="stylesheet" href="/assets/css/egov.css">
+<style>
+/* Stamp paper order is a first-class LawBull service in home and eGov. */
+.lcard:has(#t-state){border:2px solid #e5ae50;box-shadow:0 0 0 3px #e5ae501c,0 10px 28px #d58f2114}
+.lcard:has(#t-state) h4{color:#d8a446}
+.stamp-highlight{border:2px solid #f2c36e!important;background:linear-gradient(135deg,#fffaf1,#f9f2df)!important;color:#262332!important}
+.stamp-highlight b{color:#50380b!important}.stamp-recommended{display:block;margin-bottom:8px;font-size:10px;letter-spacing:.08em;font-weight:900;color:#855606}
+.egov-stamp-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.egov-link-cta{color:#fff;text-decoration:underline;text-underline-offset:4px}
+</style>
 </head>
 <body>
 <div id="lb-auth-boot" role="status" aria-live="polite"><div class="lb-auth-boot__panel"><div class="lb-auth-boot__mark" aria-hidden="true"></div><p>Checking your LawBull account…</p></div></div>
@@ -747,7 +755,7 @@ html{scroll-padding-top:112px}
     <div><img src="/assets/brand/logo.png" alt="LawBull" width="150" height="98" loading="lazy" style="width:150px;height:auto;margin-bottom:12px;display:block">
       <p style="font-size:12.5px;max-width:260px">LawBull provides and manages assistance for legal, financial, tax, compliance, eGov and vehicle services. Regulated professional advice and representation are handled by qualified professionals where required.</p></div>
     <div><h3>Company</h3><a href="/about/">About LawBull</a><a href="#/join/vendor">Join as Vendor</a><a href="#/join/franchise">Franchise Partner</a><a href="#/consult">Contact us</a><a href="#/blog">Blog</a><a href="/#/login">Client login</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms-of-service/">Terms of Service</a><a href="/refund-policy/">Refund Policy</a></div>
-    <div><h3>Services</h3><a href="/services/legal-document-drafting/">Legal document drafting</a><a href="/services/legal-notice-drafting/">Legal notice drafting</a><a href="/services/business-registration/">Business registration</a><a href="/services/tax-compliance/">Income tax &amp; GST compliance</a><a href="/services/financial-advisory/">Financial advisory</a><a href="/services/e-stamp-agreement/">E-stamp agreements</a><a href="/services/vehicle-challan-assistance/">Vehicle challan assistance</a><a href="/services/finance-software/">Finance software</a><a href="#/global">LawBull Global</a><a href="#/more">More Services</a></div>
+    <div><h3>Services</h3><a href="/services/legal-document-drafting/">Legal document drafting</a><a href="/services/legal-notice-drafting/">Legal notice drafting</a><a href="/services/business-registration/">Business registration</a><a href="/services/tax-compliance/">Income tax &amp; GST compliance</a><a href="/services/financial-advisory/">Financial advisory</a><a href="/stamp-paper/">Order stamp paper</a><a href="/services/vehicle-challan-assistance/">Vehicle challan assistance</a><a href="/services/finance-software/">Finance software</a><a href="#/global">LawBull Global</a><a href="#/more">More Services</a></div>
     <div><h3>Resources</h3><a href="#/consult">LawBull support</a><a href="#/services">All services</a><a href="#/tools">Calculators &amp; lookups</a><a href="#/registration">Business Registration</a><a href="#/tax">Tax &amp; Compliance</a><a href="#/software">Finance Software</a><a href="#/affidavit">Affidavit &amp; Petition</a><a href="#/egov">eGov Services</a></div>
   </div>
   <div class="fbottom"><span>© 2026 LawBull — Your service provider for legal, tax, compliance, eGov and vehicle assistance. Regulated legal advice or representation is provided by qualified professionals.</span><span>Legal · Finance · Compliance</span></div>
@@ -1287,6 +1295,10 @@ window.wzInit = function(id){
 };
 function wzItem(){const c=WF[WZ.seg];return c.items.find(i=>i.id===WZ.item);}
 window.wzPick = function(id,seg){
+  if(id==='e-stamp' && (WZ.seg==='egov' || seg==='egov')){
+    location.assign('/stamp-paper/');
+    return;
+  }
   if(seg && seg!==WZ.seg){return;}
   const c=WF[WZ.seg];WZ.item=id;const it=wzItem();WZ.v=Object.assign({},it.defaults||{});WZ.method=c.methods?c.methods[0][0]:null;WZ.add={};WZ.done=false;WZ.step=2;wzRender();
   const s=document.getElementById('wz-sec'); if(s&&s.scrollIntoView) s.scrollIntoView({behavior:'smooth'});
@@ -1397,7 +1409,7 @@ function wzRender(){
   let body='';
   if(WZ.step===1){
     body=c.groups.map(g=>{const its=c.items.filter(i=>i.group===g);if(!its.length)return'';
-      return `<h5 class="wzgrp">${g}</h5><div class="wzcards">${its.map(i=>`<button class="wzcard" onclick="wzPick('${i.id}')"><b>${i.name}</b><span>${i.desc}</span></button>`).join('')}</div>`}).join('');
+      return `<h5 class="wzgrp">${g}</h5><div class="wzcards">${its.map(i=>`<button class="wzcard ${i.id==='e-stamp'?'stamp-highlight':''}" onclick="wzPick('${i.id}')">${i.id==='e-stamp'?'<small class="stamp-recommended">STAMP PAPER · ORDER ON LAWBULL</small>':''}<b>${i.name}</b><span>${i.desc}</span></button>`).join('')}</div>`}).join('');
     if(WZ.seg==='egov')body=`<div class="egov-service-search"><label for="egov-service-filter">Find a service</label><input type="search" id="egov-service-filter" placeholder="Search birth, marriage, e-stamp, RTI…" oninput="egovFilter(this.value)" autocomplete="off"><p class="hint">Choose a service, then select your state or union territory. Your request stays on LawBull. Any later authority identity verification is handled through the approved lawful process.</p></div>`+body;
   } else {
     const it=wzItem();
@@ -1704,7 +1716,7 @@ function toolsRow(){
     <input placeholder="Get help with GST registration, a notice, a draft…">
     <button class="sbtn">🔎</button>
     <a class="chip" href="#/registration"><span class="ic">🏢</span>Property Verification</a>
-    <a class="chip" href="#/egov"><span class="ic">🧾</span>eStamp</a>
+    <a class="chip" href="/stamp-paper/"><span class="ic">🧾</span>Stamp Paper Order</a>
   </div>
   `;
 }
@@ -1726,9 +1738,9 @@ function quickCards(){
     <input id="t-file" type="text" placeholder="Document name">
     <button onclick="quickStart('t-file','E-sign document')">Sign Document</button>
     <div class="out" id="t-file-out"></div></div>
-  <div class="lcard" style="--lc:#ff9f1c"><span class="lic">🧾</span><h4>Buy e-Stamp Online</h4><div class="sub">Fast, secure &amp; legally valid</div>
+  <div class="lcard" style="--lc:#ff9f1c"><span class="lic">🧾</span><h4>Order Stamp Paper</h4><div class="sub">Enter party details on LawBull · fees confirmed before payment</div>
     <select id="t-state" aria-label="State for e-stamp paper"><option value="">Select state</option><option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option><option>Bihar</option><option>Chhattisgarh</option><option>Goa</option><option>Gujarat</option><option>Haryana</option><option>Himachal Pradesh</option><option>Jharkhand</option><option>Karnataka</option><option>Kerala</option><option>Madhya Pradesh</option><option>Maharashtra</option><option>Manipur</option><option>Meghalaya</option><option>Mizoram</option><option>Nagaland</option><option>Odisha</option><option>Punjab</option><option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option><option>Telangana</option><option>Tripura</option><option>Uttar Pradesh</option><option>Uttarakhand</option><option>West Bengal</option><option>Andaman and Nicobar Islands</option><option>Chandigarh</option><option>Dadra and Nagar Haveli and Daman and Diu</option><option>Delhi</option><option>Jammu and Kashmir</option><option>Ladakh</option><option>Lakshadweep</option><option>Puducherry</option></select>
-    <button onclick="quickStart('t-state','e-Stamp paper for')">Buy Stamp Paper Now</button>
+    <button onclick="startStampPaperOrder()">Start Stamp Paper Order →</button>
     <div class="out" id="t-state-out"></div></div>
   </div>`;
 }
@@ -1788,7 +1800,7 @@ function home(){
       <a class="svctile" href="/services/tax-compliance/"><span class="badge">Tax</span><h4>Income tax and GST</h4><span class="note">Tax return, GST and compliance support</span></a>
       <a class="svctile" href="/services/financial-advisory/"><span class="badge">Finance</span><h4>Financial advisory</h4><span class="note">Business finance planning and reporting support</span></a>
       <a class="svctile" href="/services/vehicle-challan-assistance/"><span class="badge">Vehicle</span><h4>Traffic e-Challan assistance</h4><span class="note">Challan status, payment records and assistance routes</span></a>
-      <a class="svctile" href="/services/e-stamp-agreement/"><span class="badge">Documents</span><h4>E-stamping and agreements</h4><span class="note">Agreement preparation and e-stamp guidance</span></a>
+      <a class="svctile" href="/stamp-paper/"><span class="badge">Order stamp paper</span><h4>E-stamping and agreements</h4><span class="note">Agreement preparation and e-stamp guidance</span></a>
       <a class="svctile" href="/services/finance-software/"><span class="badge">Software</span><h4>Finance software</h4><span class="note">Invoicing, expenses and business workflows</span></a>
     </div>
   </section>`;
@@ -1804,7 +1816,7 @@ function egovCoverageHtml(){
  return `<section class="egov-intro"><div><span class="egov-eyebrow">ALL-INDIA E-GOV REQUEST DESK</span><h2>Public services, made easier to understand.</h2>
  <p>Choose from ${WF.egov.items.length} guided services. Select your state or union territory and receive a location-specific checklist and assistance review on LawBull.</p>
  <div class="egov-statrow"><span><strong>28</strong> states</span><span><strong>8</strong> union territories</span><span><strong>${WF.egov.items.length}</strong> request types</span></div>
- <a class="btn-primary egov-main-cta" href="#wz-sec">Browse eGov services &rarr;</a></div>
+ <div class="egov-stamp-actions"><a class="btn-primary egov-main-cta" href="/stamp-paper/">🧾 Place Stamp Paper Order &rarr;</a><a class="egov-link-cta" href="#wz-sec">Browse all eGov services</a></div></div>
  <img src="/assets/illustrations/government.svg" width="220" height="220" loading="lazy" alt="">
  <p class="egov-note">LawBull manages your service request and coordinates any permitted government submission on your behalf. Customers stay in their LawBull workspace; official processing, fees and issuance depend on the authority and approved provider.</p></section>`;
 }
@@ -1896,6 +1908,16 @@ function animateCounters(){
     const t = setInterval(()=>{ cur += step; if(cur>=num){cur=num; clearInterval(t);} el.textContent = cur.toLocaleString('en-IN')+suffix; }, 25);
   });
 }
+window.startStampPaperOrder = function(){
+  const input=document.getElementById('t-state'),out=document.getElementById('t-state-out');
+  const state=(input?.value||'').trim();
+  if(!EGOV_REGIONS.includes(state)){
+    if(out){out.textContent='Select your state or union territory first.';out.style.display='block';}
+    input?.focus();
+    return;
+  }
+  location.assign('/stamp-paper/?state='+encodeURIComponent(state));
+};
 window.quickStart = function(inputId, label){
   const el = document.getElementById(inputId), out = document.getElementById(inputId+'-out');
   const val = el ? String(el.value||'').trim() : '';
@@ -2573,6 +2595,7 @@ function render(){
   else if(parts[0]==='dashboard') html = dashboardPage();
   else if(parts[0]==='reset-password') html = resetPasswordPage();
   else if(parts[0]==='advisory') html = advisoryPage();
+  else if(parts[0]==='checkout' && parts[1]==='egov-stamp'){location.replace('/stamp-paper/');return;}
   else if(parts[0]==='checkout') html = checkoutPage(parts[1]);
   else if(parts[0]==='invoice') html = invoicePage(parts[1]);
   else if(parts[0]==='vehicle') html = vehiclePage(parts[1]);
