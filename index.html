@@ -619,6 +619,33 @@ body{background:#f8f8f6 !important;color:#1f2937 !important}
 .fbottom{border-color:#e6e4df !important;color:#667085 !important}
 :focus-visible{outline:2px solid #8a6a43 !important;outline-offset:3px}
 
+
+/* Order-first responsive service marketplace */
+.lb-market{margin:20px 0 40px;padding:clamp(18px,3vw,32px);border:1px solid #594787;border-radius:20px;background:linear-gradient(135deg,#241545,#160d34);color:#fff}
+.lb-market-head{display:flex;gap:20px;justify-content:space-between;align-items:end;flex-wrap:wrap;margin-bottom:18px}
+.lb-market-head h2{font-size:clamp(25px,3vw,36px);line-height:1.13;color:#fff}
+.lb-market-head p{max-width:650px;margin:8px 0;color:#e1d6ff}
+.lb-market-search{width:min(100%,340px);padding:13px 15px;min-height:48px;border-radius:10px;border:1px solid #9384be;color:#fff;background:#150c2e;font:inherit}
+.lb-market-search::placeholder{color:#bfb4da}
+.lb-market-tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px;margin-bottom:8px}
+.lb-market-tabs button{border:1px solid #7b69a5;border-radius:25px;background:transparent;color:#fff;padding:10px 15px;min-height:43px;white-space:nowrap;cursor:pointer;font:600 13px var(--sans)}
+.lb-market-tabs button[aria-pressed=true]{color:#201038;background:#ffd23f;border-color:#ffd23f}
+.lb-market-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.lb-market-card{display:flex;flex-direction:column;gap:10px;padding:19px;border:1px solid #54417d;border-radius:15px;background:#2c1b50;min-width:0}
+.lb-market-card[hidden],.lb-market-empty[hidden]{display:none}
+.lb-market-card h3{font:700 17px/1.3 var(--sans);color:#fff}
+.lb-market-card p{color:#dbd2f0;font-size:13px;line-height:1.5;margin:0;flex:1}
+.lb-market-tag{color:#ffbedf;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.lb-market-card-bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:auto}
+.lb-market-price{color:#ffdf90;font-weight:700;font-size:13px}
+.lb-market-cta{display:inline-flex;align-items:center;justify-content:center;background:#ff2e93;border-radius:9px;padding:12px 14px;color:#fff;font-weight:700;font-size:13px;min-height:44px}
+.lb-market-cta:hover{background:#fa61b3}
+.lb-market-note{font-size:12px!important;color:#c8bce7!important;margin:18px 0 0!important}
+.lb-market-search:focus-visible,.lb-market-cta:focus-visible,.lb-market-tabs button:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+.lb-payment-pending{padding:17px;border:1px solid #9384be;border-radius:12px;background:#291a4d;color:#fff}
+.lb-payment-pending p{color:#e6dafa}
+@media(max-width:960px){.lb-market-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lb-market-search{width:100%}}
+@media(max-width:620px){.lb-market{margin:15px -8px 26px;padding:16px 13px;border-radius:15px}.lb-market-grid{grid-template-columns:1fr}.lb-market-head h2{font-size:25px}.lb-market-search{font-size:16px}.lb-market-card{padding:17px}.hero .actions{display:flex;flex-wrap:wrap}.hero .actions a{min-height:44px;display:inline-flex;align-items:center}}
 </style><style id="nav-v2">
 /* Header v2: compact top row + one-line, horizontally scrollable tab bar */
 html{scroll-padding-top:112px}
@@ -931,7 +958,7 @@ function softwarePage(){
   return `<section style="padding-top:30px"><div class="seg-hero"><div><span class="file-no">LawBull Build</span>
     <h1 style="font-size:clamp(28px,4vw,44px);margin:14px 0 12px;color:var(--hd)">Finance software, built to your business requirement.</h1>
     <p class="lead" style="max-width:500px">Off-the-shelf tools make you change your process. We build the billing, accounting, payroll or compliance tool around yours — with the tax and compliance rules designed in from the start.</p>
-    <div class="actions" style="margin-top:20px"><a class="btn-primary" href="#/software/request">Describe my requirement</a><a class="btn-ghost" href="#/tax">See Tax &amp; Compliance</a></div></div>
+    <div class="actions" style="margin-top:20px"><a class="btn-primary" href="#/checkout">Place an order</a><a class="btn-primary" href="#/software/request">Describe my requirement</a><a class="btn-ghost" href="#/tax">See Tax &amp; Compliance</a></div></div>
     <div class="swhero"><div class="swline"><span>Requirement</span><b>Billing + stock for 3 branches</b></div><div class="swline"><span>Compliance check</span><b>CA reviewed</b></div><div class="swline"><span>Stage</span><b>Prototype ready</b></div><div class="swline"><span>Illustrative example</span><b>Not a real order</b></div></div></div></section>
   <section style="padding-top:0"><div class="sec-head"><h2 style="font-size:24px">What we can build</h2><p>Finance-first software, each piece tied to compliance.</p></div><div class="swgrid">${types}</div></section>
   <section style="padding-top:0"><div class="sec-head"><h2 style="font-size:24px">How it works</h2><p></p></div><div class="steps">${steps}</div></section>
@@ -1884,10 +1911,11 @@ function home(){
   <header class="hero">
     <div><span class="file-no">Legal &middot; Tax &middot; Compliance &middot; Finance</span>
     <h1>Every matter,<br>handled like it's <em>on the record.</em></h1>
-    <p class="lead">Legal, financial, compliance and eGov service information for individuals, founders and businesses across India. Share your requirement and LawBull will help identify the relevant next step.</p>
-    <div class="actions"><a class="btn-primary" href="#/consult">Request a consultation</a><a class="btn-ghost" href="#/services">Explore services</a></div></div>
+    <p class="lead">Choose from LawBull legal, drafting, tax, registration and compliance services, check the fee, and place an order securely within LawBull.</p>
+    <div class="actions"><a class="btn-primary" href="#/checkout">Place an order</a><a class="btn-ghost" href="#/services">Explore services</a></div></div>
     ${segVisual({flow:HOME_FLOW},'How LawBull works')}
   </header>
+  ${lbMarketHtml()}
   <section style="padding-top:8px;padding-bottom:20px"><div class="catscroll">${cats}</div></section>
   <section style="padding-top:0">${foreignBar()}</section>
   <section style="padding-top:0">${eximBar()}</section>
@@ -1895,7 +1923,7 @@ function home(){
   <section style="padding-top:0">${quickCards()}</section>
   <section style="padding-top:0"><div class="sec-head"><h2 style="font-size:24px">Top services</h2><p>The requests we get most often</p></div><div class="svcgrid">${svc}</div></section>
 
-  <section style="padding-top:0" aria-labelledby="how-lawbull-works"><div class="sec-head"><h2 id="how-lawbull-works">How an enquiry works</h2><p>Know what happens before you commit.</p></div><div class="cases"><div class="case"><h3>1. Choose a service</h3><p>Review the service information and select the area that matches your requirement.</p></div><div class="case"><h3>2. Share the details</h3><p>Send an enquiry with the basic facts and documents needed to understand the request.</p></div><div class="case"><h3>3. Confirm before proceeding</h3><p>Confirm the professional, scope, fees, deliverables and expected timeline before engagement.</p></div></div></section><section style="padding-top:0"><div class="promoband">${promos}</div></section>
+  <section style="padding-top:0" aria-labelledby="how-lawbull-works"><div class="sec-head"><h2 id="how-lawbull-works">How ordering works</h2><p>Know what happens before you commit.</p></div><div class="cases"><div class="case"><h3>1. Choose a service</h3><p>Review the service information and select the area that matches your requirement.</p></div><div class="case"><h3>2. Place your order</h3><p>Sign in and provide the service details to create an order in LawBull.</p></div><div class="case"><h3>3. Payment and invoice</h3><p>Pay through an available method. Invoices are issued after verified payment; any additional charges are confirmed separately.</p></div></div></section><section style="padding-top:0"><div class="promoband">${promos}</div></section>
   
   <section style="padding-top:0"><div class="sec-head"><h2>Our products.</h2><p></p></div><div class="prodgrid">${products}</div></section>
   <section style="padding-top:0"><div class="sec-head"><h2 style="font-size:24px">Get started now</h2><p></p></div><div class="prodgrid">${startnow}</div></section>
@@ -1973,7 +2001,8 @@ function segPage(id){
     <div class="actions" style="margin-top:20px"><a class="btn-primary" href="#/consult">Discuss my matter</a></div></div>
     ${visual}
   </div></section>
-  ${id==='egov'?egovCoverageHtml():id==='drafting'?draftingIntroHtml():serviceChoices('/'+id)}
+  ${id==='egov'?egovCoverageHtml():id==='drafting'?draftingIntroHtml():''}
+  ${serviceChoices('/'+id)}
   ${id==='tax'?taxExtra():''}${segTools(id)}
   <section style="padding-top:0"><div class="sec-head"><h2 style="font-size:24px">What this covers</h2><p></p></div><div class="offer">${offers}</div></section>
   <section style="padding-top:0"><div class="sec-head"><h2 style="font-size:24px">Common questions</h2><p></p></div><div class="faq">${faq}</div></section>
@@ -2742,6 +2771,7 @@ function render(){
   else if(SEG[parts[0]]) html = segPage(parts[0]);
   else html = notFound();
   app.innerHTML = html;
+  lbMarketRefresh();
   if(showAuthModal){
     const modal=document.createElement('div');
     modal.id='lb-auth-modal';
@@ -2833,7 +2863,7 @@ function servById(id){return SERV.find(s=>s.id===id);}
    reached, or a service is quote-only, the page falls back to the request form below. */
 const LB_ERP_API='https://api-erp.lawbull.in/api/v1';
 const LB_STATES=[["01","Jammu and Kashmir"],["02","Himachal Pradesh"],["03","Punjab"],["04","Chandigarh"],["05","Uttarakhand"],["06","Haryana"],["07","Delhi"],["08","Rajasthan"],["09","Uttar Pradesh"],["10","Bihar"],["11","Sikkim"],["12","Arunachal Pradesh"],["13","Nagaland"],["14","Manipur"],["15","Mizoram"],["16","Tripura"],["17","Meghalaya"],["18","Assam"],["19","West Bengal"],["20","Jharkhand"],["21","Odisha"],["22","Chhattisgarh"],["23","Madhya Pradesh"],["24","Gujarat"],["26","Dadra and Nagar Haveli and Daman and Diu"],["27","Maharashtra"],["29","Karnataka"],["30","Goa"],["31","Lakshadweep"],["32","Kerala"],["33","Tamil Nadu"],["34","Puducherry"],["35","Andaman and Nicobar Islands"],["36","Telangana"],["37","Andhra Pradesh"],["38","Ladakh"],["97","Other Territory"]];
-const LB_PAY_LABEL={razorpay:'Pay online now (UPI, card, netbanking)',bank_transfer:'Bank transfer or UPI to LawBull',test:'Test payment (no real money)'};
+const LB_PAY_LABEL={razorpay:'Pay online now (UPI, card, netbanking)',bank_transfer:'Place order; bank/UPI payment instructions follow',test:'Test payment (no real money)'};
 let LB_CATALOG=null;          // {services:[...], payment_methods:[...]} once loaded
 let lbCatalogPromise=null;
 function lbLoadCatalog(){
@@ -2843,6 +2873,7 @@ function lbLoadCatalog(){
     .then(data=>{
       if(!data||!Array.isArray(data.services)) return null;
       LB_CATALOG=data;
+      lbMarketRefresh();
       // Keep the website's own copy of each price in step with the ERP.
       data.services.forEach(c=>{const s=servById(c.code);if(s){s.price=Number(c.price);if(c.unit)s.unit=c.unit;s.erp=c;}});
       return data;
@@ -2866,6 +2897,49 @@ function lbSteps(active){
   const names=['Service','Your details','Payment','Invoice'];
   return `<ol class="lbsteps">${names.map((n,i)=>`<li class="${i<active?'done':i===active?'on':''}"><span>${i+1}</span>${n}</li>`).join('')}</ol>`;
 }
+
+
+function lbMarketCategory(s){
+  if(s.route==='/consultation'||s.route==='/advisory')return 'consult';
+  if(s.route==='/drafting'||s.route==='/notices'||s.route==='/affidavit')return 'legal';
+  if(s.route==='/registration')return 'register';
+  if(s.route==='/tax')return 'tax';
+  return 'other';
+}
+function lbMarketHtml(){
+  const tabs=[['popular','Popular'],['all','All services'],['legal','Legal & drafting'],['consult','Consultations'],['register','Registration'],['tax','Tax & compliance'],['other','eGov & other']];
+  const popular=new Set(['consult-lawyer','consult-ca','draft-instant','draft-lawyer','draft-review','reg-pvt','reg-llp','tax-itr','tax-gst','egov-challan']);
+  return `<section class="lb-market" id="lb-market" data-market-category="popular" aria-labelledby="lb-market-title">
+    <div class="lb-market-head"><div><p class="lb-market-tag">LAWBULL · SECURE SERVICE ORDERS</p><h2 id="lb-market-title">Find your service. Place your order.</h2><p>Choose a service, check live ERP pricing and continue to LawBull checkout. Your order and invoice stay in your customer account.</p></div>
+    <input class="lb-market-search" type="search" id="lb-market-search" aria-label="Search services" placeholder="Search e.g. NDA, GST, company"></div>
+    <div class="lb-market-tabs" role="group" aria-label="Filter LawBull services">${tabs.map(([k,v])=>`<button type="button" data-market-filter="${k}" aria-pressed="${k==='popular'?'true':'false'}">${v}</button>`).join('')}</div>
+    <div class="lb-market-grid">${SERV.map(s=>`<article class="lb-market-card" data-market-id="${esc(s.id)}" data-market-group="${lbMarketCategory(s)}" data-market-popular="${popular.has(s.id)?'yes':'no'}" data-market-text="${esc((s.name+' '+s.desc+' '+(s.kw||[]).join(' ')).toLowerCase())}">
+      <span class="lb-market-tag">${({consult:'Consultation',legal:'Legal & drafting',register:'Registration',tax:'Tax & compliance',other:'Other services'})[lbMarketCategory(s)]}</span>
+      <h3>${esc(s.name)}</h3><p>${esc(s.desc)}</p><div class="lb-market-card-bottom"><span class="lb-market-price">See live price</span><a class="lb-market-cta" href="#/checkout/${encodeURIComponent(s.id)}" aria-label="Order ${esc(s.name)}">Order now →</a></div>
+    </article>`).join('')}</div><p id="lb-market-empty" class="lb-market-empty" hidden>No matching service. <a href="#/consult">Ask LawBull for help.</a></p>
+    <p class="lb-market-note">Prices and online-order availability come from the ERP catalogue. Additional government charges and professional disbursements may apply. Choosing a service does not charge you.</p></section>`;
+}
+function lbMarketRefresh(){
+ const root=document.getElementById('lb-market');if(!root)return;
+ const group=root.dataset.marketCategory||'popular',q=(document.getElementById('lb-market-search')?.value||'').toLowerCase().trim();let shown=0;
+ root.querySelectorAll('[data-market-id]').forEach(el=>{
+  const ok=(group==='all'||group==='popular'&&el.dataset.marketPopular==='yes'||group===el.dataset.marketGroup)&&(!q||el.dataset.marketText.includes(q));
+  el.hidden=!ok;if(ok)shown++;
+  const c=LB_CATALOG&&LB_CATALOG.services.find(x=>x.code===el.dataset.marketId);
+  const price=el.querySelector('.lb-market-price'),cta=el.querySelector('.lb-market-cta');
+  if(c&&c.online_checkout){price.textContent=lbMoney(c.price)+' · '+(c.unit||'service');cta.textContent='Order now →';}
+  else if(LB_CATALOG){price.textContent='Quote required';cta.textContent='Request quote →';}
+  else{price.textContent='Price at checkout';cta.textContent='View service →';}
+ });
+ root.querySelector('#lb-market-empty').hidden=shown>0;
+}
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('[data-market-filter]');if(!btn)return;
+ const root=btn.closest('#lb-market');if(!root)return;root.dataset.marketCategory=btn.dataset.marketFilter;
+ root.querySelectorAll('[data-market-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));
+ lbMarketRefresh();
+});
+document.addEventListener('input',e=>{if(e.target.id==='lb-market-search')lbMarketRefresh();});
 
 function serviceChoices(route){
   const services=route?SERV.filter(s=>s.route===route):SERV;
@@ -3020,11 +3094,13 @@ function ckPayment(res,c,who){
   } else {
     const b=res.bank||{};
     const rows=[['Account name',b.account_name],['Bank',b.bank_name],['Account number',b.account_number],['IFSC',b.ifsc],['UPI ID',b.upi_id]].filter(r=>r[1]);
-    const details=rows.length>1?`<dl class="ckbank">${rows.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`:
-      `<p class="hint">Our bank and UPI details will be shared with you on a call or WhatsApp from +91 91516 70445 within working hours (Monday to Saturday, 10 AM to 7 PM).</p>`;
-    ckPaymentShell(o,`<h4>Pay by bank transfer or UPI</h4><p class="hint">Transfer exactly <b>${lbMoney(o.total)}</b> and use <b>${esc(o.checkout_number)}</b> as the payment remark.</p>${details}
-      <form class="form" id="ckutr" style="margin-top:12px"><input name="reference" required maxlength="60" placeholder="UTR / transaction reference"><button class="btn-primary" type="submit">I have paid</button></form>
-      <p class="hint">Our accounts team checks the bank statement and confirms the payment. Your invoice is generated the moment it is confirmed.</p>`);
+    const hasPaymentDetails=Boolean(b.upi_id||(b.account_number&&b.ifsc));
+    const details=hasPaymentDetails?`<dl class="ckbank">${rows.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`:
+      `<div class="lb-payment-pending" role="status"><b>Your LawBull order has been placed.</b><p>Bank/UPI payment instructions are not configured. Do not transfer funds to an unverified account. Your order remains pending payment.</p><a class="btn-ghost btn-sm" href="#/dashboard">View my orders</a></div>`;
+    ckPaymentShell(o,`<h4>Order ${esc(o.checkout_number)} · Pending payment</h4><p class="hint">Amount due: <b>${lbMoney(o.total)}</b>. No payment has been confirmed.</p>${details}
+      ${hasPaymentDetails?`<p class="hint">Use <b>${esc(o.checkout_number)}</b> as the payment remark.</p><form class="form" id="ckutr" style="margin-top:12px"><input name="reference" required maxlength="60" placeholder="UTR / transaction reference"><button class="btn-primary" type="submit">I have paid</button></form>`:""}
+      <p class="hint">The invoice is issued after payment verification.</p>`);
+    if(!hasPaymentDetails)return;
     document.getElementById('ckutr').addEventListener('submit',async e=>{
       e.preventDefault();const ref=String(new FormData(e.target).get('reference')||'').trim();const btn=e.target.querySelector('button');btn.disabled=true;
       try{await lbErp('/checkout/orders/'+o.id+'/pay',{method:'POST',body:JSON.stringify({reference:ref})});
@@ -3811,7 +3887,7 @@ function servicesPage(){
   const cats = DIR.map(c=>`<div class="dircat" id="dir-${c.id}"><h2>${esc(c.title)}</h2><p>${esc(c.lead)}</p><div class="dirgrid">${c.items.map(dirCard).join('')}</div></div>`).join('');
   const total = DIR.reduce((a,c)=>a+c.items.length,0);
   return `<section style="padding-top:30px"><div class="sec-head"><h1>Every LawBull service</h1><p>${total} services across legal, tax, compliance, registrations and eGov. Fees for services without a listed price are confirmed after we understand your case.</p></div>
-  <a class="btn-primary" href="#/checkout">Choose a service to order</a>
+  ${lbMarketHtml()}
   <input class="dirsearch" id="dirq" type="search" placeholder="Search, e.g. trademark objection, FSSAI, GSTR-9" oninput="dirFilter(this.value)">
   <div class="dirnav">${nav}<a href="#/tools">Calculators and lookups</a></div>${cats}
   <p class="hint" id="dirnone" hidden>No service matches that search. <a href="#/consult">Tell us what you need</a> and we will route it.</p></section>`;
