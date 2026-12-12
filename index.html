@@ -2118,9 +2118,17 @@ async function initializeAuth(){
   lbAuthReady = true;
   render();
   lbSupabase.auth.onAuthStateChange((event,session)=>{
+    const hadSession=!!lbAuthSession;
     updateAuthNav(session);
     if(event==='PASSWORD_RECOVERY') location.hash='#/reset-password';
-    if(event==='SIGNED_IN' && !window.lbLoginInProgress && location.hash!=='#/dashboard' && location.hash!=='#/reset-password') location.hash='#/dashboard';
+    if(event==='SIGNED_IN' && !window.lbLoginInProgress){
+      // Supabase also emits SIGNED_IN when a signed-in customer refocuses a tab.
+      if(location.hash.startsWith('#/checkout/')){
+        if(!hadSession)setTimeout(render,0);
+      }else if(!hadSession && location.hash!=='#/dashboard' && location.hash!=='#/reset-password'){
+        location.hash='#/dashboard';
+      }
+    }
     if(event==='SIGNED_OUT' && (location.hash==='#/dashboard' || location.hash==='#/reset-password')) location.hash='#/login';
     if(event==='SIGNED_OUT' && lbAuthReady) render();
   });
@@ -2359,10 +2367,11 @@ function setupAuthForms(){
   }
   async function finishLogin(){
     markSteps(3);
-    setAuthMessage('lb-login-message','Signed in. Opening your dashboard…',false);
-    // Idempotently create/attach one CRM lead for customers; staff accounts are ignored.
-    const {error:leadSyncError}=await lbSupabase.rpc('ensure_customer_lead');
-    if(leadSyncError) console.error('LawBull CRM customer lead sync failed:',leadSyncError.message);
+    setAuthMessage('lb-login-message','Signed in. Continuing…',false);
+    // CRM synchronisation is independent of returning to the selected service.
+    Promise.resolve(lbSupabase.rpc('ensure_customer_lead')).then(({error})=>{
+      if(error)console.error('LawBull CRM customer lead sync failed:',error.message);
+    }).catch(error=>console.error('LawBull CRM customer lead sync failed:',error.message));
     if(window.lbGaEvent) window.lbGaEvent('login',{method:mode==='email'?'email_otp':'sms_otp'});
     window.lbLoginInProgress=false;
     const returnTo=sessionStorage.getItem('lb_auth_return_to');
