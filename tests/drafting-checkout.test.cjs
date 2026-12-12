@@ -66,3 +66,21 @@ test('Quotation fallback is optional and can only report success after CRM inser
   assert.match(site,/Request a quote instead/);
   assert.match(site,/No payment or order has been created/);
 });
+
+test('repeated sign-in events preserve each in-progress drafting order',async()=>{
+  const vm=require('node:vm');
+  const initialize=sourceBetween('async function initializeAuth(){','function lbNormalizePhone(');
+  for(const code of ['draft-instant','draft-lawyer','draft-review']){
+    let listener;
+    const route='#/checkout/'+code;
+    const session={user:{id:'example'}};
+    let renders=0;
+    const ctx={location:{hash:route},window:{},render(){renders++},setTimeout(fn){fn()},
+      updateAuthNav(value){ctx.lbAuthSession=value},lbAuthSession:null,
+      lbSupabase:{auth:{getSession:async()=>({data:{session}}),onAuthStateChange(fn){listener=fn}}}};
+    await vm.runInNewContext(initialize+';initializeAuth()',ctx);
+    listener('SIGNED_IN',session);
+    assert.equal(ctx.location.hash,route);
+    assert.equal(renders,1);
+  }
+});
