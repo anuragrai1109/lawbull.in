@@ -958,7 +958,7 @@ function softwarePage(){
   return `<section style="padding-top:30px"><div class="seg-hero"><div><span class="file-no">LawBull Build</span>
     <h1 style="font-size:clamp(28px,4vw,44px);margin:14px 0 12px;color:var(--hd)">Finance software, built to your business requirement.</h1>
     <p class="lead" style="max-width:500px">Off-the-shelf tools make you change your process. We build the billing, accounting, payroll or compliance tool around yours — with the tax and compliance rules designed in from the start.</p>
-    <div class="actions" style="margin-top:20px"><a class="btn-primary" href="#/software/request">Describe my requirement</a><a class="btn-ghost" href="#/tax">See Tax &amp; Compliance</a></div></div>
+    <div class="actions" style="margin-top:20px"><a class="btn-primary" href="#/checkout">Place an order</a><a class="btn-primary" href="#/software/request">Describe my requirement</a><a class="btn-ghost" href="#/tax">See Tax &amp; Compliance</a></div></div>
     <div class="swhero"><div class="swline"><span>Requirement</span><b>Billing + stock for 3 branches</b></div><div class="swline"><span>Compliance check</span><b>CA reviewed</b></div><div class="swline"><span>Stage</span><b>Prototype ready</b></div><div class="swline"><span>Illustrative example</span><b>Not a real order</b></div></div></div></section>
   <section style="padding-top:0"><div class="sec-head"><h2 style="font-size:24px">What we can build</h2><p>Finance-first software, each piece tied to compliance.</p></div><div class="swgrid">${types}</div></section>
   <section style="padding-top:0"><div class="sec-head"><h2 style="font-size:24px">How it works</h2><p></p></div><div class="steps">${steps}</div></section>
@@ -2001,7 +2001,8 @@ function segPage(id){
     <div class="actions" style="margin-top:20px"><a class="btn-primary" href="#/consult">Discuss my matter</a></div></div>
     ${visual}
   </div></section>
-  ${id==='egov'?egovCoverageHtml():id==='drafting'?draftingIntroHtml():serviceChoices('/'+id)}
+  ${id==='egov'?egovCoverageHtml():id==='drafting'?draftingIntroHtml():''}
+  ${serviceChoices('/'+id)}
   ${id==='tax'?taxExtra():''}${segTools(id)}
   <section style="padding-top:0"><div class="sec-head"><h2 style="font-size:24px">What this covers</h2><p></p></div><div class="offer">${offers}</div></section>
   <section style="padding-top:0"><div class="sec-head"><h2 style="font-size:24px">Common questions</h2><p></p></div><div class="faq">${faq}</div></section>
